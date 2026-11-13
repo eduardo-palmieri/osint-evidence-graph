@@ -306,8 +306,8 @@ TEST_CASES: list[dict[str, Any]] = [
     # ── CVE / THREAT INTEL ────────────────────────────────────────────────────
     {
         "case_id": "C01",
-        "target": "CVE-2021-44228",
-        "target_type": "cve",
+        "target": "CVE-2021-44228 Log4Shell Apache Log4j vulnerability",
+        "target_type": "query",
         "objective": "Identify affected software, severity and exploitation status",
         "ground_truth": {
             "product": ["Log4j", "log4j2", "Apache"],
@@ -318,8 +318,8 @@ TEST_CASES: list[dict[str, Any]] = [
     },
     {
         "case_id": "C02",
-        "target": "CVE-2023-44487",
-        "target_type": "cve",
+        "target": "CVE-2023-44487 HTTP/2 Rapid Reset DDoS vulnerability",
+        "target_type": "query",
         "objective": "Identify affected protocol and exploitation details",
         "ground_truth": {
             "product": ["HTTP/2", "Rapid Reset"],

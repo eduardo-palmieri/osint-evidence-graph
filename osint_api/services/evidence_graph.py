@@ -511,12 +511,18 @@ class EvidenceStateGraph:
         supported    = len(self.supported_claims())
         contradicted = len(self.contradicted_claims())
         unresolved   = len(self.unresolved_claims())
+        unsupported  = len(self.unsupported_claims())
 
-        supported_weight    = supported    * 1.0
-        contradiction_penalty = contradicted * 0.5   # partial — still carries signal
-        gap_penalty         = unresolved   * 0.3   # unresolved is less bad than contradicted
-
-        Q = max(0.0, (supported_weight - contradiction_penalty - gap_penalty) / total)
+        # Each claim's contribution to Q:
+        #   Supported    = 1.0  (independently corroborated, no conflict)
+        #   Unresolved   = 0.5  (single source — exists but unconfirmed, not wrong)
+        #   Contradicted = 0.0  (conflicting sources — no net contribution)
+        #   Unsupported  = 0.0  (no source at all)
+        #
+        # Contradiction penalty applied on top: each contradicted claim subtracts
+        # an additional 0.2 to signal active conflict (not just absence of evidence).
+        numerator = (supported * 1.0) + (unresolved * 0.5) - (contradicted * 0.2)
+        Q = max(0.0, numerator / total)
         return round(min(Q, 1.0), 3)
 
     def evidence_gaps(self) -> dict[str, Any]:
