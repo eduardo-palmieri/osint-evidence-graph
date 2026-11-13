@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv*/
+.venv/
+env/
+
+# Training artifacts (large binaries — use DVC or external storage)
+checkpoints/
+checkpoints_ft/
+data_raw/
+data_processed/
+
+# RAG store (live data, not source controlled)
+osint_api_mcp_data/
+
+# Tokenizer binaries (regenerate from train_tokenizer.py)
+osint_tokenizer/*.model
+
+# Environment / secrets
+.env
+.env.*
+*.key
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# RAG / vector stores
+qdrant_storage/
+osint_api_data/
+RAG_Ingest/
+*.jsonl
+
+# Phase 1 investigation outputs (raw data, not source)
+experiments/outputs/
+experiments/raw_reports/
+
+# Logs
+*.log
+logs/
