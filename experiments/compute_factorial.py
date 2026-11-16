@@ -43,11 +43,15 @@ def _merges(report: str) -> int:
     return int(m.group(1)) if m else 0
 
 
-def load_outputs() -> dict[tuple[str, str], dict]:
+def load_outputs() -> dict[tuple[str, str, bool], dict]:
     """
-    Returns dict keyed by (case_id, mode) → latest result dict.
+    Returns dict keyed by (case_id, mode, normalised) → latest result dict.
+
+    normalised=True  when the report contains the deduplication line
+                     (Phase 3 grounded, Phase 4 adaptive)
+    normalised=False otherwise (B3 grounded runs, Phase 2 adaptive)
     """
-    best: dict[tuple[str, str], tuple[str, dict]] = {}
+    best: dict[tuple[str, str, bool], tuple[str, dict]] = {}
     for path in sorted(OUTPUTS_DIR.glob("*.json")):
         if path.name.startswith("batch_run_summary"):
             continue
@@ -59,8 +63,8 @@ def load_outputs() -> dict[tuple[str, str], dict]:
         mode = data.get("mode", "grounded")
         if not cid:
             continue
-        key = (cid, mode)
-        # sorted() gives lexicographic order on filenames; last = latest timestamp
+        normalised = "Semantic deduplication" in data.get("report", "")
+        key = (cid, mode, normalised)
         if key not in best or path.name > best[key][0]:
             best[key] = (path.name, data)
     return {k: v[1] for k, v in best.items()}
@@ -91,26 +95,13 @@ def build_report(outputs: dict, b3: dict[str, float]) -> tuple[str, dict]:
 
     for cid in all_ids:
         q_a = b3.get(cid)
-        r_b = outputs.get((cid, "adaptive"))
-        r_c = outputs.get((cid, "grounded"))
 
-        # Phase 2 (adaptive, no normalisation): use the Phase 2 adaptive result
-        # Phase 2 was run before normalisation was added — but all files have same
-        # mode="adaptive". We distinguish by run_at date: Phase 2 = Nov 13, Phase 4 = Nov 16.
-        # Strategy: pick oldest adaptive result for cond_b, newest for cond_d.
-        adaptive_files = sorted(
-            [v for (c, m), v in outputs.items() if c == cid and m == "adaptive"],
-            key=lambda d: d.get("run_at", ""),
-        )
-        r_b_data = adaptive_files[0] if adaptive_files else None   # oldest = Phase 2
-        r_d_data = adaptive_files[-1] if adaptive_files else None  # newest = Phase 4
-
-        # Grounded runs: oldest = B3 (pre-normalisation), newest = Phase 3 (normalised)
-        grounded_files = sorted(
-            [v for (c, m), v in outputs.items() if c == cid and m == "grounded"],
-            key=lambda d: d.get("run_at", ""),
-        )
-        r_c_data = grounded_files[-1] if grounded_files else None  # latest grounded = Phase 3
+        # Condition B: adaptive, no normalisation (Phase 2)
+        r_b_data = outputs.get((cid, "adaptive", False))
+        # Condition C: grounded, normalised (Phase 3)
+        r_c_data = outputs.get((cid, "grounded", True))
+        # Condition D: adaptive, normalised (Phase 4)
+        r_d_data = outputs.get((cid, "adaptive", True))
 
         q_b = _q(r_b_data["report"]) if r_b_data else None
         q_c = _q(r_c_data["report"]) if r_c_data else None

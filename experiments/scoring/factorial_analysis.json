@@ -1,0 +1,265 @@
+{
+  "conditions": {
+    "A_grounded_base": {
+      "mean_Q": 0.487,
+      "n": 30
+    },
+    "B_adaptive_base": {
+      "mean_Q": 0.487,
+      "n": 30
+    },
+    "C_grounded_norm": {
+      "mean_Q": 0.525,
+      "n": 30
+    },
+    "D_adaptive_norm": {
+      "mean_Q": 0.526,
+      "n": 30
+    }
+  },
+  "main_effect_normalisation": 0.038,
+  "main_effect_adaptive": 0.001,
+  "interaction": 0.001,
+  "cases": [
+    {
+      "case_id": "C01",
+      "Q_A_grounded_base": 0.0,
+      "Q_B_adaptive_base": 0.0,
+      "Q_C_grounded_norm": 0.53,
+      "Q_D_adaptive_norm": 0.53,
+      "merges_D": 19
+    },
+    {
+      "case_id": "C02",
+      "Q_A_grounded_base": 0.5,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.56,
+      "Q_D_adaptive_norm": 0.54,
+      "merges_D": 10
+    },
+    {
+      "case_id": "D01",
+      "Q_A_grounded_base": 0.522,
+      "Q_B_adaptive_base": 0.52,
+      "Q_C_grounded_norm": 0.53,
+      "Q_D_adaptive_norm": 0.5,
+      "merges_D": 9
+    },
+    {
+      "case_id": "D02",
+      "Q_A_grounded_base": 0.5,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.5,
+      "Q_D_adaptive_norm": 0.5,
+      "merges_D": 9
+    },
+    {
+      "case_id": "D03",
+      "Q_A_grounded_base": 0.5,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.5,
+      "Q_D_adaptive_norm": 0.51,
+      "merges_D": 7
+    },
+    {
+      "case_id": "I01",
+      "Q_A_grounded_base": 0.507,
+      "Q_B_adaptive_base": 0.51,
+      "Q_C_grounded_norm": 0.56,
+      "Q_D_adaptive_norm": 0.54,
+      "merges_D": 6
+    },
+    {
+      "case_id": "I02",
+      "Q_A_grounded_base": 0.508,
+      "Q_B_adaptive_base": 0.51,
+      "Q_C_grounded_norm": 0.57,
+      "Q_D_adaptive_norm": 0.64,
+      "merges_D": 15
+    },
+    {
+      "case_id": "O01",
+      "Q_A_grounded_base": 0.5,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.51,
+      "Q_D_adaptive_norm": 0.51,
+      "merges_D": 19
+    },
+    {
+      "case_id": "O02",
+      "Q_A_grounded_base": 0.508,
+      "Q_B_adaptive_base": 0.51,
+      "Q_C_grounded_norm": 0.51,
+      "Q_D_adaptive_norm": 0.51,
+      "merges_D": 30
+    },
+    {
+      "case_id": "O03",
+      "Q_A_grounded_base": 0.51,
+      "Q_B_adaptive_base": 0.51,
+      "Q_C_grounded_norm": 0.52,
+      "Q_D_adaptive_norm": 0.52,
+      "merges_D": 18
+    },
+    {
+      "case_id": "O04",
+      "Q_A_grounded_base": 0.5,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.5,
+      "Q_D_adaptive_norm": 0.51,
+      "merges_D": 17
+    },
+    {
+      "case_id": "O05",
+      "Q_A_grounded_base": 0.512,
+      "Q_B_adaptive_base": 0.51,
+      "Q_C_grounded_norm": 0.5,
+      "Q_D_adaptive_norm": 0.51,
+      "merges_D": 32
+    },
+    {
+      "case_id": "P01",
+      "Q_A_grounded_base": 0.511,
+      "Q_B_adaptive_base": 0.51,
+      "Q_C_grounded_norm": 0.52,
+      "Q_D_adaptive_norm": 0.51,
+      "merges_D": 29
+    },
+    {
+      "case_id": "P02",
+      "Q_A_grounded_base": 0.494,
+      "Q_B_adaptive_base": 0.49,
+      "Q_C_grounded_norm": 0.5,
+      "Q_D_adaptive_norm": 0.5,
+      "merges_D": 27
+    },
+    {
+      "case_id": "P03",
+      "Q_A_grounded_base": 0.505,
+      "Q_B_adaptive_base": 0.51,
+      "Q_C_grounded_norm": 0.52,
+      "Q_D_adaptive_norm": 0.54,
+      "merges_D": 27
+    },
+    {
+      "case_id": "P04",
+      "Q_A_grounded_base": 0.504,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.52,
+      "Q_D_adaptive_norm": 0.52,
+      "merges_D": 27
+    },
+    {
+      "case_id": "P05",
+      "Q_A_grounded_base": 0.503,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.52,
+      "Q_D_adaptive_norm": 0.53,
+      "merges_D": 23
+    },
+    {
+      "case_id": "P06",
+      "Q_A_grounded_base": 0.501,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.52,
+      "Q_D_adaptive_norm": 0.51,
+      "merges_D": 34
+    },
+    {
+      "case_id": "P07",
+      "Q_A_grounded_base": 0.5,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.51,
+      "Q_D_adaptive_norm": 0.51,
+      "merges_D": 15
+    },
+    {
+      "case_id": "P08",
+      "Q_A_grounded_base": 0.505,
+      "Q_B_adaptive_base": 0.51,
+      "Q_C_grounded_norm": 0.51,
+      "Q_D_adaptive_norm": 0.51,
+      "merges_D": 29
+    },
+    {
+      "case_id": "P09",
+      "Q_A_grounded_base": 0.479,
+      "Q_B_adaptive_base": 0.48,
+      "Q_C_grounded_norm": 0.52,
+      "Q_D_adaptive_norm": 0.5,
+      "merges_D": 27
+    },
+    {
+      "case_id": "P10",
+      "Q_A_grounded_base": 0.497,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.49,
+      "Q_D_adaptive_norm": 0.52,
+      "merges_D": 32
+    },
+    {
+      "case_id": "P11",
+      "Q_A_grounded_base": 0.517,
+      "Q_B_adaptive_base": 0.52,
+      "Q_C_grounded_norm": 0.55,
+      "Q_D_adaptive_norm": 0.55,
+      "merges_D": 33
+    },
+    {
+      "case_id": "P12",
+      "Q_A_grounded_base": 0.47,
+      "Q_B_adaptive_base": 0.47,
+      "Q_C_grounded_norm": 0.47,
+      "Q_D_adaptive_norm": 0.48,
+      "merges_D": 25
+    },
+    {
+      "case_id": "P13",
+      "Q_A_grounded_base": 0.533,
+      "Q_B_adaptive_base": 0.53,
+      "Q_C_grounded_norm": 0.57,
+      "Q_D_adaptive_norm": 0.56,
+      "merges_D": 27
+    },
+    {
+      "case_id": "P14",
+      "Q_A_grounded_base": 0.496,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.52,
+      "Q_D_adaptive_norm": 0.49,
+      "merges_D": 23
+    },
+    {
+      "case_id": "P15",
+      "Q_A_grounded_base": 0.511,
+      "Q_B_adaptive_base": 0.51,
+      "Q_C_grounded_norm": 0.53,
+      "Q_D_adaptive_norm": 0.51,
+      "merges_D": 20
+    },
+    {
+      "case_id": "Q01",
+      "Q_A_grounded_base": 0.517,
+      "Q_B_adaptive_base": 0.52,
+      "Q_C_grounded_norm": 0.64,
+      "Q_D_adaptive_norm": 0.7,
+      "merges_D": 20
+    },
+    {
+      "case_id": "Q02",
+      "Q_A_grounded_base": 0.5,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.53,
+      "Q_D_adaptive_norm": 0.53,
+      "merges_D": 10
+    },
+    {
+      "case_id": "Q03",
+      "Q_A_grounded_base": 0.5,
+      "Q_B_adaptive_base": 0.5,
+      "Q_C_grounded_norm": 0.51,
+      "Q_D_adaptive_norm": 0.5,
+      "merges_D": 11
+    }
+  ]
+}
