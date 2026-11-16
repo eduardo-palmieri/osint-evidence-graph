@@ -327,6 +327,18 @@ class OSINTOrchestrator:
         evidence_lines = evidence_graph.to_evidence_lines()
         rag_lines = self._rag_lines(rag_hits)
 
+        # Phase 4b: calibrated generation — sort evidence by status, inject Q-tier
+        # guidance into the objective so the model hedges appropriately.
+        try:
+            from osint_api.services.calibrated_generation import (
+                calibrate_evidence_lines,
+                apply_calibration_to_objective,
+            )
+            evidence_lines, cal_prefix = calibrate_evidence_lines(evidence_lines, evidence_graph)
+            calibrated_objective = apply_calibration_to_objective(req.objective, cal_prefix)
+        except Exception:
+            calibrated_objective = req.objective
+
         loop = asyncio.get_event_loop()
         if effective_mode == "narrative":
             prompt = self.build_narrative_prompt(req, evidence_lines, rag_lines)
@@ -340,7 +352,7 @@ class OSINTOrchestrator:
                     self.model.generate_grounded_summary,
                     target=req.target,
                     target_type=req.target_type,
-                    objective=req.objective,
+                    objective=calibrated_objective,
                     evidence_lines=evidence_lines,
                     rag_lines=rag_lines if effective_mode == "rag" else [],
                 ),
