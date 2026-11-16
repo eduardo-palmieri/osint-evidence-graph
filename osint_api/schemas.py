@@ -32,7 +32,7 @@ class UserAPIKeys(BaseModel):
     abuseipdb: str | None = Field(default=None, description="AbuseIPDB API key")
     hibp: str | None = Field(default=None, description="Have I Been Pwned API key")
     securitytrails: str | None = Field(default=None, description="SecurityTrails API key")
-ModeType = Literal["grounded", "rag", "narrative"]
+ModeType = Literal["grounded", "rag", "narrative", "adaptive"]
 IOCType = Literal[
     "cve_id", "ip_v4", "ip_v6", "domain", "url", "email",
     "md5", "sha1", "sha256", "mitre_id", "asn", "btc_address",
@@ -92,6 +92,10 @@ class InvestigationRequest(BaseModel):
     additional_context: str | None = None
     params: dict[str, Any] = Field(default_factory=dict)
     api_keys: UserAPIKeys | None = Field(default=None, description="Optional per-request API key overrides.")
+    # Adaptive controller settings (used when mode="adaptive")
+    adaptive_q_threshold: float = Field(default=0.75, ge=0.0, le=1.0, description="Stop adaptive loop when Q ≥ this value.")
+    adaptive_max_rounds: int = Field(default=4, ge=1, le=10, description="Max adaptive rounds after the seed.")
+    adaptive_max_tools_per_round: int = Field(default=3, ge=1, le=10, description="Tools to run per adaptive round.")
 
 
 class InvestigationResponse(BaseModel):

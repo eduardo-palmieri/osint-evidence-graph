@@ -287,32 +287,48 @@ class OSINTOrchestrator:
         return prompt
 
     async def investigate(self, req: InvestigationRequest) -> InvestigationResponse:
-        selected_tools, evidence = await self.collect(req)
+        # ── Adaptive mode: use the controller instead of static collect() ────
+        if req.mode == "adaptive":
+            from osint_api.services.adaptive_controller import AdaptiveInvestigationController
+            controller = AdaptiveInvestigationController(
+                orchestrator=self,
+                q_threshold=req.adaptive_q_threshold,
+                max_rounds=req.adaptive_max_rounds,
+                max_tools_per_round=req.adaptive_max_tools_per_round,
+            )
+            selected_tools, evidence, evidence_graph = await controller.run(req)
+        else:
+            selected_tools, evidence = await self.collect(req)
+            evidence_graph = None  # built below
+
         rag_hits: list[dict] = []
 
         if req.store_results_in_rag:
             self.rag.ingest_tool_results(req.target, req.objective, evidence)
 
         # narrative takes priority — use_rag just means "also query RAG", not "switch to rag mode"
+        # adaptive mode uses grounded summary but with the adaptive graph
         mode = req.mode if req.mode in {"narrative", "rag"} else ("rag" if req.use_rag else req.mode)
+        effective_mode = "grounded" if mode == "adaptive" else mode
 
         if mode in {"rag", "narrative"}:
             rag_query = f"{req.target} {req.objective} {' '.join(req.locations)}"
             rag_hits = self.rag.query(rag_query, top_k=self.settings.rag_max_docs)
 
-        # Build the Evidence State Graph — replaces flat _evidence_lines()
-        from osint_api.services.evidence_graph import EvidenceStateGraph
-        evidence_graph = EvidenceStateGraph.from_tool_results(
-            target=req.target,
-            target_type=req.target_type,
-            tool_results=evidence,
-            objective=req.objective,
-        )
+        # Build the Evidence State Graph if not already built by the adaptive controller
+        if evidence_graph is None:
+            from osint_api.services.evidence_graph import EvidenceStateGraph
+            evidence_graph = EvidenceStateGraph.from_tool_results(
+                target=req.target,
+                target_type=req.target_type,
+                tool_results=evidence,
+                objective=req.objective,
+            )
         evidence_lines = evidence_graph.to_evidence_lines()
         rag_lines = self._rag_lines(rag_hits)
 
         loop = asyncio.get_event_loop()
-        if mode == "narrative":
+        if effective_mode == "narrative":
             prompt = self.build_narrative_prompt(req, evidence_lines, rag_lines)
             report = await loop.run_in_executor(
                 None, functools.partial(self.model.generate_narrative, prompt)
@@ -326,7 +342,7 @@ class OSINTOrchestrator:
                     target_type=req.target_type,
                     objective=req.objective,
                     evidence_lines=evidence_lines,
-                    rag_lines=rag_lines if mode == "rag" else [],
+                    rag_lines=rag_lines if effective_mode == "rag" else [],
                 ),
             )
 

@@ -445,6 +445,9 @@ async def run_case(
         store_results_in_rag=False,
         max_results_per_tool=max_results,
         tools=tools or [],
+        adaptive_q_threshold=0.72,
+        adaptive_max_rounds=3,
+        adaptive_max_tools_per_round=3,
     )
 
     t0 = time.monotonic()
@@ -568,7 +571,7 @@ if __name__ == "__main__":
         help="Run only these case IDs (e.g. P01 P02 C01). Default: all 30."
     )
     parser.add_argument(
-        "--mode", default="grounded", choices=["grounded", "rag", "narrative"],
+        "--mode", default="grounded", choices=["grounded", "rag", "narrative", "adaptive"],
         help="Investigation mode (default: grounded)"
     )
     parser.add_argument(
