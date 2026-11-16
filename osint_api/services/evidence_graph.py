@@ -444,8 +444,18 @@ class EvidenceStateGraph:
             claim.status = EvidenceStatus.UNRESOLVED
 
     def _resolve_all_claims(self) -> None:
+        # Phase 3: semantic deduplication before resolution
+        # Near-duplicate claims from different sources are merged so that
+        # independent_support_count rises and status becomes SUPPORTED.
+        try:
+            from osint_api.services.claim_normaliser import get_normaliser
+            stats = get_normaliser().normalise(self)
+            self._normalisation_stats = stats
+        except Exception:
+            self._normalisation_stats = {"merged_total": 0, "groups_processed": 0, "groups_with_merges": 0}
+
         self._detect_contradictions()
-        for claim_id in self.claims:
+        for claim_id in list(self.claims):
             self._resolve_claim(claim_id)
 
     # ── Query interface ────────────────────────────────────────────────────────
@@ -628,6 +638,13 @@ class EvidenceStateGraph:
             lines.append("\nCONFLICTS DETECTED:")
             for c in self.contradicted_claims():
                 lines.append(f"  ⚠ {c.entity}: {c.claim_text[:100]} — {c.conflict_note or 'contradicted'}")
+
+        norm = getattr(self, "_normalisation_stats", None)
+        if norm and norm.get("merged_total", 0) > 0:
+            lines.append(
+                f"\nSemantic deduplication: merged {norm['merged_total']} duplicate claims "
+                f"across {norm['groups_with_merges']} groups."
+            )
 
         if gaps["sufficiency_score"] < 0.4:
             lines.append(
