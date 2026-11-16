@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 from statistics import mean
 
-RESULTS_DIR = Path("experiments/results")
+RESULTS_DIR = Path("experiments/outputs")
 SCORING_DIR = Path("experiments/scoring")
 B3_PATH     = SCORING_DIR / "baseline_B3.json"
 OUTPUT_MD   = SCORING_DIR / "phase3_comparison.md"
@@ -37,15 +37,29 @@ def _extract_merges(report: str) -> tuple[int, int]:
 
 
 def load_phase3_results() -> dict[str, dict]:
-    results = {}
+    # Group files by case_id, keep only the latest (most recent timestamp in name)
+    by_case: dict[str, Path] = {}
     for path in sorted(RESULTS_DIR.glob("*.json")):
+        if path.name.startswith("batch_run_summary"):
+            continue
         try:
             data = json.loads(path.read_text())
         except Exception:
             continue
-        case_id = data.get("case_id") or path.stem
-        report  = data.get("report", "")
-        q       = _extract_q(report)
+        case_id = data.get("case_id")
+        if not case_id:
+            continue
+        # Keep latest file for each case_id (sorted ensures alphabetical = chronological)
+        by_case[case_id] = path
+
+    results = {}
+    for case_id, path in by_case.items():
+        try:
+            data = json.loads(path.read_text())
+        except Exception:
+            continue
+        report = data.get("report", "")
+        q      = _extract_q(report)
         merged, groups = _extract_merges(report)
         results[case_id] = {
             "case_id":        case_id,
@@ -53,7 +67,7 @@ def load_phase3_results() -> dict[str, dict]:
             "Q_phase3":       q,
             "merged_claims":  merged,
             "merged_groups":  groups,
-            "hits":           len(data.get("evidence", [])),
+            "hits":           data.get("total_hits", 0),
             "tools_run":      len(data.get("selected_tools", [])),
             "duration_s":     data.get("duration_s"),
         }
@@ -63,7 +77,9 @@ def load_phase3_results() -> dict[str, dict]:
 def load_b3() -> dict[str, dict]:
     if not B3_PATH.exists():
         return {}
-    return {c["case_id"]: c for c in json.loads(B3_PATH.read_text()).get("cases", [])}
+    data = json.loads(B3_PATH.read_text())
+    # B3 JSON stores cases under "cases_detail" (not "cases" which is an int count)
+    return {c["case_id"]: c for c in data.get("cases_detail", [])}
 
 
 def build_report(phase3: dict[str, dict], b3: dict[str, dict]) -> str:
@@ -76,7 +92,7 @@ def build_report(phase3: dict[str, dict], b3: dict[str, dict]) -> str:
     for cid in all_ids:
         p3  = phase3.get(cid, {})
         b   = b3.get(cid, {})
-        q_b = b.get("Q") or b.get("Q_grounded")
+        q_b = b.get("Q_recomputed") or b.get("Q") or b.get("Q_grounded")
         q_p = p3.get("Q_phase3")
         merged = p3.get("merged_claims", 0)
         total_merged += merged
@@ -103,7 +119,7 @@ def build_report(phase3: dict[str, dict], b3: dict[str, dict]) -> str:
                 f"{q_b_str} | {q_p_str} | — | {merged} | Missing data |"
             )
 
-    mean_q_b  = mean(b.get("Q") or b.get("Q_grounded") or 0 for b in b3.values() if b.get("Q") or b.get("Q_grounded")) if b3 else 0
+    mean_q_b  = mean(b.get("Q_recomputed") or b.get("Q") or b.get("Q_grounded") or 0 for b in b3.values() if b.get("Q_recomputed") or b.get("Q") or b.get("Q_grounded")) if b3 else 0
     mean_q_p  = mean(p3.get("Q_phase3") or 0 for p3 in phase3.values() if p3.get("Q_phase3") is not None) if phase3 else 0
     mean_delta = mean(deltas) if deltas else 0
 
@@ -143,10 +159,8 @@ def build_report(phase3: dict[str, dict], b3: dict[str, dict]) -> str:
         "",
         f"Phase 3 mean ΔQ = {mean_delta:+.3f} vs Phase 2 mean ΔQ = -0.020.",
         "",
-        "Semantic deduplication merged a total of **{total_merged} duplicate claims** across all cases.",
-        "Each merged pair transforms two UNRESOLVED claims (each contributing 0.5 to Q)".replace(
-            "{total_merged}", str(total_merged)
-        ),
+        f"Semantic deduplication merged a total of **{total_merged} duplicate claims** across all cases.",
+        "Each merged pair transforms two UNRESOLVED claims (each contributing 0.5 to Q)",
         "into one SUPPORTED claim (contributing 1.0 to Q) if from independent sources,",
         "raising Q by approximately (1.0 - 0.5) / total_claims per merge.",
         "",
