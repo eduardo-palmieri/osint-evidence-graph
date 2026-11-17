@@ -112,6 +112,10 @@ class InvestigationResponse(BaseModel):
         description="Top entities extracted from all tool evidence.",
     )
     entity_count: int = 0
+    claim_graph: dict[str, Any] | None = Field(
+        default=None,
+        description="Serialised EvidenceStateGraph claims for ablation studies.",
+    )
 
 
 # ── Query schemas (Phase 4 — simplified investigation interface) ──────────────

@@ -474,6 +474,8 @@ async def run_case(
         "rag_hits_count": len(response.rag_hits),
         "report": report_text,
         "auto_score": auto_score,
+        # Claim-level graph data for ablation studies (tau sweep, etc.)
+        "claim_graph": response.claim_graph,
         # Full evidence graph data embedded for later analysis
         "evidence_summary": [
             {

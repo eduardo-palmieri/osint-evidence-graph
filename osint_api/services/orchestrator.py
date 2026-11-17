@@ -388,4 +388,5 @@ class OSINTOrchestrator:
             rag_hits=rag_hits,
             entities=entities_preview,
             entity_count=entity_count,
+            claim_graph=evidence_graph.to_dict(),
         )

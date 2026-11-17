@@ -231,8 +231,10 @@ class EvidenceStateGraph:
         target_type: str,
         tool_results: list[ToolResult],
         objective: str = "",
+        _skip_normalisation: bool = False,
     ) -> "EvidenceStateGraph":
         graph = cls(target, target_type, objective)
+        graph._skip_normalisation = _skip_normalisation
         for tr in tool_results:
             if tr.success and tr.hits:
                 for hit in tr.hits:
@@ -445,14 +447,15 @@ class EvidenceStateGraph:
 
     def _resolve_all_claims(self) -> None:
         # Phase 3: semantic deduplication before resolution
-        # Near-duplicate claims from different sources are merged so that
-        # independent_support_count rises and status becomes SUPPORTED.
-        try:
-            from osint_api.services.claim_normaliser import get_normaliser
-            stats = get_normaliser().normalise(self)
-            self._normalisation_stats = stats
-        except Exception:
+        if getattr(self, "_skip_normalisation", False):
             self._normalisation_stats = {"merged_total": 0, "groups_processed": 0, "groups_with_merges": 0}
+        else:
+            try:
+                from osint_api.services.claim_normaliser import get_normaliser
+                stats = get_normaliser().normalise(self)
+                self._normalisation_stats = stats
+            except Exception:
+                self._normalisation_stats = {"merged_total": 0, "groups_processed": 0, "groups_with_merges": 0}
 
         self._detect_contradictions()
         for claim_id in list(self.claims):
