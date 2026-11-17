@@ -1,0 +1,39 @@
+{
+  "n_cases": 5,
+  "case_ids": [
+    "I02",
+    "O02",
+    "P01",
+    "P11",
+    "Q01"
+  ],
+  "inject_levels": [
+    0,
+    1,
+    2,
+    5,
+    10
+  ],
+  "duplicate_injection": {
+    "description": "Same-family duplicate sources injected; Q should not increase",
+    "mean_Q_by_level": {
+      "0": 0.501,
+      "1": 0.501,
+      "2": 0.501,
+      "5": 0.501,
+      "10": 0.501
+    },
+    "delta_Q_max_vs_0": 0.0
+  },
+  "contradiction_injection": {
+    "description": "Adversarial contradicting sources injected into supported claims",
+    "mean_Q_by_level": {
+      "0": 0.501,
+      "1": 0.499,
+      "2": 0.499,
+      "5": 0.499,
+      "10": 0.499
+    },
+    "delta_Q_max_vs_0": -0.002
+  }
+}

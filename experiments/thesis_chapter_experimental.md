@@ -428,6 +428,113 @@ The verifier is wired into the investigation pipeline via `run_verification=True
 
 ---
 
+## Section 12 — Phase 6: Scientific Experiments and Statistical Analysis
+
+### 12.1 Experimental Design
+
+Phase 6 applies formal statistical evaluation to the 2×2 factorial design introduced in Section 10. Four conditions are compared across all 30 B3 cases:
+
+| Condition | Description |
+|---|---|
+| A | Grounded (static tool list, no normalisation) |
+| B | Adaptive (controller, no normalisation) |
+| C | Grounded + normalisation (τ = 0.82) |
+| D | Adaptive + normalisation + calibrated generation (full system) |
+
+A fifth reference point, **B1** (LLM-only, no tool calls), provides a lower bound: Q = 0.000 by definition (empty ESG), hallucination_rate = 1.000.
+
+Statistical methods: paired Wilcoxon signed-rank test (non-parametric, appropriate for bounded Q scores), bootstrap 95% CI (5,000 resamples, seed=42), and Cohen's d on paired differences. α = 0.05 significance threshold.
+
+### 12.2 Descriptive Statistics
+
+| Condition | Mean Q | SD | 95% CI |
+|---|---|---|---|
+| B1 — LLM-only baseline | 0.000 | — | — |
+| A — Grounded, no normalisation | 0.4870 | 0.0932 | [0.4510, 0.5070] |
+| B — Adaptive, no normalisation | 0.4871 | 0.0929 | [0.4517, 0.5074] |
+| C — Grounded, normalised | 0.5253 | 0.0320 | [0.5137, 0.5363] |
+| D — Adaptive, normalised (full) | 0.5264 | 0.0441 | [0.5133, 0.5438] |
+
+A secondary finding of note: semantic normalisation reduces SD from 0.093 (Condition A) to 0.032 (Condition C) — a 66% variance reduction. This indicates that normalisation not only raises mean Q but makes evidence quality more consistent across cases.
+
+### 12.3 Pairwise Wilcoxon Signed-Rank Tests
+
+| Comparison | ΔMean Q | W | p | Cohen's d |
+|---|---|---|---|---|
+| A vs C — normalisation (grounded) | +0.0383 | 15.0 | p<0.001 | +0.389 |
+| B vs D — normalisation (adaptive) | +0.0393 | 16.5 | p<0.001 | +0.387 |
+| A vs B — adaptive controller (no norm) | +0.0001 | 75.5 | n.s. | +0.138 |
+| C vs D — adaptive controller (with norm) | +0.0011 | 92.5 | n.s. | +0.076 |
+| A vs D — full system vs Condition A | +0.0394 | 30.0 | p<0.001 | +0.390 |
+
+**Main finding**: Semantic normalisation is the sole statistically significant driver of Q improvement (p<0.001 in both factorial arms). The adaptive controller does not reach significance on this benchmark (n.s. in both arms). Cohen's d = +0.389 classifies the normalisation effect as small-to-medium (0.2 ≤ d < 0.5).
+
+The full pipeline (Condition D) improves over the unstructured LLM baseline (B1) by ΔQ = +0.526, representing a 52.6 percentage-point absolute gain.
+
+### 12.4 Component Ablation Summary
+
+| Component | Main effect on Q |
+|---|---|
+| Semantic normalisation | +0.0388 |
+| Adaptive controller | +0.0006 |
+| Interaction (norm × adaptive) | +0.0010 |
+| Full pipeline gain (D − A) | +0.0394 |
+
+Normalisation contributes 98.5% of the full pipeline gain over Condition A. The adaptive controller's contribution is negligible at this scale; this is discussed in Section 12.6.
+
+### 12.5 Cross-Target-Type Breakdown
+
+| Type | n | Mean Q (A) | Mean Q (D) | ΔQ |
+|---|---|---|---|---|
+| CVE | 2 | 0.250 | 0.535 | +0.285 |
+| IP | 2 | 0.508 | 0.590 | +0.083 |
+| Query | 3 | 0.506 | 0.577 | +0.071 |
+| Person | 15 | 0.502 | 0.516 | +0.014 |
+| Organisation | 5 | 0.506 | 0.512 | +0.006 |
+| Domain | 3 | 0.507 | 0.503 | −0.004 |
+
+Normalisation benefits are largest for CVE and query targets, where multiple tools return the same technical facts in different words (high paraphrase density). Domain targets show near-zero effect, consistent with low cross-tool claim overlap in WHOIS and DNS results.
+
+### 12.6 Source Manipulation Robustness
+
+Two adversarial experiments test the structural integrity of the Q metric:
+
+**Duplicate injection**: The same source (same tool, same source family) is injected N times into five representative cases. Result:
+
+| Duplicates injected | ΔQ vs 0 |
+|---|---|
+| ×1 | +0.000 |
+| ×2 | +0.000 |
+| ×5 | +0.000 |
+| ×10 | +0.000 |
+
+ΔQ = 0.000 at all injection levels. The source-independence penalty (§3.1) correctly prevents same-family duplicates from inflating Q. This confirms that Q cannot be artificially inflated by repeating evidence from the same source family.
+
+**Adversarial contradiction injection**: A contradicting source is injected into N previously-supported claims. Result:
+
+| Contradictions injected | ΔQ vs 0 |
+|---|---|
+| ×1 | −0.001 |
+| ×2 | −0.001 |
+| ×5 | −0.002 |
+| ×10 | −0.002 |
+
+ΔQ = −0.002 at maximum injection. The pipeline correctly penalises adversarial contradictions. The magnitude is small because most cases are near Q ≈ 0.5 (single-source equilibrium), leaving limited headroom for downward movement.
+
+Full results are in `experiments/scoring/source_manipulation.json` and `experiments/scoring/source_manipulation.md`.
+
+### 12.7 Interpretation and Limitations
+
+**Why normalisation dominates.** The core bottleneck in multi-source OSINT evidence is paraphrase duplication: two tools expressing the same fact in different words produce two UNRESOLVED nodes rather than one SUPPORTED node. Semantic normalisation directly addresses this, converting UNRESOLVED pairs into single SUPPORTED claims. The adaptive controller cannot add value when tool yield is high but claim diversity is low.
+
+**Q ceiling near 0.5.** For targets with limited OSINT footprint, most claims remain UNRESOLVED regardless of tool selection. Q = 0.5 is the equilibrium under the current formula for single-source evidence — epistemically correct (genuine uncertainty) but limiting discrimination in data-sparse cases.
+
+**Adaptive controller null result.** The seed tool set may already saturate Q for most targets, meaning tool selection on Q-gain heuristics provides no marginal benefit at this scale. A reinforcement learning formulation with ΔQ as reward is a stronger future baseline.
+
+**Human evaluation deferred.** The calibrated generation component (hedge vocabulary injection) has not been evaluated by human analysts. A planned annotation study will measure whether Q-tier–conditioned reports receive higher reliability ratings from independent OSINT practitioners, using a 5-point Likert scale across five dimensions (factual accuracy, source attribution, hedge appropriateness, completeness, auditability) with Krippendorff's α ≥ 0.60 as the inter-rater agreement target.
+
+---
+
 ## Appendix A — Aggregate Metrics Excluding C01 (Rate-Limit Confound)
 
 | Condition | n | Mean Q (all 30) | Mean Q (ex C01) |

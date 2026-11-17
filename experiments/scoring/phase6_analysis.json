@@ -1,0 +1,128 @@
+{
+  "n_cases": 30,
+  "descriptive": {
+    "A_grounded_base": {
+      "n": 30,
+      "mean": 0.487,
+      "std": 0.0927,
+      "min": 0.0,
+      "max": 0.533,
+      "ci95_lo": 0.4512,
+      "ci95_hi": 0.5068
+    },
+    "B_adaptive_base": {
+      "n": 30,
+      "mean": 0.4873,
+      "std": 0.0928,
+      "min": 0.0,
+      "max": 0.53,
+      "ci95_lo": 0.4517,
+      "ci95_hi": 0.507
+    },
+    "C_grounded_norm": {
+      "n": 30,
+      "mean": 0.5247,
+      "std": 0.0317,
+      "min": 0.47,
+      "max": 0.64,
+      "ci95_lo": 0.514,
+      "ci95_hi": 0.5363
+    },
+    "D_adaptive_norm": {
+      "n": 30,
+      "mean": 0.5263,
+      "std": 0.0436,
+      "min": 0.48,
+      "max": 0.7,
+      "ci95_lo": 0.513,
+      "ci95_hi": 0.5437
+    }
+  },
+  "wilcoxon_tests": [
+    {
+      "comparison": "A vs C",
+      "description": "effect of normalisation (grounded)",
+      "delta_mean_Q": 0.0377,
+      "W": 15.0,
+      "significance": "p<0.001",
+      "cohens_d": 0.389
+    },
+    {
+      "comparison": "B vs D",
+      "description": "effect of normalisation (adaptive)",
+      "delta_mean_Q": 0.039,
+      "W": 16.5,
+      "significance": "p<0.001",
+      "cohens_d": 0.387
+    },
+    {
+      "comparison": "A vs B",
+      "description": "effect of adaptive (no norm)",
+      "delta_mean_Q": 0.0003,
+      "W": 75.5,
+      "significance": "n.s.",
+      "cohens_d": 0.138
+    },
+    {
+      "comparison": "C vs D",
+      "description": "effect of adaptive (with norm)",
+      "delta_mean_Q": 0.0017,
+      "W": 92.5,
+      "significance": "n.s.",
+      "cohens_d": 0.076
+    },
+    {
+      "comparison": "A vs D",
+      "description": "full system vs baseline",
+      "delta_mean_Q": 0.0393,
+      "W": 30.0,
+      "significance": "p<0.001",
+      "cohens_d": 0.39
+    }
+  ],
+  "type_breakdown": {
+    "cve": {
+      "n": 2,
+      "mean_Q_A": 0.25,
+      "mean_Q_D": 0.535,
+      "delta_A_D": 0.285
+    },
+    "domain": {
+      "n": 3,
+      "mean_Q_A": 0.507,
+      "mean_Q_D": 0.503,
+      "delta_A_D": -0.004
+    },
+    "ip": {
+      "n": 2,
+      "mean_Q_A": 0.508,
+      "mean_Q_D": 0.59,
+      "delta_A_D": 0.083
+    },
+    "org": {
+      "n": 5,
+      "mean_Q_A": 0.506,
+      "mean_Q_D": 0.512,
+      "delta_A_D": 0.006
+    },
+    "person": {
+      "n": 15,
+      "mean_Q_A": 0.502,
+      "mean_Q_D": 0.516,
+      "delta_A_D": 0.014
+    },
+    "query": {
+      "n": 3,
+      "mean_Q_A": 0.506,
+      "mean_Q_D": 0.577,
+      "delta_A_D": 0.071
+    }
+  },
+  "ablation_summary": {
+    "normalisation_main_effect": 0.0383,
+    "adaptive_main_effect": 0.001,
+    "interaction": 0.0013,
+    "full_pipeline_gain_A_to_D": 0.0393
+  },
+  "b1_note": "B1 (LLM-only, no tools): Q = 0.000 by definition (empty ESG). hallucination_rate = 1.000 \u2014 all report claims are unsupported. Full pipeline gain over B1 = 0.526 (mean Q_D)."
+}
