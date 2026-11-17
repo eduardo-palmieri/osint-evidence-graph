@@ -96,6 +96,8 @@ class InvestigationRequest(BaseModel):
     adaptive_q_threshold: float = Field(default=0.75, ge=0.0, le=1.0, description="Stop adaptive loop when Q ≥ this value.")
     adaptive_max_rounds: int = Field(default=4, ge=1, le=10, description="Max adaptive rounds after the seed.")
     adaptive_max_tools_per_round: int = Field(default=3, ge=1, le=10, description="Tools to run per adaptive round.")
+    # Phase 5: claim decomposition + verification
+    run_verification: bool = Field(default=False, description="Decompose the report into atomic claims and verify each against the ESG.")
 
 
 class InvestigationResponse(BaseModel):
@@ -115,6 +117,10 @@ class InvestigationResponse(BaseModel):
     claim_graph: dict[str, Any] | None = Field(
         default=None,
         description="Serialised EvidenceStateGraph claims for ablation studies.",
+    )
+    verification: dict[str, Any] | None = Field(
+        default=None,
+        description="Phase 5 claim verification result (decomposed claims linked to ESG).",
     )
 
 

@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import functools
+import logging
+
+logger = logging.getLogger(__name__)
 
 from osint_api.config import get_settings
 from osint_api.schemas import InvestigationRequest, InvestigationResponse, ToolResult, UserAPIKeys
@@ -377,6 +380,18 @@ class OSINTOrchestrator:
         # Append evidence quality summary to the report
         report = report + "\n\n---\n" + evidence_graph.to_report_block()
 
+        # Phase 5: claim decomposition + verification (opt-in via request param)
+        verification_dict: dict | None = None
+        if getattr(req, "run_verification", False):
+            try:
+                from osint_api.services.claim_decomposer import get_decomposer
+                from osint_api.services.claim_verifier import get_verifier
+                decomposition = get_decomposer().decompose(report, req.target)
+                vresult = get_verifier().verify(decomposition, evidence_graph)
+                verification_dict = vresult.to_dict()
+            except Exception as _ve:
+                logger.warning("Claim verification failed: %s", _ve)
+
         return InvestigationResponse(
             target=req.target,
             target_type=req.target_type,
@@ -389,4 +404,5 @@ class OSINTOrchestrator:
             entities=entities_preview,
             entity_count=entity_count,
             claim_graph=evidence_graph.to_dict(),
+            verification=verification_dict,
         )

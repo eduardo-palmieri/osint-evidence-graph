@@ -431,6 +431,7 @@ async def run_case(
     mode: str = "grounded",
     max_results: int = 5,
     tools: list[str] | None = None,
+    run_verification: bool = False,
 ) -> dict[str, Any]:
     from osint_api.schemas import InvestigationRequest
     from osint_api.services.orchestrator import OSINTOrchestrator
@@ -448,6 +449,7 @@ async def run_case(
         adaptive_q_threshold=0.72,
         adaptive_max_rounds=3,
         adaptive_max_tools_per_round=3,
+        run_verification=run_verification,
     )
 
     t0 = time.monotonic()
@@ -476,6 +478,8 @@ async def run_case(
         "auto_score": auto_score,
         # Claim-level graph data for ablation studies (tau sweep, etc.)
         "claim_graph": response.claim_graph,
+        # Phase 5: claim verification result
+        "verification": response.verification,
         # Full evidence graph data embedded for later analysis
         "evidence_summary": [
             {
@@ -494,6 +498,7 @@ async def run_batch(
     case_ids: list[str] | None = None,
     mode: str = "grounded",
     max_results: int = 5,
+    run_verification: bool = False,
 ) -> None:
     cases = TEST_CASES
     if case_ids:
@@ -509,7 +514,7 @@ async def run_batch(
     for i, case in enumerate(cases, 1):
         logger.info("[%d/%d] %s — %s (%s)", i, len(cases), case["case_id"], case["target"], case["target_type"])
         try:
-            result = await run_case(case, mode=mode, max_results=max_results)
+            result = await run_case(case, mode=mode, max_results=max_results, run_verification=run_verification)
             # Save individual report
             fname = f"{case['case_id']}_{_slug(case['target'])}_{timestamp}.json"
             out_path = OUTPUT_DIR / fname
@@ -584,6 +589,10 @@ if __name__ == "__main__":
         "--dry-run", action="store_true",
         help="Print cases that would run without executing"
     )
+    parser.add_argument(
+        "--verify", action="store_true",
+        help="Run Phase 5 claim decomposition + verification after each investigation"
+    )
     args = parser.parse_args()
 
     if args.dry_run:
@@ -603,4 +612,5 @@ if __name__ == "__main__":
         case_ids=args.case_ids,
         mode=args.mode,
         max_results=args.max_results,
+        run_verification=getattr(args, "verify", False),
     ))
