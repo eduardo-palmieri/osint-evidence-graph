@@ -75,21 +75,25 @@ class _UF:
 # ── Load files with claim_graph ───────────────────────────────────────────────
 
 def _load_ablation_files() -> list[dict]:
-    """Return the latest grounded+normalised files that have a claim_graph field."""
+    """
+    Return latest grounded files that have a claim_graph with raw_claims.
+    raw_claims is the pre-normalisation snapshot needed for τ sweep.
+    """
     best: dict[str, tuple[str, dict]] = {}
     for path in sorted(OUTPUTS_DIR.glob("*.json")):
         if path.name.startswith("batch_run_summary"):
             continue
         try:
-            data = json.loads(path.read_text())
+            data = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
             continue
         cid  = data.get("case_id")
         mode = data.get("mode", "grounded")
         if not cid or mode != "grounded":
             continue
-        if not data.get("claim_graph"):
-            continue
+        cg = data.get("claim_graph") or {}
+        if not cg.get("raw_claims"):
+            continue  # need pre-normalisation snapshot
         if cid not in best or path.name > best[cid][0]:
             best[cid] = (path.name, data)
     return [v[1] for v in best.values()]
@@ -97,24 +101,40 @@ def _load_ablation_files() -> list[dict]:
 
 # ── Re-normalise at a given τ from stored claims ──────────────────────────────
 
-def _run_at_tau(claim_graph: dict, tau: float, embedder) -> tuple[float, int, int]:
+def _run_at_tau(claim_graph: dict, tau: float, embedder) -> tuple[float, int, int]:  # noqa: D103
     """
     Re-normalise stored claims at threshold τ.
     Returns (Q, total_merges, false_merge_proxy_count).
     """
-    raw_claims = claim_graph.get("claims", [])
+    # Use raw_claims (pre-normalisation snapshot) for the sweep
+    raw_claims = claim_graph.get("raw_claims") or claim_graph.get("claims", [])
     if not raw_claims:
         return 0.0, 0, 0
+
+    # Build source_id → tool_name map from claim_graph sources list
+    src_to_tool: dict[str, str] = {}
+    for s in (claim_graph.get("sources") or []):
+        src_to_tool[s["source_id"]] = s.get("tool_name", s["source_id"])
+
+    def _tools(source_list: list) -> list[str]:
+        """Convert a list of source IDs or {tool:...} dicts to tool names."""
+        result = []
+        for item in source_list:
+            if isinstance(item, dict):
+                result.append(item.get("tool", item.get("tool_name", str(item))))
+            else:
+                result.append(src_to_tool.get(item, item))
+        return result
 
     # Rebuild lightweight claim dicts keyed by claim_id
     claims: dict[str, dict] = {}
     for c in raw_claims:
         claims[c["claim_id"]] = {
-            "entity":      c["entity"].lower(),
-            "claim_type":  c["claim_type"],
-            "claim_text":  c["claim_text"],
-            "supporting":  [s["tool"] for s in c.get("supporting_sources", [])],
-            "contradicting": [s["tool"] for s in c.get("contradicting_sources", [])],
+            "entity":        c["entity"].lower(),
+            "claim_type":    c["claim_type"],
+            "claim_text":    c["claim_text"],
+            "supporting":    _tools(c.get("supporting_sources", [])),
+            "contradicting": _tools(c.get("contradicting_sources", [])),
         }
 
     # Group by (entity, claim_type)

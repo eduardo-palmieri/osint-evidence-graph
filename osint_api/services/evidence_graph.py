@@ -449,7 +449,20 @@ class EvidenceStateGraph:
         # Phase 3: semantic deduplication before resolution
         if getattr(self, "_skip_normalisation", False):
             self._normalisation_stats = {"merged_total": 0, "groups_processed": 0, "groups_with_merges": 0}
+            self._raw_claims_snapshot = None
         else:
+            # Snapshot raw claims BEFORE normalisation (for ablation studies)
+            self._raw_claims_snapshot = [
+                {
+                    "claim_id":   c.claim_id,
+                    "entity":     c.entity,
+                    "claim_type": c.claim_type,
+                    "claim_text": c.claim_text,
+                    "supporting_sources": list(c.supporting_sources),
+                    "contradicting_sources": list(c.contradicting_sources),
+                }
+                for c in self.claims.values()
+            ]
             try:
                 from osint_api.services.claim_normaliser import get_normaliser
                 stats = get_normaliser().normalise(self)
@@ -717,4 +730,6 @@ class EvidenceStateGraph:
                 for s in self.sources.values()
             ],
             "conflicts": self.conflicts(),
+            # Pre-normalisation claim snapshot for ablation studies (tau sweep)
+            "raw_claims": getattr(self, "_raw_claims_snapshot", None),
         }
