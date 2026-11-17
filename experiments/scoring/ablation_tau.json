@@ -1,0 +1,60 @@
+{
+  "sweep": [
+    {
+      "tau": 0.7,
+      "mean_Q": 0.522,
+      "total_merges": 193,
+      "false_merge_proxy": 0,
+      "precision_proxy": 1.0,
+      "n_cases": 5
+    },
+    {
+      "tau": 0.75,
+      "mean_Q": 0.523,
+      "total_merges": 154,
+      "false_merge_proxy": 0,
+      "precision_proxy": 1.0,
+      "n_cases": 5
+    },
+    {
+      "tau": 0.8,
+      "mean_Q": 0.523,
+      "total_merges": 112,
+      "false_merge_proxy": 0,
+      "precision_proxy": 1.0,
+      "n_cases": 5
+    },
+    {
+      "tau": 0.82,
+      "mean_Q": 0.52,
+      "total_merges": 101,
+      "false_merge_proxy": 0,
+      "precision_proxy": 1.0,
+      "n_cases": 5
+    },
+    {
+      "tau": 0.85,
+      "mean_Q": 0.516,
+      "total_merges": 84,
+      "false_merge_proxy": 0,
+      "precision_proxy": 1.0,
+      "n_cases": 5
+    },
+    {
+      "tau": 0.9,
+      "mean_Q": 0.509,
+      "total_merges": 60,
+      "false_merge_proxy": 0,
+      "precision_proxy": 1.0,
+      "n_cases": 5
+    },
+    {
+      "tau": 0.95,
+      "mean_Q": 0.507,
+      "total_merges": 31,
+      "false_merge_proxy": 0,
+      "precision_proxy": 1.0,
+      "n_cases": 5
+    }
+  ]
+}
