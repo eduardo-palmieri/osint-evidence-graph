@@ -22,10 +22,11 @@ class Settings(BaseSettings):
     reddit_client_secret: str | None = None
     reddit_user_agent: str = "osint-api-mcp/0.1"
 
-    # Censys ASM — Organization ID from app.censys.io
-    censys_api_id: str | None = None      # kept for backwards compatibility
-    censys_api_secret: str | None = None  # kept for backwards compatibility
-    censys_org_id: str | None = None      # ASM Organization ID (preferred)
+    # Censys Platform API v3 — api.platform.censys.io
+    censys_pat: str | None = None         # Personal Access Token (Bearer auth)
+    censys_org_id: str | None = None      # Organization ID for org-level entitlements
+    censys_api_id: str | None = None      # legacy Search API v2 — kept for reference
+    censys_api_secret: str | None = None  # legacy Search API v2 — kept for reference
 
     # GitHub — https://github.com/settings/tokens
     github_token: str | None = None

@@ -1,15 +1,16 @@
 """
-Censys Search API v2 tool — internet-wide host/certificate scan database.
+Censys Platform API v3 tool — internet-wide host/certificate scan database.
 
-Uses the Censys Search API (search.censys.io/api/v2) with Basic auth.
+Uses the Censys Platform API v3 (api.platform.censys.io/v3) with Bearer PAT auth.
 
 Endpoints used:
-  GET  /api/v2/hosts/{ip}        — full host record for a known IP
-  POST /api/v2/hosts/search      — query the full Censys host index
+  GET  /v3/global/asset/host/{ip}  — full host record for a known IP
+  POST /v3/global/search           — query the full Censys host index
 
-Auth: HTTP Basic  OSINT_CENSYS_API_ID : OSINT_CENSYS_API_SECRET
-Docs: https://search.censys.io/api
-Credentials: get them at search.censys.io → Account → API
+Auth: Authorization: Bearer <OSINT_CENSYS_PAT>
+      X-Organization-ID: <OSINT_CENSYS_ORG_ID>  (optional, for org entitlements)
+Docs: https://docs.censys.com/reference/get-started
+Credentials: api.platform.censys.io → Account → Personal Access Tokens
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ from osint_api.config import get_settings
 from osint_api.schemas import EvidenceHit, ToolInfo, ToolResult
 from osint_api.tools.base import BaseTool
 
-_BASE    = "https://search.censys.io/api/v2"
+_BASE    = "https://api.platform.censys.io"
 _TIMEOUT = httpx.Timeout(20.0, connect=10.0)
 
 
@@ -39,12 +40,15 @@ def _is_ip(value: str) -> bool:
         return False
 
 
-def _auth(settings) -> tuple[str, str] | None:
-    api_id     = getattr(settings, "censys_api_id",     None)
-    api_secret = getattr(settings, "censys_api_secret", None)
-    if api_id and api_secret:
-        return (api_id, api_secret)
-    return None
+def _headers(settings) -> dict[str, str] | None:
+    pat = getattr(settings, "censys_pat", None)
+    if not pat:
+        return None
+    h = {"Authorization": f"Bearer {pat}", "Accept": "application/json"}
+    org_id = getattr(settings, "censys_org_id", None)
+    if org_id:
+        h["X-Organization-ID"] = org_id
+    return h
 
 
 def _missing_key_result(query: str) -> ToolResult:
@@ -53,19 +57,11 @@ def _missing_key_result(query: str) -> ToolResult:
         query=query,
         success=False,
         errors=[
-            "Censys Search API credentials not configured. "
-            "Set OSINT_CENSYS_API_ID and OSINT_CENSYS_API_SECRET in .env. "
-            "Get them at search.censys.io → Account → API."
+            "Censys Platform API credentials not configured. "
+            "Set OSINT_CENSYS_PAT in .env. "
+            "Create a Personal Access Token at api.platform.censys.io → Account → PATs."
         ],
     )
-
-
-def _remaining(response: httpx.Response) -> int | None:
-    val = response.headers.get("X-Censys-Remaining-Queries")
-    try:
-        return int(val) if val is not None else None
-    except (TypeError, ValueError):
-        return None
 
 
 def _service_summary(services: list[dict[str, Any]]) -> str:
@@ -79,7 +75,7 @@ def _service_summary(services: list[dict[str, Any]]) -> str:
 
 
 def _build_host_hit(data: dict[str, Any], query: str) -> EvidenceHit:
-    """Parse a Censys v2 host record into an EvidenceHit."""
+    """Parse a Censys host record into an EvidenceHit."""
     ip       = data.get("ip", query)
     services = data.get("services", [])
     loc      = data.get("location", {})
@@ -127,10 +123,10 @@ class CensysTool(BaseTool):
     info = ToolInfo(
         name="censys",
         description=(
-            "Queries the Censys Search API v2 for internet-wide host intelligence. "
+            "Queries the Censys Platform API v3 for internet-wide host intelligence. "
             "Direct IP lookup returns services, location, ASN, and labels. "
             "Domain and query targets use the full-text host search index. "
-            "Requires API ID + Secret from search.censys.io."
+            "Requires a Personal Access Token from api.platform.censys.io."
         ),
         supported_target_types=["ip", "domain", "query"],
         requires_api_key=True,
@@ -145,20 +141,19 @@ class CensysTool(BaseTool):
         self,
         client: httpx.AsyncClient,
         ip: str,
-        auth: tuple[str, str],
-    ) -> tuple[list[EvidenceHit], int | None, str | None]:
-        """GET /api/v2/hosts/{ip} — returns (hits, remaining, note)."""
-        resp = await client.get(f"{_BASE}/hosts/{ip}", auth=auth)
-        remaining = _remaining(resp)
+        headers: dict[str, str],
+    ) -> tuple[list[EvidenceHit], str | None]:
+        """GET /v3/global/asset/host/{ip} — returns (hits, note)."""
+        resp = await client.get(f"{_BASE}/v3/global/asset/host/{ip}", headers=headers)
 
         if resp.status_code == 404:
-            return [], remaining, f"No Censys host record found for {ip}."
+            return [], f"No Censys host record found for {ip}."
 
         resp.raise_for_status()
         body   = resp.json()
         result = body.get("result", body)
         hit    = _build_host_hit(result, ip)
-        return [hit], remaining, None
+        return [hit], None
 
     # ── Full-text host search ─────────────────────────────────────────────────
 
@@ -167,18 +162,20 @@ class CensysTool(BaseTool):
         client: httpx.AsyncClient,
         query: str,
         max_results: int,
-        auth: tuple[str, str],
+        headers: dict[str, str],
     ) -> tuple[list[EvidenceHit], int | None]:
-        """POST /api/v2/hosts/search — returns (hits, remaining)."""
-        payload = {"q": query, "per_page": min(max_results, 100)}
-        resp    = await client.post(f"{_BASE}/hosts/search", json=payload, auth=auth)
-        remaining = _remaining(resp)
+        """POST /v3/global/search — returns (hits, total)."""
+        payload = {"query": query, "page_size": min(max_results, 100)}
+        resp    = await client.post(
+            f"{_BASE}/v3/global/search", json=payload, headers=headers
+        )
         resp.raise_for_status()
 
-        body  = resp.json()
+        body     = resp.json()
         hits_raw = body.get("result", {}).get("hits", [])
-        hits = [_build_host_hit(h, query) for h in hits_raw[:max_results]]
-        return hits, remaining
+        total    = body.get("result", {}).get("total", None)
+        hits     = [_build_host_hit(h, query) for h in hits_raw[:max_results]]
+        return hits, total
 
     # ── Public entry point ────────────────────────────────────────────────────
 
@@ -189,18 +186,16 @@ class CensysTool(BaseTool):
         max_results: int = 5,
         **kwargs: Any,
     ) -> ToolResult:
-        auth = _auth(self.settings)
-        if not auth:
+        hdrs = _headers(self.settings)
+        if not hdrs:
             return _missing_key_result(target)
 
         async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
             try:
                 # ── Direct IP lookup ──────────────────────────────────────────
                 if _is_ip(target) or target_type == "ip":
-                    hits, remaining, note = await self._lookup_host(client, target, auth)
+                    hits, note = await self._lookup_host(client, target, hdrs)
                     meta: dict[str, Any] = {"lookup_type": "host"}
-                    if remaining is not None:
-                        meta["remaining_queries"] = remaining
                     if note:
                         meta["note"] = note
                     return ToolResult(
@@ -210,14 +205,14 @@ class CensysTool(BaseTool):
 
                 # ── Domain → search by parsed hostname ────────────────────────
                 if target_type == "domain":
-                    q = f'parsed.names: {target}'
+                    q = f"parsed.names: {target}"
                 else:
-                    q = target   # pass raw Censys query through unchanged
+                    q = target
 
-                hits, remaining = await self._search_hosts(client, q, max_results, auth)
+                hits, total = await self._search_hosts(client, q, max_results, hdrs)
                 meta = {"lookup_type": "search", "query_used": q}
-                if remaining is not None:
-                    meta["remaining_queries"] = remaining
+                if total is not None:
+                    meta["total_results"] = total
                 if not hits:
                     meta["note"] = f"No Censys hosts matched query: {q}"
                 return ToolResult(
