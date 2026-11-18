@@ -54,6 +54,9 @@ class Settings(BaseSettings):
     # AbuseIPDB — https://www.abuseipdb.com/api
     abuseipdb_api_key: str | None = None
 
+    # abuse.ch (ThreatFox + URLhaus) — register free at https://auth.abuse.ch/
+    abusech_api_key: str | None = None
+
     # Have I Been Pwned — https://haveibeenpwned.com/API/Key ($4/month)
     hibp_api_key: str | None = None
 
@@ -181,7 +184,7 @@ class Settings(BaseSettings):
     # Gemini API — https://aistudio.google.com/apikey (free, no credit card)
     # Set OSINT_USE_GEMINI=true and OSINT_GEMINI_API_KEY=AIza... to switch from local model
     gemini_api_key: str | None = None
-    gemini_model: str = "gemini-flash-lite-latest"
+    gemini_model: str = "gemini-2.0-flash-lite"
     gemini_max_tokens: int = 4000
     gemini_temperature: float = 0.3
     use_gemini: bool = False   # set to true once key is added

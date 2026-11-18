@@ -1,6 +1,6 @@
 """
 ThreatFox (abuse.ch) — IOC database for malware indicators.
-No API key required. https://threatfox.abuse.ch
+Requires a free API key from https://auth.abuse.ch/
 Supports IP, domain, email, and file hash lookups.
 """
 from __future__ import annotations
@@ -10,20 +10,27 @@ from typing import Any
 
 import httpx
 
+from osint_api.config import get_settings
 from osint_api.schemas import EvidenceHit, ToolInfo, ToolResult
 from osint_api.tools.base import BaseTool
 
 _BASE = "https://threatfox-api.abuse.ch/api/v1/"
 _TIMEOUT = httpx.Timeout(20.0, connect=10.0)
-_HEADERS = {
-    "User-Agent": "OSINT-Research-Tool/1.0 (open-source; research use)",
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-}
 
 
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _build_headers(api_key: str | None) -> dict[str, str]:
+    h = {
+        "User-Agent": "OSINT-Research-Tool/1.0 (open-source; research use)",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+    if api_key:
+        h["Auth-Key"] = api_key
+    return h
 
 
 class ThreatFoxTool(BaseTool):
@@ -31,19 +38,29 @@ class ThreatFoxTool(BaseTool):
         name="threatfox",
         description=(
             "ThreatFox (abuse.ch) — IOC database: malware indicators for IPs, domains, "
-            "emails, and file hashes. No API key required."
+            "emails, and file hashes. Requires OSINT_ABUSECH_API_KEY (free at auth.abuse.ch)."
         ),
         supported_target_types=["ip", "domain", "email", "hash"],
-        requires_api_key=False,
+        requires_api_key=True,
     )
+
+    def __init__(self) -> None:
+        self.settings = get_settings()
 
     async def run(
         self, target: str, target_type: str = "ip",
         max_results: int = 10, **kwargs: Any
     ) -> ToolResult:
+        api_key = getattr(self.settings, "abusech_api_key", None)
+        if not api_key:
+            return ToolResult(
+                source="threatfox", query=target, success=False,
+                errors=["ThreatFox requires OSINT_ABUSECH_API_KEY. Register free at https://auth.abuse.ch/"],
+            )
+
         payload = {"query": "search_ioc", "search_term": target}
 
-        async with httpx.AsyncClient(timeout=_TIMEOUT, headers=_HEADERS) as client:
+        async with httpx.AsyncClient(timeout=_TIMEOUT, headers=_build_headers(api_key)) as client:
             try:
                 resp = await client.post(_BASE, json=payload)
                 resp.raise_for_status()

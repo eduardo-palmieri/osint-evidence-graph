@@ -152,6 +152,9 @@ class CensysTool(BaseTool):
         resp.raise_for_status()
         body   = resp.json()
         result = body.get("result", body)
+        # v3 wraps host data under result.host in some response shapes
+        if isinstance(result, dict) and "host" in result and "ip" not in result:
+            result = result["host"]
         hit    = _build_host_hit(result, ip)
         return [hit], None
 
@@ -172,8 +175,9 @@ class CensysTool(BaseTool):
         resp.raise_for_status()
 
         body     = resp.json()
-        hits_raw = body.get("result", {}).get("hits", [])
-        total    = body.get("result", {}).get("total", None)
+        result   = body.get("result", {})
+        hits_raw = result.get("hits", result.get("assets", []))
+        total    = result.get("total", result.get("total_count", None))
         hits     = [_build_host_hit(h, query) for h in hits_raw[:max_results]]
         return hits, total
 
