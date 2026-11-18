@@ -1,17 +1,15 @@
 """
-Censys ASM API tool — Attack Surface Management platform.
+Censys Search API v2 tool — internet-wide host/certificate scan database.
 
-Uses the Censys ASM API (app.censys.io) with Organization ID authentication.
+Uses the Censys Search API (search.censys.io/api/v2) with Basic auth.
 
 Endpoints used:
-  GET  /api/v1/assets/hosts            — list hosts in your ASM inventory
-  GET  /api/v1/assets/domains          — list domains in your ASM inventory
-  GET  /api/v1/assets/certificates     — list certificates
-  POST /api/v1/seeds                   — query seeds (root domains/IPs)
+  GET  /api/v2/hosts/{ip}        — full host record for a known IP
+  POST /api/v2/hosts/search      — query the full Censys host index
 
-Auth: Bearer token using OSINT_CENSYS_ORG_ID as the API key.
-Docs: https://app.censys.io/api
-Credentials: OSINT_CENSYS_ORG_ID in .env
+Auth: HTTP Basic  OSINT_CENSYS_API_ID : OSINT_CENSYS_API_SECRET
+Docs: https://search.censys.io/api
+Credentials: get them at search.censys.io → Account → API
 """
 from __future__ import annotations
 
@@ -25,7 +23,7 @@ from osint_api.config import get_settings
 from osint_api.schemas import EvidenceHit, ToolInfo, ToolResult
 from osint_api.tools.base import BaseTool
 
-_BASE = "https://app.censys.io/api/v1"
+_BASE    = "https://search.censys.io/api/v2"
 _TIMEOUT = httpx.Timeout(20.0, connect=10.0)
 
 
@@ -41,16 +39,11 @@ def _is_ip(value: str) -> bool:
         return False
 
 
-def _headers(settings) -> dict[str, str] | None:
-    """Return ASM auth headers using Organization ID."""
-    org_id = getattr(settings, "censys_org_id", None) or settings.censys_api_id
-    if org_id:
-        return {
-            "Authorization": f"Bearer {org_id}",
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "Censys-Organization-Id": org_id,
-        }
+def _auth(settings) -> tuple[str, str] | None:
+    api_id     = getattr(settings, "censys_api_id",     None)
+    api_secret = getattr(settings, "censys_api_secret", None)
+    if api_id and api_secret:
+        return (api_id, api_secret)
     return None
 
 
@@ -60,51 +53,57 @@ def _missing_key_result(query: str) -> ToolResult:
         query=query,
         success=False,
         errors=[
-            "Censys ASM credentials not configured. "
-            "Set OSINT_CENSYS_ORG_ID in .env. "
-            "Find it at app.censys.io under your organization settings."
+            "Censys Search API credentials not configured. "
+            "Set OSINT_CENSYS_API_ID and OSINT_CENSYS_API_SECRET in .env. "
+            "Get them at search.censys.io → Account → API."
         ],
     )
 
 
+def _remaining(response: httpx.Response) -> int | None:
+    val = response.headers.get("X-Censys-Remaining-Queries")
+    try:
+        return int(val) if val is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
 def _service_summary(services: list[dict[str, Any]]) -> str:
-    """Produce a compact string of open ports/services."""
     parts: list[str] = []
-    for svc in services:
-        port = svc.get("port", "?")
+    for svc in services[:10]:
+        port  = svc.get("port", "?")
         proto = svc.get("transport_protocol", "")
-        name = svc.get("extended_service_name") or svc.get("service_name", "")
+        name  = svc.get("extended_service_name") or svc.get("service_name", "")
         parts.append(f"{port}/{proto}/{name}" if name else f"{port}/{proto}")
     return ", ".join(parts) if parts else "none"
 
 
 def _build_host_hit(data: dict[str, Any], query: str) -> EvidenceHit:
-    """Parse a Censys host record into an EvidenceHit."""
-    ip = data.get("ip", query)
+    """Parse a Censys v2 host record into an EvidenceHit."""
+    ip       = data.get("ip", query)
     services = data.get("services", [])
-    location = data.get("location", {})
+    loc      = data.get("location", {})
     asn_info = data.get("autonomous_system", {})
-    labels = data.get("labels", [])
-    last_updated = data.get("last_updated_at", _utc_now())
+    labels   = data.get("labels", [])
+    updated  = data.get("last_updated_at", _utc_now())
 
-    country = location.get("country", "")
-    city = location.get("city", "")
-    asn = asn_info.get("asn", "")
-    org = asn_info.get("description") or asn_info.get("name", "")
+    country    = loc.get("country", "")
+    city       = loc.get("city", "")
+    asn        = asn_info.get("asn", "")
+    org        = asn_info.get("description") or asn_info.get("name", "")
     bgp_prefix = asn_info.get("bgp_prefix", "")
+    svc_str    = _service_summary(services)
 
-    svc_str = _service_summary(services[:10])
-
-    summary_parts = [
+    parts = [
         f"Censys host record for {ip}.",
         f"Open services: {svc_str}." if svc_str != "none" else "No services listed.",
         f"Location: {city}, {country}." if city or country else None,
         f"ASN: AS{asn} ({org})." if asn else (f"Org: {org}." if org else None),
         f"BGP prefix: {bgp_prefix}." if bgp_prefix else None,
         f"Labels: {', '.join(labels)}." if labels else None,
-        f"Last updated: {last_updated[:10]}." if last_updated else None,
+        f"Last updated: {updated[:10]}." if updated else None,
     ]
-    summary = " ".join(p for p in summary_parts if p)
+    summary = " ".join(p for p in parts if p)
 
     return EvidenceHit(
         entity=ip,
@@ -113,11 +112,11 @@ def _build_host_hit(data: dict[str, Any], query: str) -> EvidenceHit:
         summary=summary,
         confidence=0.85,
         source_url=f"https://search.censys.io/hosts/{ip}",
-        timestamp=last_updated,
+        timestamp=updated,
         raw={
             "ip": ip,
             "services": services[:20],
-            "location": location,
+            "location": loc,
             "autonomous_system": asn_info,
             "labels": labels,
         },
@@ -128,9 +127,10 @@ class CensysTool(BaseTool):
     info = ToolInfo(
         name="censys",
         description=(
-            "Queries the Censys ASM API for attack surface intelligence. "
-            "Returns hosts, domains, certificates, and open services from your "
-            "Censys ASM inventory. Requires Organization ID from app.censys.io."
+            "Queries the Censys Search API v2 for internet-wide host intelligence. "
+            "Direct IP lookup returns services, location, ASN, and labels. "
+            "Domain and query targets use the full-text host search index. "
+            "Requires API ID + Secret from search.censys.io."
         ),
         supported_target_types=["ip", "domain", "query"],
         requires_api_key=True,
@@ -139,69 +139,48 @@ class CensysTool(BaseTool):
     def __init__(self) -> None:
         self.settings = get_settings()
 
-    async def _fetch_assets(
+    # ── IP host lookup ────────────────────────────────────────────────────────
+
+    async def _lookup_host(
         self,
         client: httpx.AsyncClient,
-        asset_type: str,
-        target: str,
+        ip: str,
+        auth: tuple[str, str],
+    ) -> tuple[list[EvidenceHit], int | None, str | None]:
+        """GET /api/v2/hosts/{ip} — returns (hits, remaining, note)."""
+        resp = await client.get(f"{_BASE}/hosts/{ip}", auth=auth)
+        remaining = _remaining(resp)
+
+        if resp.status_code == 404:
+            return [], remaining, f"No Censys host record found for {ip}."
+
+        resp.raise_for_status()
+        body   = resp.json()
+        result = body.get("result", body)
+        hit    = _build_host_hit(result, ip)
+        return [hit], remaining, None
+
+    # ── Full-text host search ─────────────────────────────────────────────────
+
+    async def _search_hosts(
+        self,
+        client: httpx.AsyncClient,
+        query: str,
         max_results: int,
-        headers: dict,
-    ) -> list[dict]:
-        """Fetch assets of a given type from Censys ASM."""
-        try:
-            resp = await client.get(
-                f"{_BASE}/assets/{asset_type}",
-                headers=headers,
-                params={"pageSize": min(max_results, 50), "q": target},
-            )
-            if resp.status_code == 404:
-                return []
-            resp.raise_for_status()
-            data = resp.json()
-            return data.get("assets", data.get("results", data.get("hits", [])))
-        except Exception:
-            return []
+        auth: tuple[str, str],
+    ) -> tuple[list[EvidenceHit], int | None]:
+        """POST /api/v2/hosts/search — returns (hits, remaining)."""
+        payload = {"q": query, "per_page": min(max_results, 100)}
+        resp    = await client.post(f"{_BASE}/hosts/search", json=payload, auth=auth)
+        remaining = _remaining(resp)
+        resp.raise_for_status()
 
-    def _make_hit(self, asset: dict, asset_type: str, target: str) -> EvidenceHit:
-        name = (
-            asset.get("name") or asset.get("ipAddress") or
-            asset.get("domain") or asset.get("ip") or target
-        )
-        services = asset.get("services", asset.get("openPorts", []))
-        tags = asset.get("tags", [])
-        last_seen = (asset.get("lastUpdatedAt") or asset.get("discoveredAt") or "")[:10]
-        country = asset.get("countryCode") or ""
-        org = asset.get("autonomousSystem", {}).get("name", "") if isinstance(asset.get("autonomousSystem"), dict) else ""
+        body  = resp.json()
+        hits_raw = body.get("result", {}).get("hits", [])
+        hits = [_build_host_hit(h, query) for h in hits_raw[:max_results]]
+        return hits, remaining
 
-        svc_str = ""
-        if isinstance(services, list) and services:
-            if isinstance(services[0], dict):
-                svc_str = ", ".join(str(s.get("port", s)) for s in services[:5])
-            else:
-                svc_str = ", ".join(str(s) for s in services[:5])
-
-        summary_parts = [f"Censys ASM [{asset_type}]: {name}"]
-        if svc_str:
-            summary_parts.append(f"Services: {svc_str}")
-        if country:
-            summary_parts.append(f"Country: {country}")
-        if org:
-            summary_parts.append(f"Org: {org}")
-        if tags:
-            summary_parts.append(f"Tags: {', '.join(str(t) for t in tags[:3])}")
-        if last_seen:
-            summary_parts.append(f"Last seen: {last_seen}")
-
-        return EvidenceHit(
-            entity=str(name),
-            entity_type=asset_type,
-            title=f"{asset_type}: {name}",
-            summary=" | ".join(summary_parts),
-            confidence=0.85,
-            source_url=f"https://app.censys.io/hosts/{name}" if asset_type == "hosts" else None,
-            timestamp=last_seen or _utc_now(),
-            raw=asset,
-        )
+    # ── Public entry point ────────────────────────────────────────────────────
 
     async def run(
         self,
@@ -210,51 +189,49 @@ class CensysTool(BaseTool):
         max_results: int = 5,
         **kwargs: Any,
     ) -> ToolResult:
-        headers = _headers(self.settings)
-        if not headers:
+        auth = _auth(self.settings)
+        if not auth:
             return _missing_key_result(target)
 
-        # Choose asset types based on target
-        if _is_ip(target) or target_type == "ip":
-            asset_types = ["hosts"]
-        elif target_type == "domain":
-            asset_types = ["domains", "hosts", "certificates"]
-        else:
-            asset_types = ["hosts", "domains"]
-
-        all_hits: list[EvidenceHit] = []
-
         async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
-            for asset_type in asset_types:
-                if len(all_hits) >= max_results:
-                    break
-                try:
-                    assets = await self._fetch_assets(
-                        client, asset_type, target, max_results, headers
-                    )
-                    for asset in assets[:max_results]:
-                        all_hits.append(self._make_hit(asset, asset_type, target))
-                except httpx.HTTPStatusError as exc:
+            try:
+                # ── Direct IP lookup ──────────────────────────────────────────
+                if _is_ip(target) or target_type == "ip":
+                    hits, remaining, note = await self._lookup_host(client, target, auth)
+                    meta: dict[str, Any] = {"lookup_type": "host"}
+                    if remaining is not None:
+                        meta["remaining_queries"] = remaining
+                    if note:
+                        meta["note"] = note
                     return ToolResult(
-                        source="censys", query=target, success=False,
-                        errors=[f"Censys ASM error: {exc.response.status_code} {exc.response.text[:200]}"],
-                    )
-                except Exception as exc:
-                    return ToolResult(
-                        source="censys", query=target, success=False,
-                        errors=[f"Censys ASM error: {exc}"],
+                        source="censys", query=target,
+                        success=True, hits=hits, metadata=meta,
                     )
 
-        if not all_hits:
-            return ToolResult(
-                source="censys", query=target, success=True, hits=[],
-                metadata={"note": "No assets found in Censys ASM inventory for this target."},
-            )
+                # ── Domain → search by parsed hostname ────────────────────────
+                if target_type == "domain":
+                    q = f'parsed.names: {target}'
+                else:
+                    q = target   # pass raw Censys query through unchanged
 
-        return ToolResult(
-            source="censys",
-            query=target,
-            success=True,
-            hits=all_hits[:max_results],
-            metadata={"asset_types_queried": asset_types},
-        )
+                hits, remaining = await self._search_hosts(client, q, max_results, auth)
+                meta = {"lookup_type": "search", "query_used": q}
+                if remaining is not None:
+                    meta["remaining_queries"] = remaining
+                if not hits:
+                    meta["note"] = f"No Censys hosts matched query: {q}"
+                return ToolResult(
+                    source="censys", query=target,
+                    success=True, hits=hits, metadata=meta,
+                )
+
+            except httpx.HTTPStatusError as exc:
+                return ToolResult(
+                    source="censys", query=target, success=False,
+                    errors=[f"Censys API error: {exc.response.status_code} {exc.response.text[:200]}"],
+                )
+            except Exception as exc:
+                return ToolResult(
+                    source="censys", query=target, success=False,
+                    errors=[f"Censys error: {exc}"],
+                )
