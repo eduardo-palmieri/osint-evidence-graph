@@ -50,6 +50,7 @@ from enum import Enum
 from typing import Any
 
 from osint_api.schemas import EvidenceHit, ToolResult
+from osint_api.services.source_families import get_family
 
 
 # ── Enumerations ──────────────────────────────────────────────────────────────
@@ -209,11 +210,20 @@ class EvidenceStateGraph:
     6. Serialise:                 graph.to_dict()
     """
 
-    def __init__(self, target: str, target_type: str, objective: str = "") -> None:
+    def __init__(
+        self,
+        target: str,
+        target_type: str,
+        objective: str = "",
+        independence_rule: str = "family",
+    ) -> None:
         self.target = target
         self.target_type = target_type
         self.objective = objective
         self.created_at = datetime.now(timezone.utc).isoformat()
+        # "family": SUPPORTED requires ≥2 distinct source families (paper rule)
+        # "source": SUPPORTED requires ≥2 independent sources (legacy rule)
+        self.independence_rule = independence_rule
 
         self.sources:  dict[str, SourceNode]  = {}
         self.claims:   dict[str, ClaimNode]   = {}
@@ -232,8 +242,9 @@ class EvidenceStateGraph:
         tool_results: list[ToolResult],
         objective: str = "",
         _skip_normalisation: bool = False,
+        independence_rule: str = "family",
     ) -> "EvidenceStateGraph":
-        graph = cls(target, target_type, objective)
+        graph = cls(target, target_type, objective, independence_rule=independence_rule)
         graph._skip_normalisation = _skip_normalisation
         for tr in tool_results:
             if tr.success and tr.hits:
@@ -318,6 +329,29 @@ class EvidenceStateGraph:
             self._resolve_claim(claim_id)
 
     # ── Confidence computation ─────────────────────────────────────────────────
+
+    def _independent_families(self, claim_id: str) -> set[str]:
+        """
+        Return the set of distinct source families that independently support
+        a claim (paper §3.3 family-independence rule).
+
+        A source contributes its family ONLY IF none of its DERIVED_FROM
+        parents also support this claim (DERIVED_FROM filter).
+        """
+        claim = self.claims.get(claim_id)
+        if not claim:
+            return set()
+
+        supporting_ids = set(claim.supporting_sources)
+        families: set[str] = set()
+        for sid in supporting_ids:
+            source = self.sources.get(sid)
+            if not source:
+                continue
+            parents_also_support = supporting_ids & source.derived_from
+            if not parents_also_support and "__aggregator__" not in source.derived_from:
+                families.add(get_family(source.tool_name))
+        return families
 
     def _independent_support_count(self, claim_id: str) -> int:
         """
@@ -404,7 +438,7 @@ class EvidenceStateGraph:
             values: dict[str, str] = {}
             for cid in claim_ids:
                 text = self.claims[cid].claim_text
-                years = re.findall(r"\b(19|20)\d{2}\b", text)
+                years = re.findall(r"\b(?:19|20)\d{2}\b", text)
                 if years:
                     values[cid] = years[0]
 
@@ -425,25 +459,45 @@ class EvidenceStateGraph:
                                     self.claims[cid].contradicting_sources.append(sid)
 
     def _resolve_claim(self, claim_id: str) -> None:
-        """Set status and confidence for one claim."""
+        """Set status and confidence for one claim.
+
+        independence_rule == "family"  (default, paper §3.3):
+            SUPPORTED requires ≥2 distinct source families with no DERIVED_FROM
+            ancestor also supporting the claim.
+        independence_rule == "source"  (legacy/ablation):
+            SUPPORTED requires ≥2 independent sources (original behaviour).
+
+        Status precedence (both rules):
+            CONTRADICTED  >  SUPPORTED  >  UNRESOLVED  >  UNSUPPORTED
+        """
         claim = self.claims.get(claim_id)
         if not claim:
             return
 
-        indep = self._independent_support_count(claim_id)
         conflict = len(set(claim.contradicting_sources))
         confidence = self._compute_confidence(claim_id)
         claim.confidence = confidence
 
         if len(claim.supporting_sources) == 0:
             claim.status = EvidenceStatus.UNSUPPORTED
-        elif conflict > 0:
+            return
+
+        if conflict > 0:
             claim.status = EvidenceStatus.CONTRADICTED
-        elif indep >= 2:
-            claim.status = EvidenceStatus.SUPPORTED
+            return
+
+        if self.independence_rule == "family":
+            families = self._independent_families(claim_id)
+            if len(families) >= 2:
+                claim.status = EvidenceStatus.SUPPORTED
+            else:
+                claim.status = EvidenceStatus.UNRESOLVED
         else:
-            # Only 1 source (or only derived sources) — cannot independently corroborate
-            claim.status = EvidenceStatus.UNRESOLVED
+            indep = self._independent_support_count(claim_id)
+            if indep >= 2:
+                claim.status = EvidenceStatus.SUPPORTED
+            else:
+                claim.status = EvidenceStatus.UNRESOLVED
 
     def _resolve_all_claims(self) -> None:
         # Phase 3: semantic deduplication before resolution
@@ -675,10 +729,11 @@ class EvidenceStateGraph:
 
     def to_dict(self) -> dict[str, Any]:
         return {
-            "target":       self.target,
-            "target_type":  self.target_type,
-            "objective":    self.objective,
-            "created_at":   self.created_at,
+            "target":            self.target,
+            "target_type":       self.target_type,
+            "objective":         self.objective,
+            "created_at":        self.created_at,
+            "independence_rule": self.independence_rule,
             "summary":      self.evidence_gaps(),
             "claims": [
                 {

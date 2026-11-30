@@ -307,7 +307,7 @@ TEST_CASES: list[dict[str, Any]] = [
     {
         "case_id": "C01",
         "target": "CVE-2021-44228 Log4Shell Apache Log4j vulnerability",
-        "target_type": "query",
+        "target_type": "cve",
         "objective": "Identify affected software, severity and exploitation status",
         "ground_truth": {
             "product": ["Log4j", "log4j2", "Apache"],
@@ -446,7 +446,7 @@ async def run_case(
         store_results_in_rag=False,
         max_results_per_tool=max_results,
         tools=tools or [],
-        adaptive_q_threshold=0.72,
+        adaptive_q_threshold=0.75,
         adaptive_max_rounds=3,
         adaptive_max_tools_per_round=3,
         run_verification=run_verification,
@@ -458,6 +458,21 @@ async def run_case(
 
     report_text = response.report or ""
     auto_score = _auto_score(report_text, case.get("ground_truth", {}))
+
+    # Pull claim-level counts for paper tables
+    cg = response.claim_graph or {}
+    cg_summary = cg.get("summary", {})
+    n_supported    = cg_summary.get("supported", 0)
+    n_unresolved   = cg_summary.get("unresolved", 0)
+    n_contradicted = cg_summary.get("contradicted", 0)
+    n_unsupported  = cg_summary.get("unsupported", 0)
+    n_total        = cg_summary.get("total_claims", 0)
+    q_full         = cg_summary.get("sufficiency_score", 0.0)
+    norm_stats     = cg.get("summary", {})  # normalisation embedded in summary for now
+
+    # Cross-family vs within-family merge counts from normalisation stats
+    norm_detail = cg.get("normalisation_stats", {})
+    merged_total = norm_detail.get("merged_total", 0)
 
     result = {
         "case_id": case["case_id"],
@@ -476,16 +491,35 @@ async def run_case(
         "rag_hits_count": len(response.rag_hits),
         "report": report_text,
         "auto_score": auto_score,
+        # Paper metrics — full precision Q and per-status claim counts
+        "Q": q_full,
+        "nS": n_supported,
+        "nU": n_unresolved,
+        "nC": n_contradicted,
+        "nX": n_unsupported,
+        "n_total_claims": n_total,
+        "merged_claims": merged_total,
+        "independence_rule": cg.get("independence_rule", "family"),
         # Claim-level graph data for ablation studies (tau sweep, etc.)
-        "claim_graph": response.claim_graph,
+        "claim_graph": cg,
         # Phase 5: claim verification result
         "verification": response.verification,
-        # Full evidence graph data embedded for later analysis
-        "evidence_summary": [
+        # Raw tool results for offline rescoring (source-level independence ablation)
+        "raw_tool_results": [
             {
                 "source": e.source,
                 "success": e.success,
-                "hits": len(e.hits),
+                "hits": [
+                    {
+                        "entity": h.entity,
+                        "entity_type": h.entity_type,
+                        "summary": h.summary,
+                        "confidence": h.confidence,
+                        "source_url": h.source_url,
+                        "timestamp": h.timestamp,
+                    }
+                    for h in e.hits
+                ],
                 "errors": e.errors,
             }
             for e in response.evidence

@@ -201,3 +201,37 @@ def calibrate_evidence_lines(
 def apply_calibration_to_objective(objective: str, prefix: str) -> str:
     """Prepend calibration prefix to the investigation objective string."""
     return f"{prefix}\n\nObjective: {objective}"
+
+
+def write_hedge_strings_json(output_path: str | None = None) -> dict:
+    """
+    Serialise the hedge string table to JSON for the paper appendix.
+
+    Returns the dict (also writes to output_path when given).
+    Used by compute_stats_v2.py and cited in the paper as Table A1.
+    """
+    import json
+    from pathlib import Path
+
+    data = {
+        "description": (
+            "Calibrated-generation hedge strings by evidence quality tier. "
+            "Injected into the report-generation prompt via calibrate_evidence_lines()."
+        ),
+        "tiers": [
+            {
+                "name":  t.name,
+                "q_min": t.q_min,
+                "lead":  t.lead,
+                "hedge": t.hedge or "(none — confident language appropriate)",
+            }
+            for t in _TIERS
+        ],
+    }
+
+    if output_path:
+        p = Path(output_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    return data

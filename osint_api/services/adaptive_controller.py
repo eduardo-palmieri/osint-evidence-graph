@@ -56,6 +56,7 @@ from typing import Any
 
 from osint_api.schemas import InvestigationRequest, ToolResult
 from osint_api.services.evidence_graph import EvidenceStateGraph
+from osint_api.services.source_families import get_family, get_seed_tools
 
 logger = logging.getLogger(__name__)
 
@@ -127,20 +128,22 @@ TOOL_METADATA: dict[str, dict[str, Any]] = {
     "theharvester":     {"types": ["contact_email", "general"],                                        "family": "framework",  "cost": 20},
 }
 
-# Groups of tools that share the same underlying data — running two from the same
-# family after one already ran provides low independence gain
+# Within-family independence penalty: running a 2nd tool from the same family
+# adds less corroboration value.  Canonical families from source_families.py.
 _FAMILY_INDEPENDENCE: dict[str, float] = {
-    "wiki":       0.1,   # wikidata/wikipedia mirror each other
-    "news":       0.4,   # news APIs often re-publish same wire copy
-    "people_api": 0.5,
-    "breach":     0.6,
-    "social":     0.7,
-    "username":   0.5,
-    "email":      0.6,
-    "dns":        0.6,
-    "sanctions":  0.3,
-    "framework":  0.8,
-    "websearch":  0.5,
+    "wiki":        0.1,   # wikidata/wikipedia mirror each other
+    "news":        0.4,   # news APIs often re-publish same wire copy
+    "data_broker": 0.5,
+    "breach":      0.6,
+    "social":      0.7,
+    "username":    0.5,
+    "email":       0.6,
+    "infra":       0.6,
+    "sanctions":   0.3,
+    "framework":   0.8,
+    "websearch":   0.5,
+    "scan":        0.6,
+    "corporate":   0.9,
 }
 
 # Which claim types map to which target_type groups
@@ -153,6 +156,7 @@ _TYPE_GAP_PRIORITY: dict[str, list[str]] = {
     "username": ["general", "contact_email"],
     "phone":    ["contact_phone", "location", "general"],
     "query":    ["general", "sanction", "corporate"],
+    "cve":      ["general", "sanction"],
 }
 
 
@@ -213,10 +217,13 @@ class AdaptiveInvestigationController:
         all_selected: list[str] = []
 
         # ── Round 0: seed run ────────────────────────────────────────────────
-        # Use the orchestrator's static selector as the seed — it covers the
-        # target_type broadly.  This preserves full backwards compatibility.
-        seed_tools = self.orchestrator.select_tools(req)
-        logger.info("[Adaptive] Seed round: %d tools", len(seed_tools))
+        # Use SEED_TOOLS (3–5 tools, ≥3 distinct families) as the seed set.
+        # Falls back to orchestrator.select_tools() if no seed defined.
+        seed_tools = [
+            t for t in get_seed_tools(req.target_type)
+            if self.orchestrator.registry.get(t)
+        ] or self.orchestrator.select_tools(req)
+        logger.info("[Adaptive] Seed round: %d tools %s", len(seed_tools), seed_tools)
         seed_results = await self._run_tools(req, seed_tools)
         all_results.extend(seed_results)
         all_selected.extend(seed_tools)
@@ -276,13 +283,27 @@ class AdaptiveInvestigationController:
             new_gaps = graph.evidence_gaps()
             dq = new_gaps["sufficiency_score"] - gaps["sufficiency_score"]
             logger.info(
-                "[Adaptive] Round %d complete: Q=%.3f (ΔQ=+%.3f)  supported=%d  unresolved=%d",
+                "[Adaptive] Round %d complete: Q=%.3f (ΔQ=+%.3f)  "
+                "supported=%d  unresolved=%d  contradicted=%d  "
+                "tools_used=%d  independent_sources=%d",
                 round_num,
                 new_gaps["sufficiency_score"],
                 dq,
                 new_gaps["supported"],
                 new_gaps["unresolved"],
+                new_gaps["contradicted"],
+                len(new_gaps["tools_used"]),
+                new_gaps["independent_source_count"],
             )
+            # Per-tool score log for paper appendix
+            for ts in top:
+                logger.debug(
+                    "[Adaptive] Round %d tool_score: tool=%s score=%.4f "
+                    "coverage=%.3f independence=%.3f expected_dq=%.3f cost=%.0f family=%s",
+                    round_num, ts.tool_name, ts.score,
+                    ts.coverage, ts.independence, ts.expected_dq, ts.cost,
+                    get_family(ts.tool_name),
+                )
 
         return all_selected, all_results, graph
 
@@ -302,10 +323,7 @@ class AdaptiveInvestigationController:
         """
         gap_types: set[str] = set(gaps.get("claim_types_needing_evidence", []))
         conflict_types: set[str] = set(gaps.get("claim_types_with_conflicts", []))
-        families_run: set[str] = {
-            TOOL_METADATA.get(t, {}).get("family", "other")
-            for t in tools_already_run
-        }
+        families_run: set[str] = {get_family(t) for t in tools_already_run}
         priority_types = _TYPE_GAP_PRIORITY.get(target_type, ["general"])
 
         # Tools that make sense per target_type (hard filter — prevents e.g.
@@ -332,6 +350,8 @@ class AdaptiveInvestigationController:
             "query":    {"wikipedia","gdelt","news","wikidata","ofac_sanctions","opencorporates",
                          "wayback_urls","github","eventregistry","worldnews","gnews","thenewsapi",
                          "currents","search","reconng"},
+            "cve":      {"search","news","virustotal","alienvault","urlscan","threatfox",
+                         "urlhaus","github","wikipedia"},
         }
         valid_tools = _VALID_BY_TYPE.get(target_type, set(TOOL_METADATA.keys()))
 
@@ -347,7 +367,7 @@ class AdaptiveInvestigationController:
                 continue
 
             tool_types: set[str] = set(meta.get("types", []))
-            family: str = meta.get("family", "other")
+            family: str = get_family(tool_name)   # canonical family from source_families.py
             cost: float = max(1.0, meta.get("cost", 5))
 
             # Coverage: fraction of gap types this tool addresses,
@@ -363,10 +383,7 @@ class AdaptiveInvestigationController:
             coverage = min(1.0, (priority_hits + conflict_bonus) / max(1, len(gap_types)))
 
             # Independence: penalise if this family was already well-covered
-            family_uses = sum(
-                1 for t in tools_already_run
-                if TOOL_METADATA.get(t, {}).get("family") == family
-            )
+            family_uses = sum(1 for t in tools_already_run if get_family(t) == family)
             base_indep = _FAMILY_INDEPENDENCE.get(family, 0.7)
             independence = base_indep / (1 + 0.5 * family_uses)
 

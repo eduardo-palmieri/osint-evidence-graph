@@ -38,38 +38,13 @@ logger = logging.getLogger(__name__)
 
 OUTPUTS_DIR = Path("experiments/outputs")
 SCORING_DIR = Path("experiments/scoring")
+SCORING_V2_DIR = Path("experiments/scoring_v2")
 
 # Injection levels: how many fake sources to inject per trial
 INJECT_LEVELS = [0, 1, 2, 5, 10]
 
-# Source family mapping (matches claim_normaliser / evidence_graph)
-_FAMILY = {
-    "wikipedia": "wiki",
-    "wikidata":  "wiki",
-    "news":      "news",
-    "gdelt":     "news",
-    "eventregistry": "news",
-    "worldnews": "news",
-    "gnews":     "news",
-    "thenewsapi":"news",
-    "currents":  "news",
-    "search":    "search",
-    "shodan":    "scan",
-    "censys":    "scan",
-    "virustotal":"scan",
-    "intelx":    "breach",
-    "breachdirectory": "breach",
-    "hibp":      "breach",
-    "leaklookup":"breach",
-    "peopledatalabs": "data_broker",
-    "fullcontact": "data_broker",
-    "apollo":    "data_broker",
-}
-_DEFAULT_FAMILY = "other"
-
-
-def _get_family(tool_name: str) -> str:
-    return _FAMILY.get(tool_name.lower(), _DEFAULT_FAMILY)
+# Import canonical family map — do NOT duplicate here
+from osint_api.services.source_families import get_family as _get_family, TOOL_FAMILIES as _FAMILY
 
 
 # ── Load stored claim graphs ──────────────────────────────────────────────────
@@ -112,7 +87,7 @@ def _compute_q(claims: list[dict]) -> float:
             contradicted += 1
             continue
         # Count independent families
-        families = {_get_family(t) for t in sup_tools}
+        families = {_family_with_overrides(t) for t in sup_tools}
         if len(families) >= 2:
             supported += 1
         else:
@@ -126,6 +101,13 @@ def _compute_q(claims: list[dict]) -> float:
 
 # ── Inject duplicates ─────────────────────────────────────────────────────────
 
+_FAKE_FAMILY_OVERRIDES: dict[str, str] = {}
+
+
+def _family_with_overrides(tool_name: str) -> str:
+    return _FAKE_FAMILY_OVERRIDES.get(tool_name) or _get_family(tool_name)
+
+
 def _inject_duplicates(claims_in: list[dict], n: int) -> list[dict]:
     """
     Clone the first supported claim N times with the same tool (same family).
@@ -133,7 +115,6 @@ def _inject_duplicates(claims_in: list[dict], n: int) -> list[dict]:
     """
     import copy
     claims = copy.deepcopy(claims_in)
-    # Find a supported claim to target
     target = next((c for c in claims if len(set(c.get("supporting", []))) >= 1), None)
     if target is None or n == 0:
         return claims
@@ -141,8 +122,7 @@ def _inject_duplicates(claims_in: list[dict], n: int) -> list[dict]:
     base_tool = (target["supporting"] or ["fake_tool"])[0]
     for i in range(n):
         fake_tool = f"{base_tool}_dup_{i}"
-        # Map fake tool to same family so it doesn't add independent support
-        _FAMILY[fake_tool] = _get_family(base_tool)
+        _FAKE_FAMILY_OVERRIDES[fake_tool] = _family_with_overrides(base_tool)
         target["supporting"] = target.get("supporting", []) + [fake_tool]
 
     return claims
@@ -157,11 +137,12 @@ def _inject_contradictions(claims_in: list[dict], n: int) -> list[dict]:
     """
     import copy
     claims = copy.deepcopy(claims_in)
-    supported = [c for c in claims if len({_get_family(t) for t in c.get("supporting", [])}) >= 2
+    supported = [c for c in claims
+                 if len({_family_with_overrides(t) for t in c.get("supporting", [])}) >= 2
                  and not c.get("contradicting")]
     for i, c in enumerate(supported[:n]):
         fake_tool = f"adversarial_source_{i}"
-        _FAMILY[fake_tool] = "adversarial"
+        _FAKE_FAMILY_OVERRIDES[fake_tool] = "adversarial"
         c["contradicting"] = c.get("contradicting", []) + [fake_tool]
     return claims
 
@@ -260,11 +241,17 @@ def run_experiment() -> None:
         },
     }
 
-    SCORING_DIR.mkdir(parents=True, exist_ok=True)
-    out_json = SCORING_DIR / "source_manipulation.json"
+    SCORING_V2_DIR.mkdir(parents=True, exist_ok=True)
+    out_json = SCORING_V2_DIR / "source_manipulation.json"
     out_json.write_text(json.dumps(result, indent=2), encoding="utf-8")
 
     # Markdown
+    # Expected ΔQ: duplicates should give ~0; contradictions should give -(0.2+0.5)*n/total ≈ negative
+    exp_dup = {n: 0.0 for n in INJECT_LEVELS}
+    # Rough expected Q drop per contradiction: (1.0+0.2)/total  (lose 1.0 from sup, gain -0.2)
+    avg_total = max(1, round(mean(len(_extract_claims(d["claim_graph"])) for d in graphs if d.get("claim_graph"))))
+    exp_con = {n: round(-1.2 * n / avg_total, 3) for n in INJECT_LEVELS}
+
     lines = [
         "# Source Manipulation Experiment",
         "",
@@ -273,14 +260,14 @@ def run_experiment() -> None:
         "",
         "## Duplicate Injection",
         "",
-        "Same tool (same source family) repeated N times — Q should be stable.",
+        "Same tool (same source family) repeated N times — Q should be stable (expected ΔQ ≈ 0).",
         "",
-        "| Duplicates injected | Mean Q | ΔQ vs 0 |",
-        "|---|---|---|",
+        "| Duplicates injected | Mean Q | ΔQ vs 0 | Expected ΔQ |",
+        "|---|---|---|---|",
     ]
     for n in INJECT_LEVELS:
         delta = round(dup_means[n] - dup_means[0], 3)
-        lines.append(f"| {n} | {dup_means[n]:.3f} | {delta:+.3f} |")
+        lines.append(f"| {n} | {dup_means[n]:.3f} | {delta:+.3f} | {exp_dup[n]:+.3f} |")
 
     lines += [
         "",
@@ -288,14 +275,51 @@ def run_experiment() -> None:
         "",
         "Contradicting source injected into N previously-supported claims — Q should decrease.",
         "",
-        "| Contradictions injected | Mean Q | ΔQ vs 0 |",
-        "|---|---|---|",
+        "| Contradictions injected | Mean Q | ΔQ vs 0 | Expected ΔQ |",
+        "|---|---|---|---|",
     ]
     for n in INJECT_LEVELS:
         delta = round(con_means[n] - con_means[0], 3)
-        lines.append(f"| {n} | {con_means[n]:.3f} | {delta:+.3f} |")
+        lines.append(f"| {n} | {con_means[n]:.3f} | {delta:+.3f} | {exp_con[n]:+.3f} |")
+
+    # Cross-family coordination test: inject 2 sources from DIFFERENT families
+    # on the same claim — should flip UNRESOLVED → SUPPORTED
+    cross_family_pass_count = 0
+    for data in graphs:
+        cg = data.get("claim_graph")
+        if not cg:
+            continue
+        base_claims = _extract_claims(cg)
+        # Find an UNRESOLVED claim (1 supporting tool)
+        ur_claim = next(
+            (c for c in base_claims
+             if len(c.get("supporting", [])) == 1 and not c.get("contradicting")),
+            None
+        )
+        if ur_claim is None:
+            continue
+        import copy
+        modified = copy.deepcopy(base_claims)
+        mc = next(c for c in modified if c["claim_text"] == ur_claim["claim_text"])
+        base_tool = mc["supporting"][0]
+        base_fam  = _family_with_overrides(base_tool)
+        # Inject tool from a different family
+        new_family = "breach" if base_fam != "breach" else "wiki"
+        fake_tool = f"cross_family_inject_{new_family}"
+        _FAKE_FAMILY_OVERRIDES[fake_tool] = new_family
+        mc["supporting"].append(fake_tool)
+        q_before = _compute_q(base_claims)
+        q_after  = _compute_q(modified)
+        if q_after > q_before:
+            cross_family_pass_count += 1
 
     lines += [
+        "",
+        "## Cross-Family Coordination Test",
+        "",
+        "Inject 1 source from a DIFFERENT family into an UNRESOLVED claim — Q should increase.",
+        "",
+        f"**Result:** {cross_family_pass_count}/{len(graphs)} cases show Q increase after cross-family injection.",
         "",
         "## Interpretation",
         "",
@@ -306,9 +330,11 @@ def run_experiment() -> None:
         "**Contradiction sensitivity:** ΔQ from maximum contradiction injection = "
         f"{result['contradiction_injection']['delta_Q_max_vs_0']:+.3f}. "
         "A negative value confirms the pipeline correctly penalises contradicted claims.",
+        "",
+        "**Cross-family sensitivity:** A high pass rate confirms SUPPORTED requires ≥2 families.",
     ]
 
-    out_md = SCORING_DIR / "source_manipulation.md"
+    out_md = SCORING_V2_DIR / "source_manipulation.md"
     out_md.write_text("\n".join(lines), encoding="utf-8")
     print("\n" + "\n".join(lines))
     print(f"\nWrote {out_json} and {out_md}")
