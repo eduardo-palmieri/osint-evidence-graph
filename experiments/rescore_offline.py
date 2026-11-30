@@ -103,14 +103,14 @@ def _rescore_from_claim_graph(cg: dict, rule: str) -> dict:
 
     n_sup = n_unr = n_con = n_unp = 0
     for c in claims:
-        con_sids = set(c.get("contradicting_sources") or [])
-        sup_sids  = set(c.get("supporting_sources") or [])
-        if isinstance(next(iter(sup_sids), None), dict):
-            sup_tools  = [x.get("tool", "") for x in sup_sids]
-            con_tools  = [x.get("tool", "") for x in con_sids]
+        raw_sup = c.get("supporting_sources") or []
+        raw_con = c.get("contradicting_sources") or []
+        if raw_sup and isinstance(raw_sup[0], dict):
+            sup_tools = [x.get("tool", x.get("tool_name", "")) for x in raw_sup]
+            con_tools = [x.get("tool", x.get("tool_name", "")) for x in raw_con]
         else:
-            sup_tools = [src_map.get(sid, {}).get("tool_name", sid) for sid in sup_sids]
-            con_tools = [src_map.get(sid, {}).get("tool_name", sid) for sid in con_sids]
+            sup_tools = [src_map.get(sid, {}).get("tool_name", sid) for sid in raw_sup]
+            con_tools = [src_map.get(sid, {}).get("tool_name", sid) for sid in raw_con]
 
         if not sup_tools:
             n_unp += 1

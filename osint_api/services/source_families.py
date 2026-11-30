@@ -51,6 +51,8 @@ TOOL_FAMILIES: dict[str, str] = {
     "alienvault":             "scan",
     "hackertarget_hostsearch": "scan",
     "hybrid_analysis":        "scan",
+    "vt_subdomains":          "scan",    # VirusTotal subdomain enumeration
+    "photon":                 "infra",   # Photon web crawler (infrastructure)
     # ── infra (DNS / BGP / WHOIS / registration records) ───────────────────
     "whois":                  "infra",
     "dns_lookup":             "infra",
@@ -103,6 +105,7 @@ TOOL_FAMILIES: dict[str, str] = {
     "instagram_scraper":      "social",
     "facebook":               "social",
     "tiktok":                 "social",
+    "tiktok_scraper":         "social",
     "youtube":                "social",
     # ── email (email-specific lookups, distinct from username enum) ─────────
     "hunter":                 "email",
