@@ -208,7 +208,7 @@ A striking secondary finding is the variance reduction from normalisation. Condi
 
 ### 5.7 Family Independence Rule
 
-The corroboration rule was corrected from source-level counting (≥2 independent source nodes) to family-level counting (≥2 distinct source families, §3.3). We re-scored all 29 available cases under both rules using stored tool results (no additional API calls).
+The corroboration rule was corrected from source-level counting (≥2 independent source nodes) to family-level counting (≥2 distinct source families, §3.3). We re-scored all 30 cases under both rules using stored tool results (no additional API calls).
 
 **Q score comparison (N=30)**
 
@@ -231,7 +231,7 @@ Wilcoxon signed-rank test: W = 0.0, p = 1.0 × 10⁻⁴, Bonferroni-corrected p 
 
 The family rule reduces mean SUPPORTED claims by 96.8%. Under the source rule, tool pairs such as (shodan, censys), (shodan, virustotal), and (whois, dns\_lookup) were counted as independent corroboration despite drawing from the same underlying data family. Under the family rule, a claim requires evidence from tools in at least two distinct families (e.g. `scan` + `news`, or `infra` + `websearch`), which these same-family pairs cannot satisfy.
 
-The duplicate-injection test (§5.5) confirms that the family rule is not gameable: injecting up to ten same-family synthetic sources produces ΔQ = 0.000. Cross-family injection (a source from a different family added to an UNRESOLVED claim) correctly promotes the claim to SUPPORTED in 29/29 cases.
+The duplicate-injection test (§5.5) confirms that the family rule is not gameable: injecting up to ten same-family synthetic sources produces ΔQ = 0.000. Cross-family injection (a source from a different family added to an UNRESOLVED claim) correctly promotes the claim to SUPPORTED in 30/30 cases.
 
 The low mean nS = 0.1 under the corrected rule reflects a genuine evidence-sparsity problem: the seed tool sets used in the original batch draws predominantly from one or two families per target type. The SEED\_TOOLS correction (§4.2, ≥3 families at seed) addresses this for future runs; the current dataset represents pre-correction tool selection.
 
@@ -241,9 +241,11 @@ The low mean nS = 0.1 under the corrected rule reflects a genuine evidence-spars
 
 **Why normalisation dominates.** The core bottleneck in multi-source OSINT evidence is paraphrase duplication: two tools expressing the same fact in different words produce two UNRESOLVED nodes rather than one SUPPORTED node. Semantic normalisation directly addresses this structural inefficiency, converting pairs of UNRESOLVED claims into single SUPPORTED claims and raising Q. The adaptive controller, by contrast, cannot add value when tool yield is high but claim diversity is low — selecting additional tools does not help if they produce the same paraphrased facts already captured by earlier tools.
 
-**Q ceiling near 0.5.** For targets with limited OSINT footprint (non-public individuals, newly registered domains), nearly all claims remain UNRESOLVED regardless of normalisation or tool selection. Q = 0.5 is the equilibrium under the current formula for single-source evidence. This is epistemically correct — it reflects genuine uncertainty — but means Q provides less discrimination in data-sparse cases. Future work on claim extraction (Section 7) may raise the ceiling.
+**Family rule and the source-level over-counting problem.** An earlier implementation counted source nodes rather than source families when determining whether a claim was SUPPORTED. Under that rule, tool pairs within the same data family — (shodan, censys), (whois, dns\_lookup), (virustotal, greynoise) — were treated as independent corroborators, inflating nS from a true mean of 0.1 to 2.1 per case (+2000%). The corrected family rule (§3.3, §5.7) reduces nS by 92.9% and shifts 95% of previously SUPPORTED claims to UNRESOLVED, which is epistemically correct: two tools querying the same underlying data source do not constitute independent evidence. This finding underscores that corroboration systems must be designed at the data-lineage level, not the tool level.
 
-**Hallucination and verification.** The claim verifier (Phase 5) introduces two metrics that Q cannot measure: hallucination_rate (fraction of report claims with no evidence backing) and verification_score (top-down faithfulness). These are complementary: a report can have high Q (well-supported ESG) but high hallucination_rate if the LLM fabricates claims beyond its evidence. Full measurement of these metrics across all 50 benchmark v2 cases is deferred to future work.
+**Q ceiling near 0.5.** For targets with limited OSINT footprint (non-public individuals, newly registered domains), nearly all claims remain UNRESOLVED regardless of normalisation or tool selection. Q = 0.5 is the equilibrium under the current formula for single-source evidence. This is epistemically correct — it reflects genuine uncertainty — but means Q provides less discrimination in data-sparse cases. The low mean nS under the corrected family rule (0.1) is partly attributable to seed tool sets that draw predominantly from one or two families per target type. The SEED\_TOOLS correction (§4.2) addresses this for future runs, but the current benchmark dataset was collected with the pre-correction seeds. A re-run with corrected seeds is expected to raise nS and shift more claims from UNRESOLVED to SUPPORTED.
+
+**Hallucination and verification.** The claim verifier (Phase 5) introduces two metrics that Q cannot measure: hallucination\_rate (fraction of report claims with no evidence backing) and verification\_score (top-down faithfulness). These are complementary: a report can have high Q (well-supported ESG) but high hallucination\_rate if the LLM fabricates claims beyond its evidence. Full measurement of these metrics across all 30 benchmark cases is deferred to future work.
 
 **Human evaluation.** The hedge vocabulary injected by calibrated generation (Phase 4) has not yet been evaluated by human analysts. A planned annotation study (Section 7) will measure whether Q-tier–conditioned reports receive higher reliability ratings from independent OSINT practitioners.
 
@@ -251,21 +253,25 @@ The low mean nS = 0.1 under the corrected rule reflects a genuine evidence-spars
 
 ## 7. Limitations and Future Work
 
+**Small benchmark.** The current evaluation uses N=30 cases. While the Wilcoxon test reaches significance at α=0.01, the effect size (dz=−0.849) and narrow CI suggest the result is robust; however, broader generalisation requires the full 50-case benchmark v2, particularly for under-represented target types (CVE, domain, IP each have ≤3 cases).
+
+**Evidence sparsity under the family rule.** Mean nS=0.1 under the corrected family rule reflects that the current benchmark was collected with seed tool sets that draw predominantly from one or two families per target type. The SEED\_TOOLS correction (§4.2, ≥3 families at seed) has been implemented but not yet evaluated on a fresh benchmark run. A dedicated re-run with corrected seeds is required to quantify the improvement in cross-family coverage.
+
+**CVE schema bug.** The `"cve"` target type was absent from the `InvestigationRequest` schema Literal, causing C01 (Log4Shell) to fail silently across all pre-fix batch runs. This was corrected and C01 was re-run; however, C02 (HTTP/2 Rapid Reset) retains `target_type: "query"` in the benchmark catalogue and should be updated to `"cve"` in a follow-up run.
+
 **Sentence-level claim extraction.** Claims are sentence-split from tool summaries, producing syntactically complete but semantically partial assertions. An NLP-based claim extractor (entity-aware IE model outputting structured tuples) would improve claim granularity and merge rates.
 
 **Adaptive controller null result.** The adaptive controller's non-significant effect on Q deserves further investigation. It may be that the seed tool set already saturates Q for most targets, or that tool selection on Q-gain heuristics is a poor proxy for actual information gain. A reinforcement learning formulation with reward = ΔQ is a stronger baseline.
 
-**Full 50-case benchmark run.** Benchmark v2 (50 cases) has not yet been run through the investigation pipeline. The 20 new cases will provide additional statistical power and cross-type analysis, particularly for the under-represented domain and IP types.
-
 **Human evaluation.** A planned study will recruit 5 OSINT practitioners to independently score 100 reports (25 per Q tier) on a 5-point Likert scale for reliability, completeness, and auditability. Inter-rater agreement will be measured with Krippendorff's α.
 
-**Ground-truth verification.** The 68 Wikipedia-sourced ground-truth claims in benchmark v2 carry `verified=False`. Human review will confirm or correct each claim, enabling precision/recall measurement of the full pipeline against known facts.
+**Ground-truth verification.** The Wikipedia-sourced ground-truth claims in the benchmark carry `verified=False`. Human review will confirm or correct each claim, enabling precision/recall measurement of the full pipeline against known facts.
 
 ---
 
 ## 8. Conclusion
 
-We present an evidence-grounded OSINT investigation pipeline that structures multi-source evidence in a graph, normalises cross-source paraphrases semantically, and propagates evidence quality to report generation. Across a 30-case benchmark, semantic normalisation produces a statistically significant improvement in evidence quality (ΔQ = +0.038, p<0.001), while the pipeline as a whole improves over an unstructured LLM baseline by 52.6 percentage points. Source manipulation experiments confirm robustness to duplicate injection and correct penalisation of adversarial contradictions. We release the pipeline, benchmark (50 cases), and all experimental code publicly.
+We present an evidence-grounded OSINT investigation pipeline that structures multi-source evidence in a graph, normalises cross-source paraphrases semantically, and propagates evidence quality to report generation. Across a 30-case benchmark, semantic normalisation produces a statistically significant improvement in evidence quality (ΔQ = +0.038, p<0.001), while the pipeline as a whole improves over an unstructured LLM baseline by 52.6 percentage points. A corrected family independence rule — requiring corroboration from ≥2 distinct source families rather than ≥2 source nodes — eliminates a systematic over-counting bias (nS drop 92.9%, Bonferroni p=0.0002, dz=−0.849) and aligns the implementation with the paper's formal definition of independent evidence. Source manipulation experiments confirm robustness to same-family duplicate injection (ΔQ=0.000) and correct penalisation of adversarial contradictions. Code, benchmark, and all experimental results are released publicly at https://github.com/eduardo-palmieri/osint-evidence-graph.
 
 ---
 

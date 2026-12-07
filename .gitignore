@@ -25,6 +25,7 @@ osint_tokenizer/*.model
 # Environment / secrets
 .env
 .env.*
+!.env.example
 *.key
 
 # IDE
