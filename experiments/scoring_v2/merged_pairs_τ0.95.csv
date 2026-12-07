@@ -1,0 +1,269 @@
+case_id,entity,claim_type,similarity,flagged,auto_flags,text_a,text_b
+C02,cve-2023-44487 http/2 rapid reset ddos vulnerability,general,0.9881,False,,"HTTP/2 Rapid Reset Vulnerability, CVE-2023-44487.","HTTP/2 Rapid Reset Vulnerability, CVE-2023-44487"
+C02,cve-2023-44487 http/2 rapid reset ddos vulnerability,general,0.9561,False,,CVE Record: CVE-2023-44487.,CVE Record: CVE-2023-44487
+C02,cve-2023-44487 http/2 rapid reset ddos vulnerability,general,0.9846,False,,NVD-CVE-2023-44487 - NIST.,NVD-CVE-2023-44487 - NIST
+C02,cve-2023-44487 http/2 rapid reset ddos vulnerability,general,0.9903,False,,HTTP/2 Rapid Reset Attack Affecting Cisco Products: October 2023.,HTTP/2 Rapid Reset Attack Affecting Cisco Products: October 2023
+C02,cve-2023-44487 http/2 rapid reset ddos vulnerability,general,0.9965,False,,HTTP/2 Rapid Reset: deconstructing the record-breaking attack.,HTTP/2 Rapid Reset: deconstructing the record-breaking attack
+D02,kremlin.ru,contact_email,0.951,False,,Email security for kremlin.ru — Risk: MEDIUM (score 45/100).,Email Security: kremlin.ru (MEDIUM risk)
+D02,kremlin.ru,employment,0.9872,False,,Information phones of the Presidential Executive Office.,Information phones of the Presidential Executive Office
+D02,http://kremlin.ru/,general,0.9895,False,,IP: 95.173.136.70.,IP: 95.173.136.72.
+D03,bbc.co.uk,general,0.9979,False,,Companies House reveals IT update five months ago likely ....,Companies House reveals IT update five months ago likely ...
+D03,bbc.co.uk,breach,0.9839,False,,Government data site user details leak - BBC News.,Government data site user details leak - BBC News
+D03,bbc.co.uk,corporate,0.9904,False,,"Infobip Ltd., London, Companies House 07085757.","Infobip Ltd., London, Companies House 07085757"
+I01,8.8.8.8,general,0.9518,False,,"Location: Mountain View, California, US.","Location: Mountain View, United States."
+I01,8.8.8.8,general,0.9697,False,,"Open ports: 443, 53.","Open ports: 53, 443."
+I01,8.8.8.8,corporate,0.9712,False,,ISP: Google LLC.,ISP Google LLC (google.com).
+I01,8.8.8.8,corporate,0.9882,False,,8.8.8.8 | Google LLC.,8.8.8.8 | Google LLC
+I01,8.8.8.8,location,0.9575,False,,IP Address 8.8.8.8.,IP Address 8.8.8.8
+I02,1.1.1.1,general,0.9699,False,,"Location: Brisbane, Queensland, AU.","Location: Brisbane, Australia."
+I02,1.1.1.1,general,0.964,False,,ISP: APNIC and Cloudflare DNS Resolver project.,1.1.1.1 | APNIC and Cloudflare DNS Resolver project.
+I02,1.1.1.1,general,0.9565,True,"year_conflict(2082,2083,2086,2087,2095,2096 vs 2082,2086,2087,2095,2096)","Open ports: 161, 2082, 2083, 69, 2086, 2087, 2095, 80, 8880, 8080, 53, 8443, 443, 2096.","Open ports: 53, 80, 443, 2082, 2086, 2087, 2095, 2096, 8443, 8880."
+I02,1.1.1.1,general,0.9823,False,,1.1.1.1 prevents GeoIP based DNS lookups from working.,1.1.1.1 prevents GeoIP based DNS lookups from working
+I02,1.1.1.1,general,0.9915,False,,1.1.1.1 | APNIC and Cloudflare DNS Resolver project.,1.1.1.1 | APNIC and Cloudflare DNS Resolver project
+I02,1.1.1.1,general,0.9807,False,,"1.1.1.1 is blacklisted, reported for spam, and brute force attacks.","1.1.1.1 is blacklisted, reported for spam, and brute force attacks"
+O01,amnesty international,general,0.9518,False,,Apollo.io org: Amnesty International.,Apollo: Amnesty International
+O01,amnesty international,general,0.9693,False,,khaama.com: Nigeria Village Attacks: Death Toll Rises to 98.,Nigeria Village Attacks: Death Toll Rises to 98
+O01,amnesty international,general,0.9733,False,,AMNESTY INTERNATIONAL LIMITED overview - Companies House.,AMNESTY INTERNATIONAL LIMITED overview - Companies House
+O01,amnesty international,general,0.9793,False,,"""Amnesty International Scandal"" by Henry Spira.","""Amnesty International Scandal"" by Henry Spira"
+O01,amnesty international nederland,general,0.9724,False,,Apollo.io org: Amnesty International Nederland.,Apollo: Amnesty International Nederland
+O01,amnesty international france,general,0.9616,False,,Apollo.io org: Amnesty International France.,Apollo: Amnesty International France
+O01,amnesty international usa,general,0.9575,False,,Apollo.io org: Amnesty International USA.,Apollo: Amnesty International USA
+O01,amnesty international,location,0.9513,False,,juancole.com: The Revolutionary Spirit of Nigerian Musician Fela Kuti Lives On.,The Revolutionary Spirit of Nigerian Musician Fela Kuti Lives On
+O02,tesla inc,general,0.9799,False,,Tesla Inc.,"Tesla, Inc.."
+O02,tesla inc,general,0.985,False,,Tesla Inc.,"Tesla, Inc."
+O02,tesla inc,general,0.9744,False,,"thehindubusinessline.com: Cyberattacks cause LG Energy shutdown, derail Japan’s biggest IPO.","Cyberattacks cause LG Energy shutdown, derail Japan’s biggest IPO"
+O02,tesla inc,general,0.9791,False,,gurufocus.com: Tesla Inc (TSLA) Stock Down 3.3% but Still Overvalued -- GF Score: 86/100.,Tesla Inc (TSLA) Stock Down 3.3% but Still Overvalued -- GF Score: 86/100
+O02,tesla inc,general,0.9951,False,,"Tesla, Inc..","Tesla, Inc."
+O02,tesla inc,general,0.9831,False,,tesla-inc | Violation Tracker - Good Jobs First.,tesla-inc | Violation Tracker - Good Jobs First
+O02,tesla inc,general,0.9946,False,,"How ethical is Tesla, Inc?.","How ethical is Tesla, Inc?"
+O02,tesla government inc.,general,0.9593,False,,Apollo.io org: Tesla Government Inc..,Apollo: Tesla Government Inc.
+O02,"tesla nanocoatings, inc.",general,0.9629,False,,"Apollo.io org: Tesla NanoCoatings, Inc..","Apollo: Tesla NanoCoatings, Inc."
+O02,tesla inc,contact_phone,0.9609,False,,"gurufocus.com: (TSLA, INTC) Tesla Explores Intel Foundry for AI Chip Production.","(TSLA, INTC) Tesla Explores Intel Foundry for AI Chip Production"
+O03,wagner group,general,0.9534,False,,[English/Sri Lanka] Ukraine War Is No Longer Confined to Its Borders – Sri Lanka Guardian — Source: slguardian.org,Ukraine War Is No Longer Confined to Its Borders – Sri Lanka Guardian
+O03,wagner group,general,0.9511,False,,"[English/United States] Ukraine Vows No War in Libya , As Sybiha Clarifies Targeted Actions Against Russian Assets in Be","Ukraine Vows No War in Libya , As Sybiha Clarifies Targeted Actions Against Russian Assets in Benghazi – NaturalNews . c"
+O03,wagner group,general,0.9512,False,,Apollo.io org: WAGNER GROUP.,Apollo: WAGNER GROUP
+O03,wagner group,general,0.9836,False,,"WAGNER Group for industry, craftsmen & do-it-yourselfers.","WAGNER Group for industry, craftsmen & do-it-yourselfers"
+O03,wagner group,general,0.9943,False,,Understanding the US Designation of the Wagner Group as a ....,Understanding the US Designation of the Wagner Group as a ...
+O03,wagner group,contact_phone,0.9638,False,,interestingengineering.com: NVIDIA chips train Chinese satellite AI linked to Iranian strikes.,NVIDIA chips train Chinese satellite AI linked to Iranian strikes
+O03,wagner group,sanction,0.9989,False,,Treasury Sanctions Russian Proxy Wagner Group as a ....,Treasury Sanctions Russian Proxy Wagner Group as a ...
+O03,wagner group,corporate,0.9832,False,,Russia's Wagner Private Military Company (PMC).,Russia's Wagner Private Military Company (PMC)
+O04,interpol,corporate,0.9727,False,,INTERPOL | The International Criminal Police Organization.,INTERPOL | The International Criminal Police Organization
+O04,interpol,general,0.9699,False,,timesofindia.indiatimes.com: Subhash Ghai recalls Sanjay Dutt's journey from 'Vidhaataa' to 'Khalnayak' calls him a 'stu,Subhash Ghai recalls Sanjay Dutt's journey from 'Vidhaataa' to 'Khalnayak' calls him a 'student of acting'
+O04,interpol,general,0.97,False,,citizen.co.za: Cyberattack rocks South Africa’s ports as Transnet declares force majeure.,Cyberattack rocks South Africa’s ports as Transnet declares force majeure
+O04,interpol,general,0.9524,False,,"jns.org: Israeli police chief meets Chinese, European counterparts at Interpol assembly in Hong Kong.","Israeli police chief meets Chinese, European counterparts at Interpol assembly in Hong Kong"
+O04,interpol,contact_email,0.9597,False,,INTERPOL (@INTERPOL_HQ) / X.,INTERPOL (@INTERPOL_HQ) / X
+O05,binance,general,0.9527,False,,newsbtc.com: Ethereum Price Rebounds After 1.9 Million ETH Change Hands on Binance.,Ethereum Price Rebounds After 1.9 Million ETH Change Hands on Binance
+O05,binance,general,0.9683,False,,North Korea Responsible for $6 Billion+ Binance Attack.,North Korea Responsible for $6 Billion+ Binance Attack
+O05,binance,general,0.9972,False,,Binance Executive Moved Money Tied to Drug Traffickers ....,Binance Executive Moved Money Tied to Drug Traffickers ...
+O05,binance,general,0.9845,False,,Binance hackers used fake job interview in $6.3 billion attack.,Binance hackers used fake job interview in $6.3 billion attack
+O05,binance,general,0.9924,False,,Binance hack: Users withdraw $3.6bn after record crypto heist.,Binance hack: Users withdraw $3.6bn after record crypto heist
+O05,binance,general,0.9937,False,,Binance hack: freezing orders and crypto recovery.,Binance hack: freezing orders and crypto recovery
+O05,binance,location,0.9617,False,,financefeeds.com: Binance Moves $15 Billion in Bitcoin to New SegWit Addresses as Quantum-Exposed Supply Falls 3.7%.,Binance Moves $15 Billion in Bitcoin to New SegWit Addresses as Quantum-Exposed Supply Falls 3.7%
+O05,binance charity,general,0.9567,False,,Apollo.io org: Binance Charity.,Apollo: Binance Charity
+P01,elon musk,general,0.9675,False,,Times of India: Elon Musk confirms that the screenshot of his chat with Bill Gates shared online is 'real'; agrees he sa,Elon Musk confirms that the screenshot of his chat with Bill Gates shared online is 'real'; agrees he said 'no' to Gates
+P01,elon musk,general,0.9599,False,,"stiripesurse.ro: Cel mai ambițios plan al lui Musk, cea mai mare greșeală.","Cel mai ambițios plan al lui Musk, cea mai mare greșeală"
+P01,elon musk,general,0.9555,False,,wattsupwiththat.com: Weekly Climate and Energy News Roundup #717.,Weekly Climate and Energy News Roundup #717
+P01,elon musk,general,0.9735,False,,gurufocus.com: Singulus (SNG) Rises on SpaceX Solar Equipment Deal and Analyst Buy Rating.,Singulus (SNG) Rises on SpaceX Solar Equipment Deal and Analyst Buy Rating
+P01,elon musk,general,0.9821,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]","[Found by: serpapi/google, serpapi/bing, serpapi/yandex, serper/google]"
+P01,elon musk,general,0.9748,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]","[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P01,elon musk,general,0.9558,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/yandex, serper/google]","[Found by: serpapi/google, serper/google]"
+P01,elon musk,general,0.9778,False,,"Elon Musk: Biography, Entrepreneur, SpaceX and Tesla Founder.","Elon Musk: Biography, Entrepreneur, SpaceX and Tesla Founder"
+P01,elon musk,general,0.9984,False,,How Elon Musk is pushing through a $24B data center in ....,How Elon Musk is pushing through a $24B data center in ...
+P01,elonmusk,general,0.9671,False,,Username 'elonmusk' found on About.me — https://about.me/elonmusk (verify manually — Sherlock may produce false positive,Username 'elonmusk' found on AllMyLinks — https://allmylinks.com/elonmusk (verify manually — Sherlock may produce false 
+P01,elon musk,contact_email,0.9895,False,,Elon Musk (@elonmusk) / X.,Elon Musk (@elonmusk) / X
+P02,angela merkel,date_birth,0.9652,False,,"Angela Merkel (born July 17, 1954, Hamburg, West Germany) is a German politician who served as chancellor of Germany fro","Angela Merkel (born Angela Dorothea Kasner on July 17, 1954) was chancellor of Germany from 2005 to 2021."
+P02,angela merkel,general,0.9557,False,,op-online.de: Ehe-Geständnis: Das stört Joachim Sauer an seiner Frau Angela Merkel.,Ehe-Geständnis: Das stört Joachim Sauer an seiner Frau Angela Merkel
+P02,angela merkel,general,0.961,False,,Derwesten.de: Ehemann verrät: Angela Merkel scherzt zu Hause über andere Politiker.,Ehemann verrät: Angela Merkel scherzt zu Hause über andere Politiker
+P02,angela merkel,general,0.9683,False,,"Nordbayern.de: Ehemann plaudert über Eigenheit seiner Frau Angela Merkel: ""In diesem Jahr war es extrem"".","Ehemann plaudert über Eigenheit seiner Frau Angela Merkel: ""In diesem Jahr war es extrem"""
+P02,angela merkel,general,0.9687,False,,t-online.de: Angela Merkel: Ehemann Joachim Sauer verrät ihre Weihnachtstraditionen.,Angela Merkel: Ehemann Joachim Sauer verrät ihre Weihnachtstraditionen
+P02,angela merkel,general,0.9813,False,,Tagesspiegel: Angela Merkel im Gespräch: „Ich habe keine Grenze geöffnet“.,Angela Merkel im Gespräch: „Ich habe keine Grenze geöffnet“
+P02,angela merkel,general,0.9575,False,,feeds.thelocal.com: Can anyone stop a far-right State Premier in Saxony-Anhalt?.,Can anyone stop a far-right State Premier in Saxony-Anhalt?
+P02,angela merkel,general,0.9594,False,,tass.com: Russia says London's arguments about Burnham-Macron talk do not stand up to criticism.,Russia says London's arguments about Burnham-Macron talk do not stand up to criticism
+P02,angela merkel,general,0.9997,False,,"Angela Merkel | Book, Biography, Putin, Education, Freedom, & Facts ....","Angela Merkel | Book, Biography, Putin, Education, Freedom, & Facts ..."
+P02,angela merkel,general,0.9732,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/google]","[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P02,angela merkel,general,0.9696,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/google]","[Found by: serpapi/google, serpapi/duckduckgo, serper/google]"
+P02,angela merkel,general,0.9847,False,,Angela Merkel: Germany's First Female Chancellor and Her Legacy.,Angela Merkel: Germany's First Female Chancellor and Her Legacy
+P02,angela merkel,general,0.965,False,,"[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]","[Found by: serpapi/google, serpapi/duckduckgo, serper/google]"
+P02,angela merkel,general,0.9936,False,,"Angela Merkel - German Chancellor, Politics, Diplomacy | Britannica.","Angela Merkel - German Chancellor, Politics, Diplomacy | Britannica"
+P02,angela merkel,general,0.9677,False,,Angela Merkel - dw.com.,Angela Merkel - dw.com
+P02,angelamerkel,general,0.9552,False,,Username 'angelamerkel' found on About.me — https://about.me/angelamerkel (verify manually — Sherlock may produce false ,Username 'angelamerkel' found on Blogger — https://angelamerkel.blogspot.com (verify manually — Sherlock may produce fal
+P03,jeff bezos,relationship,0.9698,False,,"Jeff Bezos' family pledges up to $125 million to fight childhood poverty in New York, creating an endowment in memory of","Times of India: Jeff Bezos' family pledges up to $125 million to fight childhood poverty in New York, creating an endowm"
+P03,jeff bezos,general,0.967,True,"year_conflict(2020 vs 2020,2025)","The Economic Times: MacKenzie Scott, Jeff Bezos' former wife, gave $15 million to a US small-business lender in 2020 and","MacKenzie Scott, Jeff Bezos' former wife, gave $15 million to a US small-business lender in 2020 and later donated anoth"
+P03,jeff bezos,general,0.9757,False,,Portafolio: Interés oculto: Rappi está cocinando nuevos anuncios y Jeff Bezos rompe el silencio.,Interés oculto: Rappi está cocinando nuevos anuncios y Jeff Bezos rompe el silencio
+P03,jeff bezos,general,0.9742,False,,The Economic Times: Jeff Bezos’ former wife MacKenzie Scott donated $7 million to Colorado Enterprise Fund in September ,Jeff Bezos’ former wife MacKenzie Scott donated $7 million to Colorado Enterprise Fund in September 2024. About a year l
+P03,jeff bezos,general,0.9551,False,,BLICK.CH: Erste Fahrt in Jeff Bezos' Pick-up.,Erste Fahrt in Jeff Bezos' Pick-up
+P03,jeff bezos,general,0.977,False,,observer.com: MacKenzie Scott Gives the Heard Museum $20 Million and Lets It Decide What Comes Next.,MacKenzie Scott Gives the Heard Museum $20 Million and Lets It Decide What Comes Next
+P03,jeff bezos,general,0.9895,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/google]","[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P03,jeff bezos,general,0.9732,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/google]","[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P03,jeff bezos,general,0.9518,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/google]","[4] [Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P03,jeff bezos,general,0.9995,False,,"Jeff Bezos | Biography, Wedding, Amazon.com, & Facts ....","Jeff Bezos | Biography, Wedding, Amazon.com, & Facts ..."
+P03,jeff bezos,general,0.9882,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]","[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P03,jeff bezos,general,0.9666,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]","[4] [Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P03,jeff bezos,general,0.9902,False,,"Jeff Bezos: Latest News, Pictures & Videos - HELLO!.","Jeff Bezos: Latest News, Pictures & Videos - HELLO!"
+P03,jeff bezos,general,0.9801,False,,"[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]","[4] [Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P03,jeff bezos,general,0.9537,False,,"Jeff Bezos Height, Age, Wife, Children, Family, Biography.","Jeff Bezos Height, Age, Wife, Children, Family, Biography"
+P03,jeff bezos,contact_email,0.9814,False,,Jeff Bezos (@JeffBezos) / X.,Jeff Bezos (@JeffBezos) / X
+P04,volodymyr zelensky,employment,0.9702,False,,Ukrinform: President Zelensky discusses strengthening air defence with UK Defence Secretary.,President Zelensky discusses strengthening air defence with UK Defence Secretary
+P04,volodymyr zelensky,general,0.9761,False,,"Kent Online: Russia hates the UK and is planning hybrid attacks, says Zelensky.","Russia hates the UK and is planning hybrid attacks, says Zelensky"
+P04,volodymyr zelensky,general,0.9519,False,,hurriyetdailynews.com: Zelensky questions Trump’s resolve on Putin.,Zelensky questions Trump’s resolve on Putin
+P04,volodymyr zelensky,general,0.9529,False,,azernews.az: Zelensky says Ukraine will continue attacking Russian warships despite allies' warnings.,Zelensky says Ukraine will continue attacking Russian warships despite allies' warnings
+P04,volodymyr zelensky,general,0.9992,False,,"Volodymyr Zelensky | Biography, Facts, Presidency, & Russian Invasion ....","Volodymyr Zelensky | Biography, Facts, Presidency, & Russian Invasion ..."
+P04,volodymyr zelensky,general,0.9845,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/google]","[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]"
+P04,volodymyr zelensky,general,0.9822,False,,Volodymyr Zelensky | Latest news and analysis from The Economist.,Volodymyr Zelensky | Latest news and analysis from The Economist
+P04,volodymyr zelensky,general,0.9675,False,,Volodymyr Zelensky - The New York Times.,Volodymyr Zelensky - The New York Times
+P04,volodymyr zelensky,general,0.9989,False,,Volodymyr Zelensky's biography — Official web site ....,Volodymyr Zelensky's biography — Official web site ...
+P05,bill gates,general,0.9611,False,,"Clarin: El cruce entre Elon Musk y Bill Gates por los recortes ""a lo Milei"" que aplicó en Estados Unidos.","El cruce entre Elon Musk y Bill Gates por los recortes ""a lo Milei"" que aplicó en Estados Unidos"
+P05,bill gates,general,0.9616,False,,NewsBytes: Elon Musk confirms chat asking Gates about $500m Tesla short.,Elon Musk confirms chat asking Gates about $500m Tesla short
+P05,bill gates,general,0.9675,False,,Times of India: Elon Musk confirms that the screenshot of his chat with Bill Gates shared online is 'real'; agrees he sa,Elon Musk confirms that the screenshot of his chat with Bill Gates shared online is 'real'; agrees he said 'no' to Gates
+P05,bill gates,general,0.9759,False,,"Hindustan Times: Bill Gates says Elon Musk's USAID cuts caused hundreds of thousands of deaths, calls zero-death claim a","Bill Gates says Elon Musk's USAID cuts caused hundreds of thousands of deaths, calls zero-death claim a lie"
+P05,bill gates,general,0.9555,False,,wattsupwiththat.com: Weekly Climate and Energy News Roundup #717.,Weekly Climate and Energy News Roundup #717
+P05,bill gates,general,0.951,False,,tass.com: USAID documents reveal funding mechanisms of globalist propaganda — envoy.,USAID documents reveal funding mechanisms of globalist propaganda — envoy
+P05,bill gates,general,0.9719,False,,"timesofindia.indiatimes.com: Charles O'Rear, whose photograph became Windows XP's iconic wallpaper, dies at 84.","Charles O'Rear, whose photograph became Windows XP's iconic wallpaper, dies at 84"
+P05,bill gates,general,0.9748,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]","[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P05,bill gates,general,0.9803,False,,The website of Bill Gates | Gates Notes.,The website of Bill Gates | Gates Notes
+P05,bill gates,general,0.972,False,,"Bill Gates: Biography, Microsoft Cofounder, Gates Foundation.","Bill Gates: Biography, Microsoft Cofounder, Gates Foundation"
+P05,bill gates,general,0.9984,False,,"Bill Gates | Microsoft Cofounder, Philanthropist, & Author ....","Bill Gates | Microsoft Cofounder, Philanthropist, & Author ..."
+P05,bill gates,contact_email,0.9788,False,,Bill Gates (@BillGates) / X.,Bill Gates (@BillGates) / X
+P06,xi jinping,general,0.9604,False,,The Tribune: Shenzhen Summit: How optics won China diplomatic dividends.,Shenzhen Summit: How optics won China diplomatic dividends
+P06,xi jinping,general,0.9752,False,,"Brasil 247: “A China representa hoje os horizontes do socialismo no século XXI”, afirma Diego Pautasso no lançamento de ","“A China representa hoje os horizontes do socialismo no século XXI”, afirma Diego Pautasso no lançamento de Quem tem med"
+P06,xi jinping,general,0.9579,False,,en.antaranews.com: Indonesia keeps Natuna sovereign rights under China joint project.,Indonesia keeps Natuna sovereign rights under China joint project
+P06,xi jinping,general,0.9995,False,,"Xi Jinping | Biography, Education, Age, Wife, Peng Liyuan, & Facts ....","Xi Jinping | Biography, Education, Age, Wife, Peng Liyuan, & Facts ..."
+P06,xi jinping,general,0.9667,False,,"[Found by: brightdata/google, serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/go","[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serper/google]"
+P06,xi jinping,general,0.9843,False,,Xi Jinping: Latest News and Updates | South China Morning Post.,Xi Jinping: Latest News and Updates | South China Morning Post
+P06,xi jinping,general,0.9575,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serper/google]","[Found by: serpapi/bing, serpapi/duckduckgo]"
+P06,xi jinping,general,0.9827,False,,Xi Jinping | Latest news and analysis from The Economist.,Xi Jinping | Latest news and analysis from The Economist
+P06,xi jinping,general,0.9679,False,,"The education of Xi Jinping, China's most powerful leader.","The education of Xi Jinping, China's most powerful leader"
+P06,xijinping,general,0.9579,False,,Username 'xijinping' found on About.me — https://about.me/xijinping (verify manually — Sherlock may produce false positi,Username 'xijinping' found on Aparat — https://www.aparat.com/xijinping/ (verify manually — Sherlock may produce false p
+P06,xi jinping,contact_email,0.9877,False,,Xi's Moments (@XisMoments) / X.,Xi's Moments (@XisMoments) / X
+P07,mark zuckerberg,general,0.96,False,,"Not Mark Zuckerberg or Jeff Bezos, this popular tech founder and computer scientist has the largest superyacht in Americ","Times of India: Not Mark Zuckerberg or Jeff Bezos, this popular tech founder and computer scientist has the largest supe"
+P07,mark zuckerberg,general,0.9764,False,,"BILD: Tech-Milliardäre: „Apokalypse-Versicherung“ gegen KI, Krieg und Krisen.","Tech-Milliardäre: „Apokalypse-Versicherung“ gegen KI, Krieg und Krisen"
+P07,mark zuckerberg,general,0.9532,False,,quadrant.org.au: Free Speech: Labor Closes the ’Net.,Free Speech: Labor Closes the ’Net
+P07,mark zuckerberg,general,0.9721,False,,hollywoodreporter.com: Jesse Eisenberg Is “Disgusted” By Former Co-Star Who He Calls an “Utter Blowhard”.,Jesse Eisenberg Is “Disgusted” By Former Co-Star Who He Calls an “Utter Blowhard”
+P07,mark zuckerberg,general,0.9599,False,,nypost.com: Feds lead crackdown of sextortion networks in Africa and Asia — leading to 13 arrests linked to US teen suic,Feds lead crackdown of sextortion networks in Africa and Asia — leading to 13 arrests linked to US teen suicides
+P07,mark zuckerberg,general,0.9655,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]","[Found by: serpapi/google, serpapi/bing, serp"
+P07,mark zuckerberg,general,0.9895,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]","[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]"
+P07,mark zuckerberg,general,0.9753,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]","[Found by: serpapi/google, serpapi/duckduckgo, serpapi/yandex]"
+P07,mark zuckerberg,general,0.9747,False,,"Mark Zuckerberg: Biography, Entrepreneur, Facebook, Meta.","Mark Zuckerberg: Biography, Entrepreneur, Facebook, Meta"
+P07,mark zuckerberg,general,0.9763,False,,"[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]","[Found by: serpapi/google, serpapi/duckduckgo, serpapi/yandex]"
+P07,mark zuckerberg,employment,0.9769,False,,Times of India: Meta Chief AI Officer Alexandr Wang on how Mark Zuckerberg thinks about failure; says: In a world that's,Meta Chief AI Officer Alexandr Wang on how Mark Zuckerberg thinks about failure; says: In a world that's changing the on
+P07,mark zuckerberg,employment,0.9581,False,,"Mark Zuckerberg, Founder, Chairman and Chief Executive Officer.","Mark Zuckerberg, Founder, Chairman and Chief Executive Officer"
+P07,mark zuckerberg,employment,0.9979,False,,"Mark Zuckerberg | Facebook Cofounder, Meta CEO, & AI ....","Mark Zuckerberg | Facebook Cofounder, Meta CEO, & AI ..."
+P07,mark zuckerberg,employment,0.9647,False,,Mark Zuckerberg is CEO and co-founder of Meta Platforms.,Billionaire Mark Zuckerberg is the chairman and CEO of Meta Platforms.
+P07,mark zuckerberg,employment,0.9732,False,,Mark Zuckerberg is CEO and co-founder of Meta Platforms.,Mark Zuckerberg is CEO and co-founder of Meta Platforms
+P07,markzuckerberg,general,0.9576,False,,Username 'markzuckerberg' found on About.me — https://about.me/markzuckerberg (verify manually — Sherlock may produce fa,Username 'markzuckerberg' found on Blogger — https://markzuckerberg.blogspot.com (verify manually — Sherlock may produce
+P08,ursula von der leyen,employment,0.9634,False,,President von der Leyen | European Commission.,President von der Leyen | European Commission
+P08,ursula von der leyen,employment,0.9754,False,,President's Cabinet - European Commission.,President's Cabinet - European Commission
+P08,ursula von der leyen,employment,0.9984,False,,Ursula von der Leyen: the rapid rise of the President of the....,Ursula von der Leyen: the rapid rise of the President of the...
+P08,ursula von der leyen,general,0.9705,False,,"ANSA.it: Von der Leyen: ""Nuove regole fusioni per rendere imprese Ue leader mondiali"" - Altre news.","Von der Leyen: ""Nuove regole fusioni per rendere imprese Ue leader mondiali"" - Altre news"
+P08,ursula von der leyen,general,0.962,False,,Correio da Manhã: Europa acode à Ucrânia em semana de ofensiva russa.,Europa acode à Ucrânia em semana de ofensiva russa
+P08,ursula von der leyen,general,0.9687,False,,medianama.com: India Won’t Give Up Regulatory Space: Goyal on Digital Trade.,India Won’t Give Up Regulatory Space: Goyal on Digital Trade
+P08,ursula von der leyen,general,0.9571,False,,breitbart.com: Le Pen Calls for Freedom of Movement to Be Limited to European Citizens.,Le Pen Calls for Freedom of Movement to Be Limited to European Citizens
+P08,ursula von der leyen,general,0.9693,False,,"[Found by: brightdata/google, serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/go","[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]"
+P08,ursula von der leyen,general,0.9612,False,,"[Found by: brightdata/google, serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/go","[Found by: serpapi/google, serpapi/duckduckgo, serpapi/yahoo, serper/google]"
+P08,ursula von der leyen,general,0.997,False,,"Ursula von der Leyen | Facts, European Commission, & Biography - Britannica.","Ursula von der Leyen | Facts, European Commission, & Biography - Britannica"
+P08,ursula von der leyen,general,0.981,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]","[Found by: serpapi/google, serpapi/duckduckgo, serpapi/yahoo, serper/google]"
+P08,ursula von der leyen,general,0.9669,False,,"[Found by: serpapi/google, serpapi/duckduckgo, serpapi/yahoo, serper/google]","[Found by: serpapi/duckduckgo, serpapi/yahoo]"
+P08,ursula von der leyen,contact_email,0.999,False,,Ursula von der Leyen (@vonderleyen) ....,Ursula von der Leyen (@vonderleyen) ...
+P09,jair bolsonaro,general,0.9662,False,,"middleeasteye.net: Lula says 'happy to be elected but even happier that Trump, Netanyahu lost'.","Lula says 'happy to be elected but even happier that Trump, Netanyahu lost'"
+P09,jair bolsonaro,general,0.9732,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, ser","[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]"
+P09,jair bolsonaro,general,0.9529,False,,"[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex]","[Found by: serpapi/google, serpapi/yandex, serper/google]"
+P09,jair bolsonaro,relationship,0.9808,False,,Nikolas Ferreira ameaça expor atritos com Eduardo Bolsonaro.,Nikolas Ferreira ameaça expor atritos com Eduardo Bolsonaro
+P09,jair bolsonaro,relationship,0.9763,False,,Estado de Minas: 'Sem volta': bolsonaristas rejeitam trégua com Moraes após Dosimetria.,'Sem volta': bolsonaristas rejeitam trégua com Moraes após Dosimetria
+P09,jair bolsonaro,relationship,0.9612,False,,Terra: Bolsonaristas ainda querem anistia e PT vê 'retrocesso' em maioria no STF para validar dosimetria.,Bolsonaristas ainda querem anistia e PT vê 'retrocesso' em maioria no STF para validar dosimetria
+P09,jair bolsonaro,relationship,0.9575,False,,Terra: Bolsonaristas ainda querem anistia e PT vê 'retrocesso' em maioria no STF para validar dosimetria.,"Paulo,: Bolsonaristas ainda querem anistia e PT vê ‘retrocesso’ em maioria no STF para validar dosimetria."
+P09,jair bolsonaro,relationship,0.957,False,,Terra: Bolsonaristas ainda querem anistia e PT vê 'retrocesso' em maioria no STF para validar dosimetria.,Bolsonaristas ainda querem anistia e PT vê ‘retrocesso’ em maioria no STF para validar dosimetria
+P09,jair bolsonaro,relationship,0.9653,False,,Bolsonaristas ainda querem anistia e PT vê 'retrocesso' em maioria no STF para validar dosimetria,"Paulo,: Bolsonaristas ainda querem anistia e PT vê ‘retrocesso’ em maioria no STF para validar dosimetria."
+P09,jair bolsonaro,relationship,0.9944,False,,Bolsonaristas ainda querem anistia e PT vê 'retrocesso' em maioria no STF para validar dosimetria,Bolsonaristas ainda querem anistia e PT vê ‘retrocesso’ em maioria no STF para validar dosimetria
+P09,jair bolsonaro,relationship,0.9672,False,,"Paulo,: Bolsonaristas ainda querem anistia e PT vê ‘retrocesso’ em maioria no STF para validar dosimetria.",Bolsonaristas ainda querem anistia e PT vê ‘retrocesso’ em maioria no STF para validar dosimetria
+P09,jair bolsonaro,relationship,0.9994,False,,"Jair Bolsonaro | Election, Trial, Conviction, Party, Religion ....","Jair Bolsonaro | Election, Trial, Conviction, Party, Religion ..."
+P09,jair bolsonaro,relationship,0.9776,False,,Jair Bolsonaro | Today's latest from Al Jazeera.,Jair Bolsonaro | Today's latest from Al Jazeera
+P09,jair bolsonaro,relationship,0.9891,False,,Tudo sobre Jair Bolsonaro: as últimas notícias no R7.,Tudo sobre Jair Bolsonaro: as últimas notícias no R7
+P09,jair bolsonaro,relationship,0.9916,False,,Jair Bolsonaro | Politics and Government | EBSCOhost.,Jair Bolsonaro | Politics and Government | EBSCOhost
+P10,narendra modi,general,0.9696,False,,"Swarajyamag: India And Canada Set To Conclude Trade Pact Talks During Modi's First Bilateral Visit Since 2015, Eye $70 B","India And Canada Set To Conclude Trade Pact Talks During Modi's First Bilateral Visit Since 2015, Eye $70 Billion By 203"
+P10,narendra modi,general,0.9632,False,,India-EU FTA nears signing stage ahead of PM Modi's Brussels visit.,India-EU FTA nears signing stage ahead of PM Modi's Brussels visit
+P10,narendra modi,general,0.9545,False,,Daily Excelsior: PM Modi slams ''conspiracy'' to scuttle Karthigai Deepam lamp lighting at Thirupparankundram.,PM Modi slams ''conspiracy'' to scuttle Karthigai Deepam lamp lighting at Thirupparankundram
+P10,narendra modi,general,0.9661,False,,"The Tribune: Rahul cries foul over delimitation, says SC/ST share frozen till 2051.","Rahul cries foul over delimitation, says SC/ST share frozen till 2051"
+P10,narendra modi,general,0.9582,False,,"The Tribune: PM vows permanent fix for Deepam row, slams Cong.","PM vows permanent fix for Deepam row, slams Cong"
+P10,narendra modi,general,0.9621,False,,deccanchronicle.com: Parties Flay PM’s Visit to Thiruparankundram on Day of Babri Masjid Demolition.,Parties Flay PM’s Visit to Thiruparankundram on Day of Babri Masjid Demolition
+P10,narendra modi,general,0.9982,False,,Narendra Modi | NarendraModi.in Official Website of Prime ....,Narendra Modi | NarendraModi.in Official Website of Prime ...
+P10,narendra modi,general,0.9785,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/google]","[Found by: serpapi/google, serpapi/bing, serpapi/yahoo, serper/google]"
+P10,narendra modi,general,0.9732,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/duckduckgo, serpapi/yahoo, serpapi/yandex, serper/google]","[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P10,narendra modi,general,0.9653,False,,"[Found by: serpapi/google, serpapi/bing, serpapi/yahoo, serper/google]","[Found by: serpapi/bing, serpapi/duckduckgo, serpapi/yahoo]"
+P10,narendra modi,general,0.9886,False,,"Narendra Modi | Biography, Career, & Facts | Britannica.","Narendra Modi | Biography, Career, & Facts | Britannica"
+P10,narendra modi,general,0.9731,False,,Narendra Modi | Today's latest from Al Jazeera.,Narendra Modi | Today's latest from Al Jazeera
+P10,narendra modi,employment,0.9699,False,,"timesofindia.indiatimes.com: 'Playing double role': Stalin targets CM Vijay over silence on Deepam row, delimitation.","'Playing double role': Stalin targets CM Vijay over silence on Deepam row, delimitation"
+P10,narendra modi,contact_email,0.9871,False,,Narendra Modi (@narendramodi) / X.,Narendra Modi (@narendramodi) / X
+P11,warren buffett,general,0.9665,False,,"VISTA.Today: Warren Buffett's Penn Years, a Roommate's $5,000 and His Philadelphia-Area Legacy.","Warren Buffett's Penn Years, a Roommate's $5,000 and His Philadelphia-Area Legacy"
+P11,warren buffett,general,0.9653,False,,Η Καθημερινή: Γουόρεν Μπάφετ: Πώς ξεφορτώνεται κανείς 158 δισ.,Γουόρεν Μπάφετ: Πώς ξεφορτώνεται κανείς 158 δισ. δολάρια;
+P11,warren buffett,general,0.9647,False,,"Times of India: In 1952, a North Carolina man was the best man at Warren Buffett's wedding and entrusted him with $125,0","In 1952, a North Carolina man was the best man at Warren Buffett's wedding and entrusted him with $125,000 ten years lat"
+P11,warren buffett,general,0.9707,False,,"newtraderu.com: Warren Buffett Said Happiness Comes From Avoiding 5 Things, Not Chasing Them.","Warren Buffett Said Happiness Comes From Avoiding 5 Things, Not Chasing Them"
+P11,warren buffett,general,0.9741,False,,"newtraderu.com: 10 Books Upper Class People Read That the Working Class Never Opens, Based on Financial Literacy.","10 Books Upper Class People Read That the Working Class Never Opens, Based on Financial Literacy"
+P11,warren buffett,relationship,0.9551,False,,Brockville Recorder & Times: Axi reflects on Warren Buffett's legacy and the lessons he leaves for the FX industry.,Axi reflects on Warren Buffett's legacy and the lessons he leaves for the FX industry
+P11,warren buffett,relationship,0.9781,False,,"Times of India: Albert Lee Ueltschi sold hamburgers to afford flying lessons; decades later, Warren Buffett bought his F","Albert Lee Ueltschi sold hamburgers to afford flying lessons; decades later, Warren Buffett bought his FlightSafety Inte"
+P11,warren buffett,location,0.9724,False,,fortune.com: Warren Buffett didn't live to see his ‘Buffett Rule’ make millionaires pay more in taxes.,Warren Buffett didn't live to see his ‘Buffett Rule’ make millionaires pay more in taxes
+P12,timcook,general,0.958,False,,Username 'timcook' found on About.me — https://about.me/timcook (verify manually — Sherlock may produce false positives),Username 'timcook' found on AllMyLinks — https://allmylinks.com/timcook (verify manually — Sherlock may produce false po
+P12,tim cook,general,0.9555,False,,9to5Mac: Tim Cook touts Apple’s US chip production at TSMC event.,Tim Cook touts Apple’s US chip production at TSMC event
+P12,tim cook,general,0.9707,False,,infobae: Apple despide a Warren Buffett dedicándole la portada de su web oficial.,Apple despide a Warren Buffett dedicándole la portada de su web oficial
+P12,tim cook,general,0.9616,False,,"Il Fatto Quotidiano: Morte Warren Buffett, il mondo degli affari lo omaggia.","Morte Warren Buffett, il mondo degli affari lo omaggia"
+P12,tim cook,general,0.997,False,,Tim Cook talks about his biggest achievement and mistake as Apple ....,Tim Cook talks about his biggest achievement and mistake as Apple ...
+P12,tim cook,general,0.9762,False,,Apple Leadership - Tim Cook.,Apple Leadership - Tim Cook
+P12,tim cook,contact_phone,0.9993,False,,Apple From Tim Cook to John Ternus: Did iPhone-Maker Get Richer but ....,Apple From Tim Cook to John Ternus: Did iPhone-Maker Get Richer but ...
+P12,tim cook,contact_email,0.969,False,,Tim Cook (@tim_cook) / X.,@tim_cook.
+P12,tim cook,contact_email,0.9872,False,,Tim Cook (@tim_cook) / X.,Tim Cook (@tim_cook) / X
+P12,tim cook,contact_email,0.9609,False,,@tim_cook.,Tim Cook (@tim_cook) / X
+P13,sundar pichai,employment,0.9868,False,,"Times of India: Quote of the day by Google CEO Sundar Pichai: ""It is always good to work with people who make you feel i","Quote of the day by Google CEO Sundar Pichai: ""It is always good to work with people who make you feel insecure about…"" "
+P13,sundar pichai,employment,0.9549,False,,CNBC TV18: word response to Google CEO Sundar Pichai’s Gemini 4 Neon milestone.,word response to Google CEO Sundar Pichai’s Gemini 4 Neon milestone
+P13,sundar pichai,employment,0.9705,False,,"CEO, Google and Alphabet.",CEO of Google and Alphabet.
+P13,sundar pichai,general,0.9775,False,,infobae: Google asegura que los suscriptores de su plan más caro de IA se duplicaron desde el lanzamiento de Gemini 4.,Google asegura que los suscriptores de su plan más caro de IA se duplicaron desde el lanzamiento de Gemini 4
+P13,sundar pichai,general,0.9653,False,,insidermonkey.com: The Billionaire Behind the Avis Windfall: Karthik Sarma’s Top 10 Stocks.,The Billionaire Behind the Avis Windfall: Karthik Sarma’s Top 10 Stocks
+P13,sundarpichai,general,0.9618,False,,Username 'sundarpichai' found on About.me — https://about.me/sundarpichai (verify manually — Sherlock may produce false ,Username 'sundarpichai' found on Blogger — https://sundarpichai.blogspot.com (verify manually — Sherlock may produce fal
+P13,sundar pichai,contact_email,0.952,False,,Sundar Pichai (@sundarpichai) / X.,@sundarpichai.
+P13,sundar pichai,contact_email,0.9925,False,,Sundar Pichai (@sundarpichai) / X.,Sundar Pichai (@sundarpichai) / X
+P14,satya nadella,general,0.9658,False,,United News of India: Satya Nadella urges businesses to focus on AI r...,Satya Nadella urges businesses to focus on AI r... | UNI India
+P14,satya nadella,general,0.9729,False,,‘The newest model is not always the best’: Satya Nadella lays out a framework for choosing AI models.,Firstpost: ‘The newest model is not always the best’: Satya Nadella lays out a framework for choosing AI models.
+P14,satya nadella,general,0.9723,False,,TNW: Satya Nadella says AI is already capable enough for much office work.,Satya Nadella says AI is already capable enough for much office work
+P14,satya nadella,general,0.9718,False,,infobae: Microsoft cierra la oferta de salida voluntaria a 60.000 empleados en Estados Unidos.,Microsoft cierra la oferta de salida voluntaria a 60.000 empleados en Estados Unidos
+P14,satya nadella,general,0.9621,False,,Who is Satya Nadella?,ABOUT SATYA NADELLA
+P14,satya nadella,general,0.9659,False,,ABOUT SATYA NADELLA.,ABOUT SATYA NADELLA
+P14,satya nadella,employment,0.9683,False,,"Xataka: Satya Nadella, CEO de Microsoft: ""Las empresas que ganen no serán las que usen más IA"".","Satya Nadella, CEO de Microsoft: ""Las empresas que ganen no serán las que usen más IA"""
+P14,satya nadella,employment,0.9633,False,,"Windows Central: Microsoft CEO Satya Nadella’s dream task app is not Microsoft To Do, it’s unsurprisingly a vibe-coded a","Microsoft CEO Satya Nadella’s dream task app is not Microsoft To Do, it’s unsurprisingly a vibe-coded app he made with A"
+P14,satya nadella,employment,0.9661,False,,gurufocus.com: Microsoft (MSFT) CEO Outlines Two Frontiers of AI: Building and Applying Intelligence.,Microsoft (MSFT) CEO Outlines Two Frontiers of AI: Building and Applying Intelligence
+P14,satya nadella,employment,0.9981,False,,Satya Nadella is the Chairman and Chief Executive Officer of Microsoft.,Satya Nadella is Chairman and Chief Executive Officer of Microsoft.
+P14,satyanadella,general,0.9569,False,,Username 'satyanadella' found on About.me — https://about.me/satyanadella (verify manually — Sherlock may produce false ,Username 'satyanadella' found on Blogger — https://satyanadella.blogspot.com (verify manually — Sherlock may produce fal
+P14,satya nadella,contact_phone,0.9726,False,,analyticsindiamag.com: Satya Nadella Says AI's Economic Value Matters More Than Model Intelligence.,Satya Nadella Says AI's Economic Value Matters More Than Model Intelligence
+P15,sam altman,employment,0.9654,False,,Mashable India: OpenAI CEO Sam Altman Says the World Is Approaching a Point Where AI Could Outpace Humans.,OpenAI CEO Sam Altman Says the World Is Approaching a Point Where AI Could Outpace Humans
+P15,sam altman,employment,0.9516,False,,"ABD merkezli yapay zeka şirketi OpenAI Üst Yöneticisi (CEO) Sam Altman, insanlığın, yapay zekanın insan zekasını aşarak ","OpenAI Üst Yöneticisi (CEO) Sam Altman, insanlığın, yapay zekanın insan zekasını aşarak kendi kendini geliştirebildiği v"
+P15,sam altman,employment,0.9528,False,,trtworld.com: OpenAI CEO Sam Altman says humanity is nearing the singularity.,OpenAI CEO Sam Altman says humanity is nearing the singularity
+P15,samaltman,general,0.9589,False,,Username 'samaltman' found on About.me — https://about.me/samaltman (verify manually — Sherlock may produce false positi,Username 'samaltman' found on Blogger — https://samaltman.blogspot.com (verify manually — Sherlock may produce false pos
+P15,sam altman,general,0.9791,False,,judge orders release of Tumbler Ridge shooter ChatGPT conversations – Brandon Sun — Source: brandonsun.com,U . S . judge orders release of Tumbler Ridge shooter ChatGPT conversations – Brandon Sun
+P15,sam altman,general,0.9764,False,,"BILD: Tech-Milliardäre: „Apokalypse-Versicherung“ gegen KI, Krieg und Krisen.","Tech-Milliardäre: „Apokalypse-Versicherung“ gegen KI, Krieg und Krisen"
+P15,sam altman,general,0.9531,False,,Vancouver Sun: California judge rules to open Tumbler Ridge shooter's ChatGPT logs.,California judge rules to open Tumbler Ridge shooter's ChatGPT logs
+P15,sam altman,general,0.9599,False,,The Province: Tumbler Ridge shooter’s ChatGPT logs will not be secret after California judge rules against Open AI.,Tumbler Ridge shooter’s ChatGPT logs will not be secret after California judge rules against Open AI
+P15,sam altman,general,0.9696,False,,infobae: OpenAI y Apollo Research en disputa por el alcance de la auditoría de seguridad de sus modelos de IA.,OpenAI y Apollo Research en disputa por el alcance de la auditoría de seguridad de sus modelos de IA
+P15,sam altman,general,0.9507,False,,"BFMTV: OpenAI va brûler 45 milliards de dollars de trésorerie en 2026: dépassé par Anthropic, le créateur de ChatGPT pre","OpenAI va brûler 45 milliards de dollars de trésorerie en 2026: dépassé par Anthropic, le créateur de ChatGPT presse ses"
+P15,sam altman,general,0.9688,False,,"financefeeds.com: NSA Weighs Curbs on AI Cryptography Research, Reuters Says.","NSA Weighs Curbs on AI Cryptography Research, Reuters Says"
+P15,sam altman,general,0.9544,False,,digitaltrends.com: America’s top spy agency wants to keep AI’s code-breaking discoveries to itself first.,America’s top spy agency wants to keep AI’s code-breaking discoveries to itself first
+P15,sam altman,general,0.9808,False,,"Sam Altman Biography: OpenAI, Y Combinator and Career.","Sam Altman Biography: OpenAI, Y Combinator and Career"
+P15,sam altman,general,0.9939,False,,"Everything you want to know about Sam Altman, the man ....","Everything you want to know about Sam Altman, the man ..."
+Q01,ofac sdn list russia sanctions 2024,sanction,0.9653,False,,timesofindia.indiatimes.com: US de-lists four Indian companies sanctioned for aiding Russia's military base.,US de-lists four Indian companies sanctioned for aiding Russia's military base
+Q01,ofac sdn list russia sanctions 2024,sanction,0.9811,False,,OFAC Sanctions List Search - Treasury.,OFAC Sanctions List Search - Treasury
+Q01,ofac sdn list russia sanctions 2024,sanction,0.9664,False,,Russia-related Sanctions Programs.,Russia-related Sanctions Programs
+Q01,ofac sdn list russia sanctions 2024,sanction,0.9864,False,,Sanctions by the Numbers: 2024 Year in Review.,Sanctions by the Numbers: 2024 Year in Review
+Q01,ofac sdn list russia sanctions 2024,general,0.9583,False,,OFFICE OF FOREIGN ASSETS CONTROL.,OFFICE OF FOREIGN ASSETS CONTROL
+Q02,cryptocurrency money laundering typologies,general,0.955,False,,"icij.org: Crypto giant Circle rebuffed efforts to help scam victims, police say.","Crypto giant Circle rebuffed efforts to help scam victims, police say"
+Q02,cryptocurrency money laundering typologies,general,0.9724,False,,"dailyhodl.com: $520,000,000 in Suspicious Crypto Transactions Involving 32 Blockchains Discovered As Elliptic Exposes Ma","$520,000,000 in Suspicious Crypto Transactions Involving 32 Blockchains Discovered As Elliptic Exposes Massive Scam Netw"
+Q02,cryptocurrency money laundering typologies,general,0.9796,False,,Money laundering through cryptocurrencies.,Money laundering through cryptocurrencies
+Q02,cryptocurrency money laundering typologies,general,0.9897,False,,Virtual Assets Red Flag Indicators of Money Laundering and Terrorist Financing.,Virtual Assets Red Flag Indicators of Money Laundering and Terrorist Financing
+Q02,cryptocurrency money laundering typologies,general,0.9792,False,,Five crypto risk typologies every financial institution needs to understand.,Five crypto risk typologies every financial institution needs to understand
+Q02,cryptocurrency money laundering typologies,general,0.9872,False,,Crypto Money Laundering: Definition & How It Works.,Crypto Money Laundering: Definition & How It Works
+Q03,pegasus spyware nso group,general,0.9863,False,,Tusk says Israeli spyware firm had ‘full access’ to Polish surveillance data,Tusk says Israeli spyware firm had ‘full access’ to Polish surveillance data.
+Q03,pegasus spyware nso group,general,0.9563,False,,"Премьер Польши заявил, что за ним следили с помощью израильской программы Pegasus.","За премьер-министром Польши Дональдом Туском, его семьей и даже адвокатом следили с помощью израильской шпионской програ"
+Q03,pegasus spyware nso group,general,0.963,False,,TNW: Prime Minister Donald Tusk says Pegasus maker had full access to Poland’s spyware data.,Prime Minister Donald Tusk says Pegasus maker had full access to Poland’s spyware data
+Q03,pegasus spyware nso group,general,0.9597,False,,cyberscoop.com: Polish prime minister Donald Tusk alleges NSO Group access to eavesdropping.,Polish prime minister Donald Tusk alleges NSO Group access to eavesdropping
+Q03,pegasus spyware nso group,general,0.9787,False,,"therecord.media: NSO Group had ‘full access’ to data collected through spyware, Polish PM says.","NSO Group had ‘full access’ to data collected through spyware, Polish PM says"
+Q03,pegasus spyware nso group,general,0.9975,False,,"The NSO Group, Pegasus, and the Wild West of Cyber ....","The NSO Group, Pegasus, and the Wild West of Cyber ..."
+Q03,pegasus spyware nso group,general,0.9931,False,,Forensics Analysis of the NSO Group's Pegasus Spyware.,Forensics Analysis of the NSO Group's Pegasus Spyware
+Q03,pegasus spyware nso group,general,0.9625,False,,NSO permanently barred from targeting WhatsApp users with Pegasus spyware.,NSO permanently barred from targeting WhatsApp users with Pegasus spyware
+Q03,pegasus spyware nso group,contact_phone,0.9749,False,,El primer ministro polaco revela que su teléfono fue intervenido por Pegasus.,El primer ministro polaco revela que su teléfono fue intervenido por Pegasus
+Q03,pegasus spyware nso group,contact_phone,0.9702,False,,Tusk revela que su teléfono fue intervenido por Pegasus.,Tusk revela que su teléfono fue intervenido por Pegasus
+Q03,pegasus spyware nso group,contact_phone,0.976,False,,NSO GROUP - Cyber intelligence for global security and stability.,NSO GROUP - Cyber intelligence for global security and stability

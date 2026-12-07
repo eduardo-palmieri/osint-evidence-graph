@@ -214,20 +214,20 @@ The corroboration rule was corrected from source-level counting (≥2 independen
 
 | Metric | Family rule | Source rule |
 |---|---|---|
-| Mean Q | 0.4869 | 0.4994 |
-| SD | 0.0227 | 0.0285 |
-| 95% bootstrap CI (5000 resamples) | [0.478, 0.494] | [0.489, 0.509] |
+| Mean Q | 0.4889 | 0.4973 |
+| SD | 0.0223 | 0.0254 |
+| 95% bootstrap CI (5000 resamples) | [0.481, 0.496] | [0.488, 0.506] |
 
-Wilcoxon signed-rank test: W = 0.0, p = 1.8 × 10⁻⁵, Bonferroni-corrected p = 5.4 × 10⁻⁵ (k = 3), significant at α = 0.01. Effect size dz = −1.121.
+Wilcoxon signed-rank test: W = 0.0, p = 1.0 × 10⁻⁴, Bonferroni-corrected p = 2.0 × 10⁻⁴ (k = 3), significant at α = 0.01. Effect size dz = −0.874.
 
 **SUPPORTED claim counts (nS)**
 
 | | Family rule | Source rule |
 |---|---|---|
-| Mean nS | 0.1 | 2.1 |
-| nS drop | −96.8% | — |
-| Wilcoxon p (Bonferroni) | 4.3 × 10⁻⁵ | — |
-| dz | −1.085 | — |
+| Mean nS | 0.1 | 1.4 |
+| nS drop | −92.9% | — |
+| Wilcoxon p (Bonferroni) | < 0.001 | — |
+| dz | −1.044 | — |
 
 The family rule reduces mean SUPPORTED claims by 96.8%. Under the source rule, tool pairs such as (shodan, censys), (shodan, virustotal), and (whois, dns\_lookup) were counted as independent corroboration despite drawing from the same underlying data family. Under the family rule, a claim requires evidence from tools in at least two distinct families (e.g. `scan` + `news`, or `infra` + `websearch`), which these same-family pairs cannot satisfy.
 
