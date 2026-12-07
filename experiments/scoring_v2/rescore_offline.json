@@ -25,16 +25,16 @@
     },
     {
       "case_id": "C02",
-      "target_type": "query",
+      "target_type": "cve",
       "Q_family": 0.5,
       "Q_source": 0.5,
       "delta_Q": 0.0,
       "nS_family": 0,
       "nS_source": 0,
-      "nU_family": 17,
-      "nU_source": 17,
+      "nU_family": 10,
+      "nU_source": 10,
       "nC": 0,
-      "total_claims": 17
+      "total_claims": 10
     },
     {
       "case_id": "D01",
