@@ -319,7 +319,7 @@ TEST_CASES: list[dict[str, Any]] = [
     {
         "case_id": "C02",
         "target": "CVE-2023-44487 HTTP/2 Rapid Reset DDoS vulnerability",
-        "target_type": "query",
+        "target_type": "cve",
         "objective": "Identify affected protocol and exploitation details",
         "ground_truth": {
             "product": ["HTTP/2", "Rapid Reset"],
