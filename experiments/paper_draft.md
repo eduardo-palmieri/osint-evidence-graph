@@ -257,7 +257,7 @@ The low mean nS = 0.1 under the corrected rule reflects a genuine evidence-spars
 
 **Evidence sparsity under the family rule.** Mean nS=0.1 under the corrected family rule reflects that the current benchmark was collected with seed tool sets that draw predominantly from one or two families per target type. The SEED\_TOOLS correction (§4.2, ≥3 families at seed) has been implemented but not yet evaluated on a fresh benchmark run. A dedicated re-run with corrected seeds is required to quantify the improvement in cross-family coverage.
 
-**CVE schema bug.** The `"cve"` target type was absent from the `InvestigationRequest` schema Literal, causing C01 (Log4Shell) to fail silently across all pre-fix batch runs. This was corrected and C01 was re-run; however, C02 (HTTP/2 Rapid Reset) retains `target_type: "query"` in the benchmark catalogue and should be updated to `"cve"` in a follow-up run.
+**CVE schema bug.** The `"cve"` target type was absent from the `InvestigationRequest` schema Literal, causing C01 (Log4Shell) and C02 (HTTP/2 Rapid Reset) to fail silently across all pre-fix batch runs. Both cases have been corrected and re-run with `target_type: "cve"`, using the CVE seed set (search, news, virustotal, alienvault — covering scan + news + websearch families).
 
 **Sentence-level claim extraction.** Claims are sentence-split from tool summaries, producing syntactically complete but semantically partial assertions. An NLP-based claim extractor (entity-aware IE model outputting structured tuples) would improve claim granularity and merge rates.
 
