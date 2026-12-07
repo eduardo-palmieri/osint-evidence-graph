@@ -4,7 +4,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 
-TargetType = Literal["person", "domain", "ip", "org", "username", "email", "phone", "query"]
+TargetType = Literal["person", "domain", "ip", "org", "username", "email", "phone", "query", "cve"]
 
 
 class UserAPIKeys(BaseModel):
