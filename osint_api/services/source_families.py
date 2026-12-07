@@ -42,6 +42,7 @@ TOOL_FAMILIES: dict[str, str] = {
     # ── scan (internet-wide scanning + threat-intel from scanning) ──────────
     "shodan":                 "scan",
     "shodan_internetdb":      "scan",
+    "shodan_exploits":        "scan",
     "censys":                 "scan",
     "virustotal":             "scan",
     "greynoise":              "scan",

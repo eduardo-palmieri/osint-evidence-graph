@@ -1,6 +1,6 @@
 {
   "summary": {
-    "n_cases": 29,
+    "n_cases": 30,
     "mean_Q_family": 0.489,
     "mean_Q_source": 0.497,
     "mean_delta_Q": -0.008,
@@ -10,6 +10,19 @@
     "mean_nS_drop_pct": 95.2
   },
   "rows": [
+    {
+      "case_id": "C01",
+      "target_type": "cve",
+      "Q_family": 0.5,
+      "Q_source": 0.5,
+      "delta_Q": 0.0,
+      "nS_family": 0,
+      "nS_source": 0,
+      "nU_family": 39,
+      "nU_source": 39,
+      "nC": 0,
+      "total_claims": 39
+    },
     {
       "case_id": "C02",
       "target_type": "query",

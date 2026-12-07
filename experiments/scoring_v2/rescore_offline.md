@@ -1,6 +1,6 @@
 # Offline Rescore: Family Rule vs Source Rule
 
-**Cases:** 29
+**Cases:** 30
 
 ## Summary
 
@@ -16,6 +16,7 @@
 
 | Case | Type | Q (family) | Q (source) | ΔQ | nS(f) | nS(s) | nC |
 |---|---|---|---|---|---|---|---|
+| C01 | cve | 0.500 | 0.500 | +0.000 | 0 | 0 | 0 |
 | C02 | query | 0.500 | 0.500 | +0.000 | 0 | 0 | 0 |
 | D01 | domain | 0.500 | 0.500 | +0.000 | 0 | 0 | 0 |
 | D02 | domain | 0.500 | 0.520 | -0.020 | 0 | 4 | 0 |
