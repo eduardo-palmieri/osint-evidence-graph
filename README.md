@@ -7,7 +7,10 @@ Evidence-grounded OSINT report generation with corroboration-aware evidence grap
 This repository accompanies the paper:
 
 > **"Evidence-grounded OSINT report generation with corroboration-aware evidence graphs and semantic claim normalisation"**
-> Elsevier Computers & Security (COSE), draft 2026.
+> Elsevier Computers & Security (COSE)
+> 
+
+
 
 The pipeline investigates a target (person, IP, domain, CVE, organisation, etc.), collects evidence from multiple OSINT tools, constructs a directed evidence graph, scores claims by cross-family corroboration, and generates calibrated natural-language reports.
 
