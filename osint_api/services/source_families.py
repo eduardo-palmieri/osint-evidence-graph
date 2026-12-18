@@ -124,7 +124,7 @@ SEED_TOOLS: dict[str, list[str]] = {
     "person":   ["wikipedia", "wikidata", "news", "opensanctions", "search"],
     "org":      ["wikipedia", "opencorporates", "opensanctions", "news", "search"],
     "domain":   ["whois", "dns_lookup", "crt_sh", "virustotal", "search"],
-    "ip":       ["whois", "shodan", "ipinfo", "virustotal", "abuseipdb"],
+    "ip":       ["whois", "shodan", "ipinfo", "virustotal", "search"],
     "email":    ["hibp", "intelx", "holehe", "emailrep", "search"],
     "username": ["sherlock", "github", "twitter", "search", "maigret"],
     "phone":    ["ipinfo", "peopledatalabs", "search"],
@@ -146,6 +146,19 @@ def get_family(tool_name: str) -> str:
         logger.warning("source_families: unknown tool %r — assigning family 'other'", tool_name)
         return _FALLBACK_FAMILY
     return family
+
+
+# Six-family scheme of the paper (Section 3.1): wiki, news, scan, breach,
+# data_broker, other. Every family of the fine map that is not one of the first
+# five (infra, websearch, sanctions, corporate, username, social, email,
+# framework) belongs to "other".
+PAPER_FAMILIES: frozenset[str] = frozenset({"wiki", "news", "scan", "breach", "data_broker"})
+
+
+def get_paper_family(tool_name: str) -> str:
+    """Return the family of *tool_name* under the paper's six-family scheme."""
+    family = get_family(tool_name)
+    return family if family in PAPER_FAMILIES else "other"
 
 
 def get_seed_tools(target_type: str) -> list[str]:

@@ -2,42 +2,43 @@
 Claim Verifier  —  Phase 5
 ============================
 Links each DecomposedClaim (from the LLM narrative) back to the
-Evidence State Graph and assigns a verification status:
+Evidence State Graph and assigns a verification label (paper Section 4.7):
 
-  SUPPORTED    – matched ESG node has status SUPPORTED (≥2 independent sources)
-  CONTRADICTED – matched ESG node has status CONTRADICTED
-  UNRESOLVED   – matched ESG node has status UNRESOLVED (1 source)
-  UNSUPPORTED  – no matching ESG node at all (claim in report has no evidence)
+  SUPPORTED    – linked ESG claim is SUPPORTED
+  CONTRADICTED – linked ESG claim is CONTRADICTED
+  UNRESOLVED   – linked ESG claim is UNRESOLVED
+  PARTIAL      – linked, but the ESG sentence states several facts, so its
+                 status need not hold for the report claim; counted as unverified
+  UNMATCHED    – no ESG claim reaches the matching threshold
 
 Matching strategy
 -----------------
-1. Filter ESG claims by entity similarity:
-     entity_match = claim.entity.lower() == esg_claim.entity.lower()
-     OR the ESG entity appears as a substring of the report claim entity
-2. Within the entity-matched set, embed both the decomposed claim_text and
-   the ESG claim_text using BAAI/bge-base-en-v1.5.
-3. Best-match cosine similarity ≥ MATCH_TAU (default 0.70) → linked.
-4. If no ESG claims exist for the entity, the claim is UNSUPPORTED.
+1. Filter ESG claims by entity: equal, or one entity is a substring of the other.
+2. Within that set, embed the decomposed claim_text and the ESG claim_text
+   using BAAI/bge-base-en-v1.5; the best cosine similarity >= MATCH_TAU
+   (default 0.70) links the claim.
+3. Single-fact test: the linked ESG sentence is passed through the claim
+   decomposer. One atomic claim means a single fact and the full status is
+   transferred; several atomic claims give PARTIAL. The test costs one
+   decomposer (LLM) call per distinct linked ESG claim.
 
 Fallback (no embedder)
 ----------------------
-Exact substring overlap between the claim texts is used instead of
-cosine similarity.  This reliably catches paraphrase-style matches.
+Word overlap between the claim texts is used instead of cosine similarity.
 
 Output
 ------
-VerificationResult carries:
-  - Per-claim DecomposedClaim with verification_status, matched_claim_id,
-    match_score filled in.
-  - Aggregate counts: supported, contradicted, unresolved, unsupported.
-  - hallucination_rate = unsupported / total  (claims in report with no evidence)
-  - verification_score = (supported + 0.5*unresolved) / total
-    (analogous to Q but over decomposed claims rather than ESG nodes)
+  - h = unmatched / total      (unmatched rate: report claims with no evidence in
+                                the graph; not the same as false claims)
+  - v = (S + 0.5 U) / total    (verification score; PARTIAL and CONTRADICTED
+                                links contribute nothing)
 """
 from __future__ import annotations
 
 import logging
+from collections import defaultdict
 from dataclasses import dataclass, field
+from typing import Callable
 
 import numpy as np
 
@@ -47,6 +48,21 @@ from osint_api.services.evidence_graph import EvidenceStateGraph, EvidenceStatus
 logger = logging.getLogger(__name__)
 
 MATCH_TAU: float = 0.70   # minimum cosine similarity to link a claim to an ESG node
+
+LABEL_UNMATCHED = "Unmatched"
+LABEL_PARTIAL = "Partial"
+
+# text -> True (one fact), False (several facts), None (could not be determined)
+SingleFactCheck = Callable[[str], "bool | None"]
+
+
+def decomposer_single_fact(text: str) -> bool | None:
+    """Single-fact test of paper Section 4.7, using the claim decomposer (LLM call)."""
+    from osint_api.services.claim_decomposer import get_decomposer
+    result = get_decomposer().decompose(text, "")
+    if result.fallback_used:
+        return None   # the LLM was unavailable: the sentence-split fallback is not a test
+    return result.claim_count == 1
 
 
 # ── Result model ──────────────────────────────────────────────────────────────
@@ -58,21 +74,31 @@ class VerificationResult:
     supported: int = 0
     contradicted: int = 0
     unresolved: int = 0
-    unsupported: int = 0
-    fallback_used: bool = False   # True if embedding unavailable → substring match
+    partial: int = 0
+    unmatched: int = 0
+    fallback_used: bool = False          # True if embedding unavailable → word-overlap match
+    single_fact_checked: bool = True     # False if the single-fact test was disabled
+    single_fact_unknown: int = 0         # links whose single-fact test could not be determined
 
     @property
     def total(self) -> int:
         return len(self.claims)
 
     @property
-    def hallucination_rate(self) -> float:
+    def unmatched_rate(self) -> float:
+        """h = m_X / m."""
         if self.total == 0:
             return 0.0
-        return round(self.unsupported / self.total, 3)
+        return round(self.unmatched / self.total, 3)
+
+    @property
+    def hallucination_rate(self) -> float:
+        """Alias of unmatched_rate, kept for existing API consumers."""
+        return self.unmatched_rate
 
     @property
     def verification_score(self) -> float:
+        """v = (m_S + 0.5 m_U) / m."""
         if self.total == 0:
             return 0.0
         score = (self.supported * 1.0 + self.unresolved * 0.5) / self.total
@@ -85,10 +111,14 @@ class VerificationResult:
             "supported": self.supported,
             "contradicted": self.contradicted,
             "unresolved": self.unresolved,
-            "unsupported": self.unsupported,
+            "partial": self.partial,
+            "unmatched": self.unmatched,
+            "unmatched_rate": self.unmatched_rate,
             "hallucination_rate": self.hallucination_rate,
             "verification_score": self.verification_score,
             "fallback_used": self.fallback_used,
+            "single_fact_checked": self.single_fact_checked,
+            "single_fact_unknown": self.single_fact_unknown,
             "claims": [
                 {
                     "entity": c.entity,
@@ -96,6 +126,7 @@ class VerificationResult:
                     "claim_text": c.claim_text,
                     "polarity": c.polarity,
                     "verification_status": c.verification_status,
+                    "candidate_status": c.candidate_status,
                     "matched_claim_id": c.matched_claim_id,
                     "match_score": c.match_score,
                 }
@@ -108,11 +139,28 @@ class VerificationResult:
 
 class ClaimVerifier:
     """
-    Links DecomposedClaims to ESG nodes and assigns verification status.
+    Links DecomposedClaims to ESG nodes and assigns a verification label.
+
+    Parameters
+    ----------
+    match_tau : float
+        Minimum cosine similarity for a link (default 0.70).
+    single_fact_check : bool
+        Apply the single-fact test (paper Section 4.7). False transfers the full
+        status of every link, as the verifier did before the test was added.
+    single_fact_fn : callable, optional
+        text -> True / False / None. Defaults to decomposer_single_fact (LLM call).
     """
 
-    def __init__(self, match_tau: float = MATCH_TAU) -> None:
+    def __init__(
+        self,
+        match_tau: float = MATCH_TAU,
+        single_fact_check: bool = True,
+        single_fact_fn: SingleFactCheck | None = None,
+    ) -> None:
         self.match_tau = match_tau
+        self.single_fact_check = single_fact_check
+        self.single_fact_fn = single_fact_fn or decomposer_single_fact
         self._embedder = None
 
     def _get_embedder(self):
@@ -169,7 +217,7 @@ class ClaimVerifier:
         best_score = float(scores[best_idx])
 
         if best_score < self.match_tau:
-            return "Unsupported", None, best_score
+            return LABEL_UNMATCHED, None, best_score
 
         best_node = candidates[best_idx]
         return self._status_to_str(best_node.status), best_node.claim_id, round(best_score, 3)
@@ -179,7 +227,7 @@ class ClaimVerifier:
         dec_claim: DecomposedClaim,
         candidates: list,
     ) -> tuple[str, str | None, float | None]:
-        """Substring-overlap matching when embedder unavailable."""
+        """Word-overlap matching when embedder unavailable."""
         best_score = 0.0
         best_node = None
         for node in candidates:
@@ -190,7 +238,7 @@ class ClaimVerifier:
 
         # Require ≥ 30% word overlap for a fallback match
         if best_score < 0.30 or best_node is None:
-            return "Unsupported", None, best_score
+            return LABEL_UNMATCHED, None, best_score
 
         return self._status_to_str(best_node.status), best_node.claim_id, round(best_score, 3)
 
@@ -204,17 +252,18 @@ class ClaimVerifier:
         Returns a VerificationResult.
         """
         result = VerificationResult(target=decomposition.target)
+        result.single_fact_checked = self.single_fact_check
         embedder = self._get_embedder()
         result.fallback_used = embedder is None
 
-        # Build a dict: entity_key → list[ClaimNode]
-        from collections import defaultdict
         esg_by_entity: dict[str, list] = defaultdict(list)
         for node in graph.claims.values():
             esg_by_entity[node.entity.lower()].append(node)
 
+        single_fact_cache: dict[str, bool | None] = {}
+
         for dec in decomposition.claims:
-            # Gather candidate ESG nodes by entity similarity
+            dec.candidate_status = None
             candidates = []
             dec_ent = dec.entity.lower().strip()
             for esg_ent, nodes in esg_by_entity.items():
@@ -222,10 +271,10 @@ class ClaimVerifier:
                     candidates.extend(nodes)
 
             if not candidates:
-                dec.verification_status = "Unsupported"
+                dec.verification_status = LABEL_UNMATCHED
                 dec.matched_claim_id = None
                 dec.match_score = None
-                result.unsupported += 1
+                result.unmatched += 1
                 result.claims.append(dec)
                 continue
 
@@ -234,18 +283,44 @@ class ClaimVerifier:
             else:
                 status, cid, score = self._verify_fallback(dec, candidates)
 
-            dec.verification_status = status
             dec.matched_claim_id = cid
             dec.match_score = score
 
+            if cid is None:
+                dec.verification_status = LABEL_UNMATCHED
+                result.unmatched += 1
+                result.claims.append(dec)
+                continue
+
+            # Single-fact test: the status of a multi-fact ESG sentence need not
+            # hold for the one fact the report claim states
+            if self.single_fact_check:
+                if cid not in single_fact_cache:
+                    try:
+                        single_fact_cache[cid] = self.single_fact_fn(graph.claims[cid].claim_text)
+                    except Exception as exc:
+                        logger.warning("Single-fact test failed for %s: %s", cid, exc)
+                        single_fact_cache[cid] = None
+                single = single_fact_cache[cid]
+                if single is None:
+                    result.single_fact_unknown += 1
+                elif not single:
+                    dec.verification_status = LABEL_PARTIAL
+                    dec.candidate_status = status
+                    result.partial += 1
+                    result.claims.append(dec)
+                    continue
+
+            dec.verification_status = status
             if status == "Supported":
                 result.supported += 1
             elif status == "Contradicted":
                 result.contradicted += 1
             elif status == "Unresolved":
                 result.unresolved += 1
-            else:
-                result.unsupported += 1
+            else:   # a linked claim with the reserved UNSUPPORTED status
+                result.unmatched += 1
+                dec.verification_status = LABEL_UNMATCHED
 
             result.claims.append(dec)
 
@@ -257,8 +332,12 @@ class ClaimVerifier:
 _verifier: ClaimVerifier | None = None
 
 
-def get_verifier(match_tau: float = MATCH_TAU) -> ClaimVerifier:
+def get_verifier(match_tau: float = MATCH_TAU, single_fact_check: bool = True) -> ClaimVerifier:
     global _verifier
-    if _verifier is None or _verifier.match_tau != match_tau:
-        _verifier = ClaimVerifier(match_tau=match_tau)
+    if (
+        _verifier is None
+        or _verifier.match_tau != match_tau
+        or _verifier.single_fact_check != single_fact_check
+    ):
+        _verifier = ClaimVerifier(match_tau=match_tau, single_fact_check=single_fact_check)
     return _verifier

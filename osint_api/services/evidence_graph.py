@@ -50,7 +50,7 @@ from enum import Enum
 from typing import Any
 
 from osint_api.schemas import EvidenceHit, ToolResult
-from osint_api.services.source_families import get_family
+from osint_api.services.source_families import get_family, get_paper_family
 
 
 # ── Enumerations ──────────────────────────────────────────────────────────────
@@ -69,6 +69,18 @@ class EdgeType(str, Enum):
     MENTIONS     = "MENTIONS"
 
 
+# Configuration of the batch runs reported in the paper (Table 7): source-level
+# counting, group-level contradiction rule, similarity-only merging, aggregator
+# exclusion. The defaults of EvidenceStateGraph are the paper's specified design.
+# Pass **LEGACY_BATCH_CONFIG to reproduce the reported runs.
+LEGACY_BATCH_CONFIG: dict[str, Any] = {
+    "independence_rule": "source",
+    "contradiction_mode": "group",
+    "compat_guard": False,
+    "aggregator_rule": True,
+}
+
+
 # ── Node dataclasses ──────────────────────────────────────────────────────────
 
 @dataclass
@@ -80,10 +92,20 @@ class SourceNode:
     raw_confidence: float   # original confidence from the tool (kept for audit)
     # Set of source_ids this source is known to have copied from
     derived_from: set[str] = field(default_factory=set)
+    # Paper Definition 1: the target, the tool summary (hit summaries joined by
+    # newlines, the string that claim source_span offsets refer to) and metadata
+    target: str = ""
+    summary: str = ""
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     @property
     def is_primary(self) -> bool:
         return len(self.derived_from) == 0
+
+    @property
+    def upstream_url(self) -> str | None:
+        """Address of the document the summary reports, when the tool returns one."""
+        return self.url
 
 
 @dataclass
@@ -98,6 +120,10 @@ class ClaimNode:
     status: EvidenceStatus = EvidenceStatus.UNSUPPORTED
     confidence: float = 0.0
     conflict_note: str | None = None
+    # (source_id, start, end): character offsets of the claim text in the
+    # summary of the source that produced it; one triple per producing source,
+    # all triples kept when claims are merged
+    source_span: list[tuple[str, int, int]] = field(default_factory=list)
 
 
 @dataclass
@@ -158,31 +184,53 @@ def _claim_type_from_text(text: str) -> str:
     return "general"
 
 
-def _extract_atomic_claims(hit: EvidenceHit, source_id: str) -> list[tuple[str, str]]:
+_SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+|(?<=\.)\s*\|")
+
+
+def _extract_atomic_claims_with_spans(
+    hit: EvidenceHit,
+) -> list[tuple[str, str, tuple[int, int] | None]]:
     """
-    Break a hit's summary into atomic (claim_text, claim_type) pairs.
-    Uses sentence splitting + field detection from EvidenceHit structure.
-    Returns list of (claim_text, claim_type).
+    Break a hit's summary into atomic (claim_text, claim_type, span) triples.
+
+    span = (start, end) are character offsets of claim_text in hit.summary, or
+    None for a claim that does not come from the summary (the hit title).
     """
-    claims: list[tuple[str, str]] = []
-    text = hit.summary.strip()
+    claims: list[tuple[str, str, tuple[int, int] | None]] = []
+    summary = hit.summary
+    text = summary.strip()
     if not text:
         return claims
+    lead = len(summary) - len(summary.lstrip())
 
-    # Split on sentence boundaries
-    sentences = re.split(r"(?<=[.!?])\s+|(?<=\.)\s*\|", text)
-    for sentence in sentences:
-        sentence = sentence.strip().rstrip("|").strip()
+    # Split on sentence boundaries, keeping each piece's offset
+    pieces: list[tuple[str, int]] = []
+    previous = 0
+    for m in _SENTENCE_BREAK.finditer(text):
+        pieces.append((text[previous:m.start()], previous))
+        previous = m.end()
+    pieces.append((text[previous:], previous))
+
+    for piece, piece_start in pieces:
+        sentence = piece.strip().rstrip("|").strip()
         if len(sentence) < 10:
             continue
-        ctype = _claim_type_from_text(sentence)
-        claims.append((sentence, ctype))
+        start = lead + piece_start + (len(piece) - len(piece.lstrip()))
+        span = (start, start + len(sentence))
+        if summary[span[0]:span[1]] != sentence:
+            span = None
+        claims.append((sentence, _claim_type_from_text(sentence), span))
 
     # Also treat the hit title as a claim if it carries information
     if hit.title and len(hit.title) > 10 and hit.title != hit.entity:
-        claims.append((hit.title, _claim_type_from_text(hit.title)))
+        claims.append((hit.title, _claim_type_from_text(hit.title), None))
 
     return claims
+
+
+def _extract_atomic_claims(hit: EvidenceHit, source_id: str) -> list[tuple[str, str]]:
+    """Break a hit's summary into atomic (claim_text, claim_type) pairs."""
+    return [(text, ctype) for text, ctype, _ in _extract_atomic_claims_with_spans(hit)]
 
 
 def _is_aggregator_url(url: str | None) -> bool:
@@ -216,7 +264,19 @@ class EvidenceStateGraph:
         target_type: str,
         objective: str = "",
         independence_rule: str = "family",
+        contradiction_mode: str = "pairwise",
+        compat_guard: bool = True,
+        aggregator_rule: bool = False,
+        family_scheme: str = "fine",
     ) -> None:
+        if family_scheme not in {"fine", "paper"}:
+            raise ValueError(f"family_scheme must be 'fine' or 'paper', got {family_scheme!r}")
+        # "fine": TOOL_FAMILIES map of the code; "paper": six families of Section 3.1
+        self.family_scheme = family_scheme
+        if independence_rule not in {"family", "source"}:
+            raise ValueError(f"independence_rule must be 'family' or 'source', got {independence_rule!r}")
+        if contradiction_mode not in {"pairwise", "group"}:
+            raise ValueError(f"contradiction_mode must be 'pairwise' or 'group', got {contradiction_mode!r}")
         self.target = target
         self.target_type = target_type
         self.objective = objective
@@ -224,6 +284,14 @@ class EvidenceStateGraph:
         # "family": SUPPORTED requires ≥2 distinct source families (paper rule)
         # "source": SUPPORTED requires ≥2 independent sources (legacy rule)
         self.independence_rule = independence_rule
+        # "pairwise": paper §4.1 detector (year of birth, disjoint year sets)
+        # "group":    detector of the reported batch runs (any two distinct years)
+        self.contradiction_mode = contradiction_mode
+        # Paper Algorithm 1 compatibility guard in claim normalisation
+        self.compat_guard = compat_guard
+        # False (paper Eq. 1): only recorded DERIVED_FROM edges exclude a supporter.
+        # True (reported batch runs): a source on an aggregator domain is also excluded.
+        self.aggregator_rule = aggregator_rule
 
         self.sources:  dict[str, SourceNode]  = {}
         self.claims:   dict[str, ClaimNode]   = {}
@@ -243,8 +311,19 @@ class EvidenceStateGraph:
         objective: str = "",
         _skip_normalisation: bool = False,
         independence_rule: str = "family",
+        contradiction_mode: str = "pairwise",
+        compat_guard: bool = True,
+        aggregator_rule: bool = False,
+        family_scheme: str = "fine",
     ) -> "EvidenceStateGraph":
-        graph = cls(target, target_type, objective, independence_rule=independence_rule)
+        graph = cls(
+            target, target_type, objective,
+            family_scheme=family_scheme,
+            independence_rule=independence_rule,
+            contradiction_mode=contradiction_mode,
+            compat_guard=compat_guard,
+            aggregator_rule=aggregator_rule,
+        )
         graph._skip_normalisation = _skip_normalisation
         for tr in tool_results:
             if tr.success and tr.hits:
@@ -276,7 +355,22 @@ class EvidenceStateGraph:
                 retrieved_at=hit.timestamp or datetime.now(timezone.utc).isoformat(),
                 raw_confidence=hit.confidence,
                 derived_from=derived,
+                target=self.target,
+                metadata={
+                    "entity": hit.entity,
+                    "entity_type": hit.entity_type,
+                    "title": hit.title,
+                },
             )
+
+        # Append this hit's summary to the source summary; claim spans are
+        # offsets into that string
+        source = self.sources[source_id]
+        base = len(source.summary)
+        if base:
+            source.summary += "\n"
+            base += 1
+        source.summary += hit.summary
 
         # 2. Register entity node
         entity_id = _make_id(hit.entity_type, hit.entity.lower())
@@ -289,8 +383,8 @@ class EvidenceStateGraph:
         self.entities[entity_id].mention_count += 1
 
         # 3. Extract atomic claims and add SUPPORTS edges
-        atomic = _extract_atomic_claims(hit, source_id)
-        for claim_text, claim_type in atomic:
+        atomic = _extract_atomic_claims_with_spans(hit)
+        for claim_text, claim_type, span in atomic:
             claim_id = _make_id(hit.entity, claim_text[:80])
             if claim_id not in self.claims:
                 self.claims[claim_id] = ClaimNode(
@@ -302,6 +396,10 @@ class EvidenceStateGraph:
             # Add SUPPORTS edge: source → claim
             self._edges.append((source_id, claim_id, EdgeType.SUPPORTS, {}))
             self.claims[claim_id].supporting_sources.append(source_id)
+            if span is not None:
+                triple = (source_id, base + span[0], base + span[1])
+                if triple not in self.claims[claim_id].source_span:
+                    self.claims[claim_id].source_span.append(triple)
 
             # 4. Add MENTIONS edge: claim → entity
             self._edges.append((claim_id, entity_id, EdgeType.MENTIONS, {}))
@@ -348,9 +446,17 @@ class EvidenceStateGraph:
             source = self.sources.get(sid)
             if not source:
                 continue
+            # Paper Eq. (1): a supporter is excluded exactly when it is recorded as
+            # derived from another supporter of the same claim
             parents_also_support = supporting_ids & source.derived_from
-            if not parents_also_support and "__aggregator__" not in source.derived_from:
-                families.add(get_family(source.tool_name))
+            if parents_also_support:
+                continue
+            if self.aggregator_rule and "__aggregator__" in source.derived_from:
+                continue
+            families.add(
+                get_paper_family(source.tool_name) if self.family_scheme == "paper"
+                else get_family(source.tool_name)
+            )
         return families
 
     def _independent_support_count(self, claim_id: str) -> int:
@@ -371,12 +477,11 @@ class EvidenceStateGraph:
                 continue
             # A source is independent if none of its parents are also supporting this claim
             parents_also_support = supporting_ids & source.derived_from
-            is_aggregator = "__aggregator__" in source.derived_from
-            if not parents_also_support and not is_aggregator:
-                independent += 1
-            elif is_aggregator and not parents_also_support:
-                # Aggregator with no known parent — count as 0.5 (partial independence)
-                independent += 0  # conservative: don't count aggregators
+            if parents_also_support:
+                continue
+            if self.aggregator_rule and "__aggregator__" in source.derived_from:
+                continue
+            independent += 1
         return independent
 
     def _compute_confidence(self, claim_id: str) -> float:
@@ -419,7 +524,46 @@ class EvidenceStateGraph:
     # ── Conflict detection ─────────────────────────────────────────────────────
 
     def _detect_contradictions(self) -> None:
+        if self.contradiction_mode == "group":
+            self._detect_contradictions_group()
+        else:
+            self._detect_contradictions_pairwise()
+
+    def _detect_contradictions_pairwise(self) -> None:
         """
+        Paper §4.1 pairwise detector. Within a group of equal (lower-cased
+        entity, claim_type), two claims a and b contradict each other iff both
+        are date_birth claims, both state at least one four-digit year, and
+        their year sets are disjoint. Every incompatible pair adds Sup(b) to
+        Con(a) and Sup(a) to Con(b). Other types are multi-valued (several
+        posts, addresses, e-mail addresses) and are never marked.
+        """
+        groups: dict[tuple[str, str], list[str]] = defaultdict(list)
+        for cid, claim in self.claims.items():
+            if claim.claim_type == "date_birth":
+                groups[(claim.entity.lower(), claim.claim_type)].append(cid)
+
+        for (_entity, ctype), claim_ids in groups.items():
+            years = {
+                cid: set(re.findall(r"\b(?:19|20)\d{2}\b", self.claims[cid].claim_text))
+                for cid in claim_ids
+            }
+            for i, a in enumerate(claim_ids):
+                for b in claim_ids[i + 1:]:
+                    ya, yb = years[a], years[b]
+                    if not ya or not yb or (ya & yb):
+                        continue
+                    note = f"Incompatible years of birth: {', '.join(sorted(ya))} vs {', '.join(sorted(yb))}"
+                    for x, y in ((a, b), (b, a)):
+                        claim_x = self.claims[x]
+                        claim_x.conflict_note = note
+                        for sid in self.claims[y].supporting_sources:
+                            if sid not in claim_x.contradicting_sources:
+                                claim_x.contradicting_sources.append(sid)
+
+    def _detect_contradictions_group(self) -> None:
+        """
+        Group-level detector used in the reported batch runs (paper Table 7).
         Auto-detect contradictions between claims of the same type for the same entity.
         Example: two sources give different birth years for the same person.
         """
@@ -502,7 +646,7 @@ class EvidenceStateGraph:
     def _resolve_all_claims(self) -> None:
         # Phase 3: semantic deduplication before resolution
         if getattr(self, "_skip_normalisation", False):
-            self._normalisation_stats = {"merged_total": 0, "groups_processed": 0, "groups_with_merges": 0}
+            self._normalisation_stats = {"merged_total": 0, "groups_processed": 0, "groups_with_merges": 0, "guard_blocked": 0}
             self._raw_claims_snapshot = None
         else:
             # Snapshot raw claims BEFORE normalisation (for ablation studies)
@@ -514,15 +658,16 @@ class EvidenceStateGraph:
                     "claim_text": c.claim_text,
                     "supporting_sources": list(c.supporting_sources),
                     "contradicting_sources": list(c.contradicting_sources),
+                    "source_span": [list(t) for t in c.source_span],
                 }
                 for c in self.claims.values()
             ]
             try:
                 from osint_api.services.claim_normaliser import get_normaliser
-                stats = get_normaliser().normalise(self)
+                stats = get_normaliser(compat_guard=self.compat_guard).normalise(self)
                 self._normalisation_stats = stats
             except Exception:
-                self._normalisation_stats = {"merged_total": 0, "groups_processed": 0, "groups_with_merges": 0}
+                self._normalisation_stats = {"merged_total": 0, "groups_processed": 0, "groups_with_merges": 0, "guard_blocked": 0}
 
         self._detect_contradictions()
         for claim_id in list(self.claims):
@@ -734,6 +879,9 @@ class EvidenceStateGraph:
             "objective":         self.objective,
             "created_at":        self.created_at,
             "independence_rule": self.independence_rule,
+            "contradiction_mode": self.contradiction_mode,
+            "compat_guard":      self.compat_guard,
+            "aggregator_rule":   self.aggregator_rule,
             "summary":      self.evidence_gaps(),
             "claims": [
                 {
@@ -759,6 +907,10 @@ class EvidenceStateGraph:
                         for sid in c.contradicting_sources if sid in self.sources
                     ],
                     "conflict_note": c.conflict_note,
+                    "source_span": [
+                        {"source_id": sid, "start": start, "end": end}
+                        for sid, start, end in c.source_span
+                    ],
                 }
                 for c in self.claims.values()
             ],
@@ -777,6 +929,8 @@ class EvidenceStateGraph:
                     "source_id":    s.source_id,
                     "tool_name":    s.tool_name,
                     "url":          s.url,
+                    "upstream_url": s.upstream_url,
+                    "target":       s.target,
                     "retrieved_at": s.retrieved_at,
                     "raw_confidence": s.raw_confidence,
                     "is_primary":   s.is_primary,
