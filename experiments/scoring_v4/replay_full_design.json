@@ -1,0 +1,2760 @@
+{
+  "summary": {
+    "n_cases": 30,
+    "configs": {
+      "spec_source_off": {
+        "mean_Q": 0.5054,
+        "mean_nS": 1.4,
+        "total_nS": 42,
+        "mean_nC": 0.433,
+        "mean_claims": 85.1,
+        "total_merged": 0,
+        "total_guard_blocked": 0,
+        "cases_with_groups": 0
+      },
+      "spec_source_on": {
+        "mean_Q": 0.519,
+        "mean_nS": 3.167,
+        "total_nS": 95,
+        "mean_nC": 0.4,
+        "mean_claims": 80.3,
+        "total_merged": 146,
+        "total_guard_blocked": 301,
+        "cases_with_groups": 30
+      },
+      "spec_family_off": {
+        "mean_Q": 0.497,
+        "mean_nS": 0.033,
+        "total_nS": 1,
+        "mean_nC": 0.433,
+        "mean_claims": 85.1,
+        "total_merged": 0,
+        "total_guard_blocked": 0,
+        "cases_with_groups": 0
+      },
+      "spec_family_on": {
+        "mean_Q": 0.5001,
+        "mean_nS": 0.5,
+        "total_nS": 15,
+        "mean_nC": 0.4,
+        "mean_claims": 80.3,
+        "total_merged": 146,
+        "total_guard_blocked": 301,
+        "cases_with_groups": 30
+      },
+      "legacy_source_off": {
+        "mean_Q": 0.4974,
+        "mean_nS": 1.4,
+        "total_nS": 42,
+        "mean_nC": 1.567,
+        "mean_claims": 85.1,
+        "total_merged": 0,
+        "total_guard_blocked": 0,
+        "cases_with_groups": 0
+      },
+      "legacy_source_on": {
+        "mean_Q": 0.5228,
+        "mean_nS": 4.433,
+        "total_nS": 133,
+        "mean_nC": 1.2,
+        "mean_claims": 74.6,
+        "total_merged": 316,
+        "total_guard_blocked": 0,
+        "cases_with_groups": 30
+      },
+      "legacy_family_off": {
+        "mean_Q": 0.489,
+        "mean_nS": 0.033,
+        "total_nS": 1,
+        "mean_nC": 1.567,
+        "mean_claims": 85.1,
+        "total_merged": 0,
+        "total_guard_blocked": 0,
+        "cases_with_groups": 0
+      },
+      "legacy_family_on": {
+        "mean_Q": 0.4953,
+        "mean_nS": 0.767,
+        "total_nS": 23,
+        "mean_nC": 1.2,
+        "mean_claims": 74.6,
+        "total_merged": 316,
+        "total_guard_blocked": 0,
+        "cases_with_groups": 30
+      }
+    },
+    "tests": {
+      "spec: normalisation effect, source counting": {
+        "mean_diff": 0.0136,
+        "ci": [
+          0.0089,
+          0.019
+        ],
+        "n_nonzero": 23,
+        "d_z": 0.95,
+        "W": 0.0,
+        "p": 2.6756492477218083e-05,
+        "p_bonferroni": 0.00032107790972661697
+      },
+      "spec: normalisation effect, family counting": {
+        "mean_diff": 0.0031,
+        "ci": [
+          0.0016,
+          0.0049
+        ],
+        "n_nonzero": 15,
+        "d_z": 0.651,
+        "W": 3.0,
+        "p": 0.0010992465913999125,
+        "p_bonferroni": 0.01319095909679895
+      },
+      "spec: counting effect, normalisation off": {
+        "mean_diff": -0.0084,
+        "ci": [
+          -0.0125,
+          -0.005
+        ],
+        "n_nonzero": 21,
+        "d_z": -0.776,
+        "W": 0.0,
+        "p": 5.6715146048673e-05,
+        "p_bonferroni": 0.000680581752584076
+      },
+      "spec: counting effect, normalisation on": {
+        "mean_diff": -0.0189,
+        "ci": [
+          -0.0256,
+          -0.0128
+        ],
+        "n_nonzero": 24,
+        "d_z": -1.042,
+        "W": 0.0,
+        "p": 1.8197386214786344e-05,
+        "p_bonferroni": 0.00021836863457743612
+      },
+      "spec: counting x normalisation interaction": {
+        "mean_diff": -0.0106,
+        "ci": [
+          -0.0156,
+          -0.0063
+        ],
+        "n_nonzero": 21,
+        "d_z": -0.816,
+        "W": 4.5,
+        "p": 0.00011224349309810217,
+        "p_bonferroni": 0.0013469219171772262
+      },
+      "legacy: normalisation effect, source counting": {
+        "mean_diff": 0.0254,
+        "ci": [
+          0.0173,
+          0.0339
+        ],
+        "n_nonzero": 26,
+        "d_z": 1.071,
+        "W": 0.0,
+        "p": 8.270321439039444e-06,
+        "p_bonferroni": 9.924385726847333e-05
+      },
+      "legacy: normalisation effect, family counting": {
+        "mean_diff": 0.0064,
+        "ci": [
+          0.0029,
+          0.0102
+        ],
+        "n_nonzero": 17,
+        "d_z": 0.604,
+        "W": 12.0,
+        "p": 0.002253671796567757,
+        "p_bonferroni": 0.027044061558813087
+      },
+      "legacy: counting effect, normalisation off": {
+        "mean_diff": -0.0084,
+        "ci": [
+          -0.0125,
+          -0.005
+        ],
+        "n_nonzero": 21,
+        "d_z": -0.78,
+        "W": 0.0,
+        "p": 5.7604946928675804e-05,
+        "p_bonferroni": 0.0006912593631441097
+      },
+      "legacy: counting effect, normalisation on": {
+        "mean_diff": -0.0274,
+        "ci": [
+          -0.0361,
+          -0.0195
+        ],
+        "n_nonzero": 25,
+        "d_z": -1.154,
+        "W": 0.0,
+        "p": 1.2223622842585624e-05,
+        "p_bonferroni": 0.0001466834741110275
+      },
+      "legacy: counting x normalisation interaction": {
+        "mean_diff": -0.019,
+        "ci": [
+          -0.0251,
+          -0.0133
+        ],
+        "n_nonzero": 24,
+        "d_z": -1.126,
+        "W": 0.0,
+        "p": 1.8179489321282247e-05,
+        "p_bonferroni": 0.00021815387185538697
+      },
+      "design effect: spec vs legacy (source, off)": {
+        "mean_diff": 0.008,
+        "ci": [
+          0.0022,
+          0.0149
+        ],
+        "n_nonzero": 6,
+        "d_z": 0.439,
+        "W": 0.0,
+        "p": 0.027707849358079864,
+        "p_bonferroni": 0.33249419229695837
+      },
+      "design effect: spec vs legacy (family, on)": {
+        "mean_diff": 0.0047,
+        "ci": [
+          -0.0007,
+          0.0115
+        ],
+        "n_nonzero": 16,
+        "d_z": 0.271,
+        "W": 58.0,
+        "p": 0.6047930082479747,
+        "p_bonferroni": 1.0
+      }
+    },
+    "n_tests_bonferroni": 12,
+    "promotion_by_norm_family_spec": {
+      "total_nS_off": 1,
+      "total_nS_on": 15
+    }
+  },
+  "rows": [
+    {
+      "case_id": "C01",
+      "target_type": "cve",
+      "spec_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 39,
+        "nC": 0,
+        "n": 39,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 38,
+        "nC": 0,
+        "n": 38,
+        "merged": 1,
+        "groups": 7,
+        "guard_blocked": 1
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 39,
+        "nC": 0,
+        "n": 39,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 38,
+        "nC": 0,
+        "n": 38,
+        "merged": 1,
+        "groups": 7,
+        "guard_blocked": 1
+      },
+      "legacy_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 39,
+        "nC": 0,
+        "n": 39,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 37,
+        "nC": 0,
+        "n": 37,
+        "merged": 2,
+        "groups": 7,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 39,
+        "nC": 0,
+        "n": 39,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 37,
+        "nC": 0,
+        "n": 37,
+        "merged": 2,
+        "groups": 7,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "C02",
+      "target_type": "cve",
+      "spec_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 10,
+        "nC": 0,
+        "n": 10,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 10,
+        "nC": 0,
+        "n": 10,
+        "merged": 0,
+        "groups": 2,
+        "guard_blocked": 1
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 10,
+        "nC": 0,
+        "n": 10,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 10,
+        "nC": 0,
+        "n": 10,
+        "merged": 0,
+        "groups": 2,
+        "guard_blocked": 1
+      },
+      "legacy_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 10,
+        "nC": 0,
+        "n": 10,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 9,
+        "nC": 0,
+        "n": 9,
+        "merged": 1,
+        "groups": 2,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 10,
+        "nC": 0,
+        "n": 10,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 9,
+        "nC": 0,
+        "n": 9,
+        "merged": 1,
+        "groups": 2,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "D01",
+      "target_type": "domain",
+      "spec_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 99,
+        "nC": 0,
+        "n": 99,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 94,
+        "nC": 0,
+        "n": 94,
+        "merged": 5,
+        "groups": 17,
+        "guard_blocked": 1
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 99,
+        "nC": 0,
+        "n": 99,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 94,
+        "nC": 0,
+        "n": 94,
+        "merged": 5,
+        "groups": 17,
+        "guard_blocked": 1
+      },
+      "legacy_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 99,
+        "nC": 0,
+        "n": 99,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 6,
+        "groups": 17,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 99,
+        "nC": 0,
+        "n": 99,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 6,
+        "groups": 17,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "D02",
+      "target_type": "domain",
+      "spec_source_off": {
+        "Q": 0.52,
+        "nS": 4,
+        "nU": 94,
+        "nC": 0,
+        "n": 98,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.521,
+        "nS": 4,
+        "nU": 91,
+        "nC": 0,
+        "n": 95,
+        "merged": 3,
+        "groups": 16,
+        "guard_blocked": 8
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 98,
+        "nC": 0,
+        "n": 98,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 95,
+        "nC": 0,
+        "n": 95,
+        "merged": 3,
+        "groups": 16,
+        "guard_blocked": 8
+      },
+      "legacy_source_off": {
+        "Q": 0.52,
+        "nS": 4,
+        "nU": 94,
+        "nC": 0,
+        "n": 98,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.528,
+        "nS": 5,
+        "nU": 83,
+        "nC": 0,
+        "n": 88,
+        "merged": 10,
+        "groups": 16,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 98,
+        "nC": 0,
+        "n": 98,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 88,
+        "nC": 0,
+        "n": 88,
+        "merged": 10,
+        "groups": 16,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "D03",
+      "target_type": "domain",
+      "spec_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 14,
+        "guard_blocked": 1
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 14,
+        "guard_blocked": 1
+      },
+      "legacy_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 92,
+        "nC": 0,
+        "n": 92,
+        "merged": 1,
+        "groups": 14,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 92,
+        "nC": 0,
+        "n": 92,
+        "merged": 1,
+        "groups": 14,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "I01",
+      "target_type": "ip",
+      "spec_source_off": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 77,
+        "nC": 0,
+        "n": 78,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.549,
+        "nS": 7,
+        "nU": 64,
+        "nC": 0,
+        "n": 71,
+        "merged": 7,
+        "groups": 8,
+        "guard_blocked": 9
+      },
+      "spec_family_off": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 77,
+        "nC": 0,
+        "n": 78,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.521,
+        "nS": 3,
+        "nU": 68,
+        "nC": 0,
+        "n": 71,
+        "merged": 7,
+        "groups": 8,
+        "guard_blocked": 9
+      },
+      "legacy_source_off": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 77,
+        "nC": 0,
+        "n": 78,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.562,
+        "nS": 8,
+        "nU": 56,
+        "nC": 0,
+        "n": 64,
+        "merged": 14,
+        "groups": 8,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 77,
+        "nC": 0,
+        "n": 78,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.531,
+        "nS": 4,
+        "nU": 60,
+        "nC": 0,
+        "n": 64,
+        "merged": 14,
+        "groups": 8,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "I02",
+      "target_type": "ip",
+      "spec_source_off": {
+        "Q": 0.553,
+        "nS": 6,
+        "nU": 51,
+        "nC": 0,
+        "n": 57,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.594,
+        "nS": 10,
+        "nU": 43,
+        "nC": 0,
+        "n": 53,
+        "merged": 4,
+        "groups": 6,
+        "guard_blocked": 7
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 57,
+        "nC": 0,
+        "n": 57,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.519,
+        "nS": 2,
+        "nU": 51,
+        "nC": 0,
+        "n": 53,
+        "merged": 4,
+        "groups": 6,
+        "guard_blocked": 7
+      },
+      "legacy_source_off": {
+        "Q": 0.553,
+        "nS": 6,
+        "nU": 51,
+        "nC": 0,
+        "n": 57,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.641,
+        "nS": 13,
+        "nU": 33,
+        "nC": 0,
+        "n": 46,
+        "merged": 11,
+        "groups": 6,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 57,
+        "nC": 0,
+        "n": 57,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.533,
+        "nS": 3,
+        "nU": 43,
+        "nC": 0,
+        "n": 46,
+        "merged": 11,
+        "groups": 6,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "O01",
+      "target_type": "org",
+      "spec_source_off": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 85,
+        "nC": 0,
+        "n": 86,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 85,
+        "nC": 0,
+        "n": 86,
+        "merged": 0,
+        "groups": 14,
+        "guard_blocked": 3
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 86,
+        "nC": 0,
+        "n": 86,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 86,
+        "nC": 0,
+        "n": 86,
+        "merged": 0,
+        "groups": 14,
+        "guard_blocked": 3
+      },
+      "legacy_source_off": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 85,
+        "nC": 0,
+        "n": 86,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.512,
+        "nS": 2,
+        "nU": 81,
+        "nC": 0,
+        "n": 83,
+        "merged": 3,
+        "groups": 14,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 86,
+        "nC": 0,
+        "n": 86,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 82,
+        "nC": 0,
+        "n": 83,
+        "merged": 3,
+        "groups": 14,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "O02",
+      "target_type": "org",
+      "spec_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.511,
+        "nS": 2,
+        "nU": 87,
+        "nC": 0,
+        "n": 89,
+        "merged": 4,
+        "groups": 17,
+        "guard_blocked": 2
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 88,
+        "nC": 0,
+        "n": 89,
+        "merged": 4,
+        "groups": 17,
+        "guard_blocked": 2
+      },
+      "legacy_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.511,
+        "nS": 2,
+        "nU": 85,
+        "nC": 0,
+        "n": 87,
+        "merged": 6,
+        "groups": 17,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 87,
+        "nC": 0,
+        "n": 87,
+        "merged": 6,
+        "groups": 17,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "O03",
+      "target_type": "org",
+      "spec_source_off": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 96,
+        "nC": 0,
+        "n": 97,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 95,
+        "nC": 0,
+        "n": 96,
+        "merged": 1,
+        "groups": 14,
+        "guard_blocked": 5
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 97,
+        "nC": 0,
+        "n": 97,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 96,
+        "nC": 0,
+        "n": 96,
+        "merged": 1,
+        "groups": 14,
+        "guard_blocked": 5
+      },
+      "legacy_source_off": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 96,
+        "nC": 0,
+        "n": 97,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.511,
+        "nS": 2,
+        "nU": 90,
+        "nC": 0,
+        "n": 92,
+        "merged": 5,
+        "groups": 14,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 97,
+        "nC": 0,
+        "n": 97,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 92,
+        "nC": 0,
+        "n": 92,
+        "merged": 5,
+        "groups": 14,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "O04",
+      "target_type": "org",
+      "spec_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 107,
+        "nC": 0,
+        "n": 107,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 105,
+        "nC": 0,
+        "n": 106,
+        "merged": 1,
+        "groups": 13,
+        "guard_blocked": 0
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 107,
+        "nC": 0,
+        "n": 107,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 105,
+        "nC": 0,
+        "n": 106,
+        "merged": 1,
+        "groups": 13,
+        "guard_blocked": 0
+      },
+      "legacy_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 107,
+        "nC": 0,
+        "n": 107,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 105,
+        "nC": 0,
+        "n": 106,
+        "merged": 1,
+        "groups": 13,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 107,
+        "nC": 0,
+        "n": 107,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 105,
+        "nC": 0,
+        "n": 106,
+        "merged": 1,
+        "groups": 13,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "O05",
+      "target_type": "org",
+      "spec_source_off": {
+        "Q": 0.51,
+        "nS": 3,
+        "nU": 140,
+        "nC": 0,
+        "n": 143,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.515,
+        "nS": 4,
+        "nU": 132,
+        "nC": 0,
+        "n": 136,
+        "merged": 7,
+        "groups": 24,
+        "guard_blocked": 5
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 143,
+        "nC": 0,
+        "n": 143,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 136,
+        "nC": 0,
+        "n": 136,
+        "merged": 7,
+        "groups": 24,
+        "guard_blocked": 5
+      },
+      "legacy_source_off": {
+        "Q": 0.51,
+        "nS": 3,
+        "nU": 140,
+        "nC": 0,
+        "n": 143,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.515,
+        "nS": 4,
+        "nU": 127,
+        "nC": 0,
+        "n": 131,
+        "merged": 12,
+        "groups": 24,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 143,
+        "nC": 0,
+        "n": 143,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 131,
+        "nC": 0,
+        "n": 131,
+        "merged": 12,
+        "groups": 24,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P01",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.509,
+        "nS": 2,
+        "nU": 109,
+        "nC": 0,
+        "n": 111,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.525,
+        "nS": 5,
+        "nU": 94,
+        "nC": 0,
+        "n": 99,
+        "merged": 12,
+        "groups": 17,
+        "guard_blocked": 12
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 111,
+        "nC": 0,
+        "n": 111,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 98,
+        "nC": 0,
+        "n": 99,
+        "merged": 12,
+        "groups": 17,
+        "guard_blocked": 12
+      },
+      "legacy_source_off": {
+        "Q": 0.509,
+        "nS": 2,
+        "nU": 109,
+        "nC": 0,
+        "n": 111,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.532,
+        "nS": 6,
+        "nU": 87,
+        "nC": 0,
+        "n": 93,
+        "merged": 18,
+        "groups": 17,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 111,
+        "nC": 0,
+        "n": 111,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 92,
+        "nC": 0,
+        "n": 93,
+        "merged": 18,
+        "groups": 17,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P02",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.474,
+        "nS": 2,
+        "nU": 90,
+        "nC": 5,
+        "n": 97,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.502,
+        "nS": 6,
+        "nU": 78,
+        "nC": 4,
+        "n": 88,
+        "merged": 9,
+        "groups": 12,
+        "guard_blocked": 37
+      },
+      "spec_family_off": {
+        "Q": 0.464,
+        "nS": 0,
+        "nU": 92,
+        "nC": 5,
+        "n": 97,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.468,
+        "nS": 0,
+        "nU": 84,
+        "nC": 4,
+        "n": 88,
+        "merged": 9,
+        "groups": 12,
+        "guard_blocked": 37
+      },
+      "legacy_source_off": {
+        "Q": 0.474,
+        "nS": 2,
+        "nU": 90,
+        "nC": 5,
+        "n": 97,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.51,
+        "nS": 7,
+        "nU": 60,
+        "nC": 4,
+        "n": 71,
+        "merged": 26,
+        "groups": 12,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.464,
+        "nS": 0,
+        "nU": 92,
+        "nC": 5,
+        "n": 97,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.475,
+        "nS": 2,
+        "nU": 65,
+        "nC": 4,
+        "n": 71,
+        "merged": 26,
+        "groups": 12,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P03",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.514,
+        "nS": 3,
+        "nU": 101,
+        "nC": 0,
+        "n": 104,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.531,
+        "nS": 6,
+        "nU": 91,
+        "nC": 0,
+        "n": 97,
+        "merged": 7,
+        "groups": 13,
+        "guard_blocked": 15
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 104,
+        "nC": 0,
+        "n": 104,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 96,
+        "nC": 0,
+        "n": 97,
+        "merged": 7,
+        "groups": 13,
+        "guard_blocked": 15
+      },
+      "legacy_source_off": {
+        "Q": 0.514,
+        "nS": 3,
+        "nU": 101,
+        "nC": 0,
+        "n": 104,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.551,
+        "nS": 9,
+        "nU": 79,
+        "nC": 0,
+        "n": 88,
+        "merged": 16,
+        "groups": 13,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 104,
+        "nC": 0,
+        "n": 104,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.511,
+        "nS": 2,
+        "nU": 86,
+        "nC": 0,
+        "n": 88,
+        "merged": 16,
+        "groups": 13,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P04",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 90,
+        "nC": 0,
+        "n": 91,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.524,
+        "nS": 4,
+        "nU": 79,
+        "nC": 0,
+        "n": 83,
+        "merged": 8,
+        "groups": 10,
+        "guard_blocked": 17
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 91,
+        "nC": 0,
+        "n": 91,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 83,
+        "nC": 0,
+        "n": 83,
+        "merged": 8,
+        "groups": 10,
+        "guard_blocked": 17
+      },
+      "legacy_source_off": {
+        "Q": 0.49,
+        "nS": 1,
+        "nU": 88,
+        "nC": 2,
+        "n": 91,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.555,
+        "nS": 8,
+        "nU": 65,
+        "nC": 0,
+        "n": 73,
+        "merged": 18,
+        "groups": 10,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.485,
+        "nS": 0,
+        "nU": 89,
+        "nC": 2,
+        "n": 91,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.507,
+        "nS": 1,
+        "nU": 72,
+        "nC": 0,
+        "n": 73,
+        "merged": 18,
+        "groups": 10,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P05",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.477,
+        "nS": 1,
+        "nU": 95,
+        "nC": 4,
+        "n": 100,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.481,
+        "nS": 2,
+        "nU": 90,
+        "nC": 4,
+        "n": 96,
+        "merged": 4,
+        "groups": 12,
+        "guard_blocked": 14
+      },
+      "spec_family_off": {
+        "Q": 0.472,
+        "nS": 0,
+        "nU": 96,
+        "nC": 4,
+        "n": 100,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.471,
+        "nS": 0,
+        "nU": 92,
+        "nC": 4,
+        "n": 96,
+        "merged": 4,
+        "groups": 12,
+        "guard_blocked": 14
+      },
+      "legacy_source_off": {
+        "Q": 0.477,
+        "nS": 1,
+        "nU": 95,
+        "nC": 4,
+        "n": 100,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.485,
+        "nS": 3,
+        "nU": 81,
+        "nC": 4,
+        "n": 88,
+        "merged": 12,
+        "groups": 12,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.472,
+        "nS": 0,
+        "nU": 96,
+        "nC": 4,
+        "n": 100,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.468,
+        "nS": 0,
+        "nU": 84,
+        "nC": 4,
+        "n": 88,
+        "merged": 12,
+        "groups": 12,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P06",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 90,
+        "nC": 0,
+        "n": 91,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.524,
+        "nS": 4,
+        "nU": 81,
+        "nC": 0,
+        "n": 85,
+        "merged": 6,
+        "groups": 14,
+        "guard_blocked": 12
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 91,
+        "nC": 0,
+        "n": 91,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 84,
+        "nC": 0,
+        "n": 85,
+        "merged": 6,
+        "groups": 14,
+        "guard_blocked": 12
+      },
+      "legacy_source_off": {
+        "Q": 0.444,
+        "nS": 1,
+        "nU": 82,
+        "nC": 8,
+        "n": 91,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.478,
+        "nS": 5,
+        "nU": 68,
+        "nC": 6,
+        "n": 79,
+        "merged": 12,
+        "groups": 14,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.438,
+        "nS": 0,
+        "nU": 83,
+        "nC": 8,
+        "n": 91,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.453,
+        "nS": 1,
+        "nU": 72,
+        "nC": 6,
+        "n": 79,
+        "merged": 12,
+        "groups": 14,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P07",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 95,
+        "nC": 0,
+        "n": 96,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.517,
+        "nS": 3,
+        "nU": 84,
+        "nC": 0,
+        "n": 87,
+        "merged": 9,
+        "groups": 12,
+        "guard_blocked": 16
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 96,
+        "nC": 0,
+        "n": 96,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 87,
+        "nC": 0,
+        "n": 87,
+        "merged": 9,
+        "groups": 12,
+        "guard_blocked": 16
+      },
+      "legacy_source_off": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 95,
+        "nC": 0,
+        "n": 96,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.525,
+        "nS": 4,
+        "nU": 77,
+        "nC": 0,
+        "n": 81,
+        "merged": 15,
+        "groups": 12,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 96,
+        "nC": 0,
+        "n": 96,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 81,
+        "nC": 0,
+        "n": 81,
+        "merged": 15,
+        "groups": 12,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P08",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.51,
+        "nS": 2,
+        "nU": 100,
+        "nC": 0,
+        "n": 102,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.527,
+        "nS": 5,
+        "nU": 88,
+        "nC": 0,
+        "n": 93,
+        "merged": 9,
+        "groups": 13,
+        "guard_blocked": 16
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 102,
+        "nC": 0,
+        "n": 102,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 92,
+        "nC": 0,
+        "n": 93,
+        "merged": 9,
+        "groups": 13,
+        "guard_blocked": 16
+      },
+      "legacy_source_off": {
+        "Q": 0.462,
+        "nS": 2,
+        "nU": 93,
+        "nC": 7,
+        "n": 102,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.486,
+        "nS": 6,
+        "nU": 73,
+        "nC": 6,
+        "n": 85,
+        "merged": 17,
+        "groups": 13,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.452,
+        "nS": 0,
+        "nU": 95,
+        "nC": 7,
+        "n": 102,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.451,
+        "nS": 0,
+        "nU": 79,
+        "nC": 6,
+        "n": 85,
+        "merged": 17,
+        "groups": 13,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P09",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.514,
+        "nS": 3,
+        "nU": 106,
+        "nC": 0,
+        "n": 109,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.534,
+        "nS": 7,
+        "nU": 95,
+        "nC": 0,
+        "n": 102,
+        "merged": 7,
+        "groups": 20,
+        "guard_blocked": 19
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 109,
+        "nC": 0,
+        "n": 109,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 102,
+        "nC": 0,
+        "n": 102,
+        "merged": 7,
+        "groups": 20,
+        "guard_blocked": 19
+      },
+      "legacy_source_off": {
+        "Q": 0.456,
+        "nS": 3,
+        "nU": 97,
+        "nC": 9,
+        "n": 109,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.519,
+        "nS": 9,
+        "nU": 78,
+        "nC": 4,
+        "n": 91,
+        "merged": 18,
+        "groups": 20,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.442,
+        "nS": 0,
+        "nU": 100,
+        "nC": 9,
+        "n": 109,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.475,
+        "nS": 1,
+        "nU": 86,
+        "nC": 4,
+        "n": 91,
+        "merged": 18,
+        "groups": 20,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P10",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.504,
+        "nS": 1,
+        "nU": 117,
+        "nC": 0,
+        "n": 118,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.509,
+        "nS": 2,
+        "nU": 107,
+        "nC": 0,
+        "n": 109,
+        "merged": 9,
+        "groups": 14,
+        "guard_blocked": 14
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 118,
+        "nC": 0,
+        "n": 118,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 108,
+        "nC": 0,
+        "n": 109,
+        "merged": 9,
+        "groups": 14,
+        "guard_blocked": 14
+      },
+      "legacy_source_off": {
+        "Q": 0.486,
+        "nS": 1,
+        "nU": 114,
+        "nC": 3,
+        "n": 118,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.504,
+        "nS": 5,
+        "nU": 93,
+        "nC": 3,
+        "n": 101,
+        "merged": 17,
+        "groups": 14,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.482,
+        "nS": 0,
+        "nU": 115,
+        "nC": 3,
+        "n": 118,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.489,
+        "nS": 2,
+        "nU": 96,
+        "nC": 3,
+        "n": 101,
+        "merged": 17,
+        "groups": 14,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P11",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 92,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 91,
+        "nC": 0,
+        "n": 92,
+        "merged": 1,
+        "groups": 13,
+        "guard_blocked": 11
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 91,
+        "nC": 0,
+        "n": 92,
+        "merged": 1,
+        "groups": 13,
+        "guard_blocked": 11
+      },
+      "legacy_source_off": {
+        "Q": 0.505,
+        "nS": 1,
+        "nU": 92,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.517,
+        "nS": 3,
+        "nU": 84,
+        "nC": 0,
+        "n": 87,
+        "merged": 6,
+        "groups": 13,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 93,
+        "nC": 0,
+        "n": 93,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 86,
+        "nC": 0,
+        "n": 87,
+        "merged": 6,
+        "groups": 13,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P12",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.468,
+        "nS": 0,
+        "nU": 84,
+        "nC": 4,
+        "n": 88,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.473,
+        "nS": 1,
+        "nU": 81,
+        "nC": 4,
+        "n": 86,
+        "merged": 2,
+        "groups": 15,
+        "guard_blocked": 15
+      },
+      "spec_family_off": {
+        "Q": 0.468,
+        "nS": 0,
+        "nU": 84,
+        "nC": 4,
+        "n": 88,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.467,
+        "nS": 0,
+        "nU": 82,
+        "nC": 4,
+        "n": 86,
+        "merged": 2,
+        "groups": 15,
+        "guard_blocked": 15
+      },
+      "legacy_source_off": {
+        "Q": 0.428,
+        "nS": 0,
+        "nU": 79,
+        "nC": 9,
+        "n": 88,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.432,
+        "nS": 2,
+        "nU": 67,
+        "nC": 9,
+        "n": 78,
+        "merged": 10,
+        "groups": 15,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.428,
+        "nS": 0,
+        "nU": 79,
+        "nC": 9,
+        "n": 88,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.419,
+        "nS": 0,
+        "nU": 69,
+        "nC": 9,
+        "n": 78,
+        "merged": 10,
+        "groups": 15,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P13",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.522,
+        "nS": 3,
+        "nU": 65,
+        "nC": 0,
+        "n": 68,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.533,
+        "nS": 4,
+        "nU": 57,
+        "nC": 0,
+        "n": 61,
+        "merged": 7,
+        "groups": 10,
+        "guard_blocked": 19
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 68,
+        "nC": 0,
+        "n": 68,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.508,
+        "nS": 1,
+        "nU": 60,
+        "nC": 0,
+        "n": 61,
+        "merged": 7,
+        "groups": 10,
+        "guard_blocked": 19
+      },
+      "legacy_source_off": {
+        "Q": 0.522,
+        "nS": 3,
+        "nU": 65,
+        "nC": 0,
+        "n": 68,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.567,
+        "nS": 7,
+        "nU": 45,
+        "nC": 0,
+        "n": 52,
+        "merged": 16,
+        "groups": 10,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 68,
+        "nC": 0,
+        "n": 68,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.519,
+        "nS": 2,
+        "nU": 50,
+        "nC": 0,
+        "n": 52,
+        "merged": 16,
+        "groups": 10,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P14",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.512,
+        "nS": 2,
+        "nU": 84,
+        "nC": 0,
+        "n": 86,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.518,
+        "nS": 3,
+        "nU": 79,
+        "nC": 0,
+        "n": 82,
+        "merged": 4,
+        "groups": 10,
+        "guard_blocked": 23
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 86,
+        "nC": 0,
+        "n": 86,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 81,
+        "nC": 0,
+        "n": 82,
+        "merged": 4,
+        "groups": 10,
+        "guard_blocked": 23
+      },
+      "legacy_source_off": {
+        "Q": 0.512,
+        "nS": 2,
+        "nU": 84,
+        "nC": 0,
+        "n": 86,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.542,
+        "nS": 6,
+        "nU": 65,
+        "nC": 0,
+        "n": 71,
+        "merged": 15,
+        "groups": 10,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 86,
+        "nC": 0,
+        "n": 86,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.507,
+        "nS": 1,
+        "nU": 70,
+        "nC": 0,
+        "n": 71,
+        "merged": 15,
+        "groups": 10,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "P15",
+      "target_type": "person",
+      "spec_source_off": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 87,
+        "nC": 0,
+        "n": 88,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.532,
+        "nS": 5,
+        "nU": 74,
+        "nC": 0,
+        "n": 79,
+        "merged": 9,
+        "groups": 11,
+        "guard_blocked": 17
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 88,
+        "nC": 0,
+        "n": 88,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 79,
+        "nC": 0,
+        "n": 79,
+        "merged": 9,
+        "groups": 11,
+        "guard_blocked": 17
+      },
+      "legacy_source_off": {
+        "Q": 0.506,
+        "nS": 1,
+        "nU": 87,
+        "nC": 0,
+        "n": 88,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.563,
+        "nS": 9,
+        "nU": 62,
+        "nC": 0,
+        "n": 71,
+        "merged": 17,
+        "groups": 11,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 88,
+        "nC": 0,
+        "n": 88,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 71,
+        "nC": 0,
+        "n": 71,
+        "merged": 17,
+        "groups": 11,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "Q01",
+      "target_type": "query",
+      "spec_source_off": {
+        "Q": 0.524,
+        "nS": 1,
+        "nU": 20,
+        "nC": 0,
+        "n": 21,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.55,
+        "nS": 2,
+        "nU": 18,
+        "nC": 0,
+        "n": 20,
+        "merged": 1,
+        "groups": 3,
+        "guard_blocked": 1
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 21,
+        "nC": 0,
+        "n": 21,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 20,
+        "nC": 0,
+        "n": 20,
+        "merged": 1,
+        "groups": 3,
+        "guard_blocked": 1
+      },
+      "legacy_source_off": {
+        "Q": 0.524,
+        "nS": 1,
+        "nU": 20,
+        "nC": 0,
+        "n": 21,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.553,
+        "nS": 2,
+        "nU": 17,
+        "nC": 0,
+        "n": 19,
+        "merged": 2,
+        "groups": 3,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 21,
+        "nC": 0,
+        "n": 21,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 19,
+        "nC": 0,
+        "n": 19,
+        "merged": 2,
+        "groups": 3,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "Q02",
+      "target_type": "query",
+      "spec_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 22,
+        "nC": 0,
+        "n": 22,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.556,
+        "nS": 2,
+        "nU": 16,
+        "nC": 0,
+        "n": 18,
+        "merged": 4,
+        "groups": 2,
+        "guard_blocked": 0
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 22,
+        "nC": 0,
+        "n": 22,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 18,
+        "nC": 0,
+        "n": 18,
+        "merged": 4,
+        "groups": 2,
+        "guard_blocked": 0
+      },
+      "legacy_source_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 22,
+        "nC": 0,
+        "n": 22,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.556,
+        "nS": 2,
+        "nU": 16,
+        "nC": 0,
+        "n": 18,
+        "merged": 4,
+        "groups": 2,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 22,
+        "nC": 0,
+        "n": 22,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 18,
+        "nC": 0,
+        "n": 18,
+        "merged": 4,
+        "groups": 2,
+        "guard_blocked": 0
+      }
+    },
+    {
+      "case_id": "Q03",
+      "target_type": "query",
+      "spec_source_off": {
+        "Q": 0.507,
+        "nS": 1,
+        "nU": 68,
+        "nC": 0,
+        "n": 69,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_source_on": {
+        "Q": 0.523,
+        "nS": 3,
+        "nU": 61,
+        "nC": 0,
+        "n": 64,
+        "merged": 5,
+        "groups": 10,
+        "guard_blocked": 0
+      },
+      "spec_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 69,
+        "nC": 0,
+        "n": 69,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "spec_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 64,
+        "nC": 0,
+        "n": 64,
+        "merged": 5,
+        "groups": 10,
+        "guard_blocked": 0
+      },
+      "legacy_source_off": {
+        "Q": 0.507,
+        "nS": 1,
+        "nU": 68,
+        "nC": 0,
+        "n": 69,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_source_on": {
+        "Q": 0.523,
+        "nS": 3,
+        "nU": 61,
+        "nC": 0,
+        "n": 64,
+        "merged": 5,
+        "groups": 10,
+        "guard_blocked": 0
+      },
+      "legacy_family_off": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 69,
+        "nC": 0,
+        "n": 69,
+        "merged": 0,
+        "groups": 0,
+        "guard_blocked": 0
+      },
+      "legacy_family_on": {
+        "Q": 0.5,
+        "nS": 0,
+        "nU": 64,
+        "nC": 0,
+        "n": 64,
+        "merged": 5,
+        "groups": 10,
+        "guard_blocked": 0
+      }
+    }
+  ]
+}
