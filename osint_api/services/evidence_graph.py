@@ -50,7 +50,7 @@ from enum import Enum
 from typing import Any
 
 from osint_api.schemas import EvidenceHit, ToolResult
-from osint_api.services.source_families import get_family
+from osint_api.services.source_families import get_family, get_paper_family
 
 
 # ── Enumerations ──────────────────────────────────────────────────────────────
@@ -267,7 +267,12 @@ class EvidenceStateGraph:
         contradiction_mode: str = "pairwise",
         compat_guard: bool = True,
         aggregator_rule: bool = False,
+        family_scheme: str = "fine",
     ) -> None:
+        if family_scheme not in {"fine", "paper"}:
+            raise ValueError(f"family_scheme must be 'fine' or 'paper', got {family_scheme!r}")
+        # "fine": TOOL_FAMILIES map of the code; "paper": six families of Section 3.1
+        self.family_scheme = family_scheme
         if independence_rule not in {"family", "source"}:
             raise ValueError(f"independence_rule must be 'family' or 'source', got {independence_rule!r}")
         if contradiction_mode not in {"pairwise", "group"}:
@@ -309,9 +314,11 @@ class EvidenceStateGraph:
         contradiction_mode: str = "pairwise",
         compat_guard: bool = True,
         aggregator_rule: bool = False,
+        family_scheme: str = "fine",
     ) -> "EvidenceStateGraph":
         graph = cls(
             target, target_type, objective,
+            family_scheme=family_scheme,
             independence_rule=independence_rule,
             contradiction_mode=contradiction_mode,
             compat_guard=compat_guard,
@@ -446,7 +453,10 @@ class EvidenceStateGraph:
                 continue
             if self.aggregator_rule and "__aggregator__" in source.derived_from:
                 continue
-            families.add(get_family(source.tool_name))
+            families.add(
+                get_paper_family(source.tool_name) if self.family_scheme == "paper"
+                else get_family(source.tool_name)
+            )
         return families
 
     def _independent_support_count(self, claim_id: str) -> int:

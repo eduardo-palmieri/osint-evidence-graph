@@ -405,3 +405,19 @@ def test_seed_set_sizes_match_the_paper():
         assert sizes[t] == 5, t
     assert sizes["phone"] == 3
     assert sizes["query"] == 4 and sizes["cve"] == 4
+
+
+# ── Six-family scheme (paper Section 3.1) ─────────────────────────────────────
+
+def test_paper_scheme_has_six_families():
+    from osint_api.services.source_families import TOOL_FAMILIES, get_paper_family
+    assert {get_paper_family(t) for t in TOOL_FAMILIES} == {
+        "wiki", "news", "scan", "breach", "data_broker", "other"}
+    assert get_paper_family("whois") == get_paper_family("search") == "other"
+
+
+def test_paper_scheme_merges_fine_families_into_other():
+    # whois (infra) and search (websearch) are two families in the code but one in the paper
+    results = [("whois", [_hit(FACT)]), ("search", [_hit(FACT)])]
+    assert _by_text(_graph(results), "Acme").status == EvidenceStatus.SUPPORTED
+    assert _by_text(_graph(results, family_scheme="paper"), "Acme").status == EvidenceStatus.UNRESOLVED

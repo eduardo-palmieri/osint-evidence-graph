@@ -148,6 +148,19 @@ def get_family(tool_name: str) -> str:
     return family
 
 
+# Six-family scheme of the paper (Section 3.1): wiki, news, scan, breach,
+# data_broker, other. Every family of the fine map that is not one of the first
+# five (infra, websearch, sanctions, corporate, username, social, email,
+# framework) belongs to "other".
+PAPER_FAMILIES: frozenset[str] = frozenset({"wiki", "news", "scan", "breach", "data_broker"})
+
+
+def get_paper_family(tool_name: str) -> str:
+    """Return the family of *tool_name* under the paper's six-family scheme."""
+    family = get_family(tool_name)
+    return family if family in PAPER_FAMILIES else "other"
+
+
 def get_seed_tools(target_type: str) -> list[str]:
     """Return the seed tool list for *target_type*, or the 'query' default."""
     return SEED_TOOLS.get(target_type, SEED_TOOLS["query"])
