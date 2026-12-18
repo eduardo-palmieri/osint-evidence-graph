@@ -124,7 +124,7 @@ SEED_TOOLS: dict[str, list[str]] = {
     "person":   ["wikipedia", "wikidata", "news", "opensanctions", "search"],
     "org":      ["wikipedia", "opencorporates", "opensanctions", "news", "search"],
     "domain":   ["whois", "dns_lookup", "crt_sh", "virustotal", "search"],
-    "ip":       ["whois", "shodan", "ipinfo", "virustotal", "abuseipdb"],
+    "ip":       ["whois", "shodan", "ipinfo", "virustotal", "search"],
     "email":    ["hibp", "intelx", "holehe", "emailrep", "search"],
     "username": ["sherlock", "github", "twitter", "search", "maigret"],
     "phone":    ["ipinfo", "peopledatalabs", "search"],

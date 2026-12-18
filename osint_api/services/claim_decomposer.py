@@ -73,9 +73,10 @@ class DecomposedClaim:
     polarity: str = "neutral"
     source_sent: str = ""
     # Filled by ClaimVerifier after linking
-    verification_status: str | None = None   # Supported/Contradicted/Unresolved/Unsupported
+    verification_status: str | None = None   # Supported/Contradicted/Unresolved/Partial/Unmatched
     matched_claim_id: str | None = None      # ESG claim_id if a match was found
     match_score: float | None = None
+    candidate_status: str | None = None      # status of the linked ESG claim when labelled Partial
 
 
 @dataclass

@@ -56,7 +56,11 @@ def _rescore_from_tool_results(raw_tool_results: list[dict], rule: str) -> dict:
     the evidence_gaps() dict under the given independence_rule.
     """
     from osint_api.schemas import EvidenceHit, ToolResult
-    from osint_api.services.evidence_graph import EvidenceStateGraph
+    from osint_api.services.evidence_graph import EvidenceStateGraph, LEGACY_BATCH_CONFIG
+
+    # Reproduce the configuration of the reported batch runs (paper Table 7);
+    # only the independence rule varies between the two scorings.
+    legacy = {k: v for k, v in LEGACY_BATCH_CONFIG.items() if k != "independence_rule"}
 
     tool_results: list[ToolResult] = []
     for tr_dict in raw_tool_results:
@@ -86,6 +90,7 @@ def _rescore_from_tool_results(raw_tool_results: list[dict], rule: str) -> dict:
         tool_results=tool_results,
         _skip_normalisation=True,
         independence_rule=rule,
+        **legacy,
     )
     return graph.evidence_gaps()
 
