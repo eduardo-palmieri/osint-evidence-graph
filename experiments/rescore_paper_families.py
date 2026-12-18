@@ -103,6 +103,11 @@ def run() -> None:
         "nS_dz": round(mean(nsd) / stdev(nsd), 3) if stdev(nsd) else 0.0,
         "mean_Q_family_fine": round(mean(col("Q_family_fine")), 4),
         "mean_nS_family_fine": round(mean(col("nS_family_fine")), 2),
+        "total_nS_source": sum(col("nS_source")),
+        "total_nS_family6": sum(col("nS_family6")),
+        "total_nS_family_fine": sum(col("nS_family_fine")),
+        "nS_drop_pct_fine": round(
+            100 * (sum(col("nS_source")) - sum(col("nS_family_fine"))) / sum(col("nS_source")), 1),
         "mean_Q_family6_spec": round(mean(col("Q_family6_spec")), 4),
         "mean_nS_family6_spec": round(mean(col("nS_family6_spec")), 2),
         "mean_nC_legacy": round(mean(col("nC_legacy")), 2),
